@@ -18,6 +18,9 @@ public:
      */
     Frame();
 
+
+    // Unsure of QImage of how it works make sure to understand QImage before starting this
+
     /**
      * @brief drawPixel: This method allows for the user to draw on the frame
      * @param x: The x position on the frame
