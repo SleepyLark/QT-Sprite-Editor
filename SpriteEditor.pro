@@ -9,14 +9,26 @@ CONFIG += c++17
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
+    animationpreview.cpp \
+    canvas.cpp \
+    colorpicker.cpp \
+    drawingtoolbar.cpp \
     frame.cpp \
+    framepanel.cpp \
     main.cpp \
     mainwindow.cpp \
+    menutoolbar.cpp \
     spriteapp.cpp
 
 HEADERS += \
+    animationpreview.h \
+    canvas.h \
+    colorpicker.h \
+    drawingtoolbar.h \
     frame.h \
+    framepanel.h \
     mainwindow.h \
+    menutoolbar.h \
     spriteapp.h
 
 FORMS += \

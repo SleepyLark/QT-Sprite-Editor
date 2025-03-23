@@ -2,6 +2,13 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include "canvas.h"
+#include "drawingtoolbar.h"
+#include "menutoolbar.h"
+#include "animationpreview.h"
+#include "framepanel.h"
+
+// ColorPicker implemenation here in the cpp
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -17,7 +24,78 @@ public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
 
+
+    /**
+     * @brief saveProject: Saves the entire sprite project with all the frame data within the file: The Extention: ".ssp"
+     */
+    void saveProject();
+
+    /**
+     * @brief loadProject: Loads a given sprite project with all the frame data within the file: The Extention: ".ssp"
+     */
+    void loadProject();
+
+private slots:
+
+    /**
+     * @brief quitWithoutSavingWarning: Warns the user when closing the window that they have unsaved changes
+     */
+    void quitWithoutSavingWarning();
+
+    /**
+     * @brief loadWithoutSavingWarning: Warns the user when loading a new file that they have unsaved changes
+     */
+    void loadWithoutSavingWarning();
+
+
+    // Extra Slots TBD
+
 private:
+    /**
+     * @brief ui: The Frame Sprite Editor itself
+     */
     Ui::MainWindow *ui;
+
+    /**
+     * @brief canvas: The Canvas which the user draws upon
+     */
+    //QPainter canvas;
+
+    /**
+     * @brief drawingToolbar: The Tool bar consisting of the tools needed to draw on the canvas
+     */
+    //QToolBar drawingToolbar;
+
+    /**
+     * @brief colorPicker: The Color/wheel/panel/rectangle to choose the colors
+     */
+    //QColorDialog colorPicker;
+
+    /**
+     * @brief animationPreview: Previews the current frames in a panel
+     */
+    //QWidget animationPreview;
+
+    /**
+     * @brief frames: The frames of the sprite editor
+     */
+    //QWidget frames;
+
+    /**
+     * @brief menuToolbar: Allows for saving and loading files
+     */
+    //QMenuBar menuToolbar;
+
+    /**
+     * @brief dialogWindow: For the save and close warnings
+     */
+    //QDialog dialogWindow;
+
+    /**
+     * @brief currentColor: The current color of the brush in the drawingToolBar
+     */
+    //QColor currentColor;
+
+
 };
 #endif // MAINWINDOW_H

@@ -1,10 +1,40 @@
 #ifndef FRAME_H
 #define FRAME_H
 
+#include <QImage>
+
+
 class Frame
 {
+
+private:
+    bool frameHasChanged; // Checks to see if the frame is edited
+    QImage imageData; // The pixel values
+
 public:
+
+    /**
+     * @brief Frame: The frame with the pixel data
+     */
     Frame();
+
+    /**
+     * @brief drawPixel: This method allows for the user to draw on the frame
+     * @param x: The x position on the frame
+     * @param y: The y position on the frame
+     * @param red: The RGB value R(ed)
+     * @param green: The RGB value G(reen)
+     * @param blue: The RGB value B(lue)
+     * @param alpha: The transpaency value for the pixel
+     */
+    void drawPixel(int x, int y, int red, int green, int blue, int alpha);
+
+    /**
+     * @brief erasePixel: Erases a current pixel in the frame
+     * @param x: The x position on the frame
+     * @param y: The y position on the frame
+     */
+    void erasePixel(int x, int y);
 };
 
 #endif // FRAME_H
