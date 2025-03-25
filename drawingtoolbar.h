@@ -10,7 +10,7 @@
  * @brief A toolbar providing drawing tools for the sprite editor.
  *
  * This toolbar allows users to select different drawing tools such as a brush,
- * an eraser, a paint bucket, and a color picker (eyedropper).
+ * an eraser, a paint bucket, a color picker (eyedropper), and shape tools.
  */
 class DrawingToolBar : public QToolBar
 {
@@ -56,11 +56,23 @@ private slots:
      */
     void selectColorPicker();
 
+    /**
+     * @brief Sets the shape tool to draw a rectangle.
+     */
+    void selectRectangle();
+
+    /**
+     * @brief Sets the shape tool to draw a circle.
+     */
+    void selectCircle();
+
 private:
     QAction *brushAction;       ///< Action for selecting the brush tool.
     QAction *eraserAction;      ///< Action for selecting the eraser tool.
     QAction *colorBucketAction; ///< Action for selecting the paint bucket tool.
     QAction *colorPickerAction; ///< Action for selecting the color picker tool.
+    QAction *rectangleAction;   ///< Action for selecting the rectangle shape tool.
+    QAction *circleAction;      ///< Action for selecting the circle shape tool.
 };
 
 #endif // DRAWINGTOOLBAR_H
