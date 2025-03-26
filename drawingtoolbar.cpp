@@ -2,7 +2,8 @@
 #include <QAction>
 #include <QToolBar>
 
-DrawingToolBar::DrawingToolBar(QWidget *parent) : QToolBar(parent)
+DrawingToolBar::DrawingToolBar(QWidget *parent)
+    : QToolBar(parent)
 {
     // Create actions with text labels instead of icons
     brushAction = new QAction("Brush", this);

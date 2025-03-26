@@ -1,9 +1,9 @@
 #ifndef DRAWINGTOOLBAR_H
 #define DRAWINGTOOLBAR_H
 
-#include <QToolBar>
 #include <QAction>
 #include <QObject>
+#include <QToolBar>
 
 /**
  * @class DrawingToolBar

@@ -2,11 +2,11 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include "animationpreview.h"
 #include "canvas.h"
 #include "drawingtoolbar.h"
-#include "menutoolbar.h"
-#include "animationpreview.h"
 #include "framepanel.h"
+#include "menutoolbar.h"
 
 // ColorPicker implemenation here in the cpp
 
@@ -23,7 +23,6 @@ class MainWindow : public QMainWindow
 public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
-
 
     /**
      * @brief saveProject: Saves the entire sprite project with all the frame data within the file: The Extention: ".ssp"
@@ -46,7 +45,6 @@ private slots:
      * @brief loadWithoutSavingWarning: Warns the user when loading a new file that they have unsaved changes
      */
     void loadWithoutSavingWarning();
-
 
     // Extra Slots TBD
 
@@ -95,7 +93,5 @@ private:
      * @brief currentColor: The current color of the brush in the drawingToolBar
      */
     //QColor currentColor;
-
-
 };
 #endif // MAINWINDOW_H
