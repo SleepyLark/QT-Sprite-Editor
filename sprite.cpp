@@ -1,4 +1,4 @@
-#include "spriteapp.h"
+#include "sprite.h"
 
 #include "frame.h"
 #include "json.h"
@@ -13,11 +13,11 @@ using std::ofstream;
 using std::string;
 using std::to_string;
 
-SpriteApp::SpriteApp():height(0), width(0), fps(0) {}
+Sprite::Sprite():height(0), width(0), fps(0) {}
 
-SpriteApp::SpriteApp(int height, int width, int fps): height(height), width(width), fps(fps) {}
+Sprite::Sprite(int height, int width, int fps): height(height), width(width), fps(fps) {}
 
-void SpriteApp::save(string filename)
+void Sprite::save(string filename)
 {
     ofstream outputFile(filename+".spp");
     if(outputFile.is_open())
@@ -34,7 +34,7 @@ void SpriteApp::save(string filename)
     }
 }
 
-void SpriteApp::load(string filename) // NOT FINISHED
+void Sprite::load(string filename) // NOT FINISHED
 {
     ifstream inputFile(filename);
     if(inputFile.is_open())
@@ -45,7 +45,7 @@ void SpriteApp::load(string filename) // NOT FINISHED
         // TODO: probably need to do error handling as well
         // (ex. improper values, missing data members in JSON, etc.)
         // either could check it here or handle it in `from_json()` and throw an exception from there.
-        *this = jsonToLoad.get<SpriteApp>();
+        *this = jsonToLoad.get<Sprite>();
     }
     else
     {
@@ -54,7 +54,7 @@ void SpriteApp::load(string filename) // NOT FINISHED
     }
 }
 
-void to_json(json& jsonData, const SpriteApp& sprite)
+void to_json(json& jsonData, const Sprite& sprite)
 {
     jsonData = json{
                 {"height",sprite.height},
@@ -64,7 +64,7 @@ void to_json(json& jsonData, const SpriteApp& sprite)
     };
 }
 
-void from_json(const json& jsonData, SpriteApp& sprite)
+void from_json(const json& jsonData, Sprite& sprite)
 {
     jsonData.at("height").get_to(sprite.height);
     jsonData.at("width").get_to(sprite.width);
