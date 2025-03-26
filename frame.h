@@ -3,21 +3,17 @@
 
 #include <QImage>
 
-
 class Frame
 {
-
 private:
     bool frameHasChanged; // Checks to see if the frame is edited
-    QImage imageData; // The pixel values
+    QImage imageData;     // The pixel values
 
 public:
-
     /**
      * @brief Frame: The frame with the pixel data
      */
     Frame();
-
 
     // Unsure of QImage of how it works make sure to understand QImage before starting this
 
@@ -38,6 +34,12 @@ public:
      * @param y: The y position on the frame
      */
     void erasePixel(int x, int y);
+
+    /**
+     * @brief toJSON: Converts the Frame into a JSON formated string for saving
+     * @return the JSON represntation of this frame
+     */
+    std::string toJSON();
 };
 
 #endif // FRAME_H
