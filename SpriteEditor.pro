@@ -27,6 +27,7 @@ HEADERS += \
     drawingtoolbar.h \
     frame.h \
     framepanel.h \
+    json.h \
     mainwindow.h \
     menutoolbar.h \
     spriteapp.h
