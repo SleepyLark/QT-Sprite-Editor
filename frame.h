@@ -1,7 +1,12 @@
 #ifndef FRAME_H
 #define FRAME_H
 
+#include "json.h"
+#include <vector>
 #include <QImage>
+
+using json = nlohmann::json;
+
 
 class Frame
 {
@@ -16,6 +21,7 @@ public:
     Frame();
 
     // Unsure of QImage of how it works make sure to understand QImage before starting this
+    // we probably don't even need this, idk
 
     /**
      * @brief drawPixel: This method allows for the user to draw on the frame
@@ -36,10 +42,24 @@ public:
     void erasePixel(int x, int y);
 
     /**
-     * @brief toJSON: Converts the Frame into a JSON formated string for saving
-     * @return the JSON represntation of this frame
+     * @brief getImage
+     * @return The image stored in Frame as QImage for the view to use
      */
-    std::string toJSON();
+    QImage getImage();
+
+    /**
+     * @brief to_json: method called by the JSON library to generate a dictionary of data members to be saved as a JSON object. Should be called when using '='.
+     * @param jsonData the JSON object to save to.
+     * @param frame the Frame object to get data from
+     */
+    friend void to_json(json& jsonData, const Frame& frame);
+
+    /**
+     * @brief from_json method called by the JSON library to extract data from a JSON to a specific object type. Called when using 'get<your_type>()'. Object needs to be default constructible according to the docs.
+     * @param jsonData the JSON object to load from.
+     * @param frame the Frame object to put new values to.
+     */
+    friend void from_json(const json& jsonData, Frame& frame);
 };
 
 #endif // FRAME_H
