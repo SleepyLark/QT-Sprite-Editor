@@ -30,7 +30,7 @@ void Sprite::save(string filename)
     else
     {
         // couldn't write to file
-        emit saveError();
+        // emit saveError();
     }
 }
 
@@ -50,7 +50,7 @@ void Sprite::load(string filename) // NOT FINISHED
     else
     {
         // file doesn't exist or couldn't be opened
-        emit loadError();
+        // emit loadError();
     }
 }
 

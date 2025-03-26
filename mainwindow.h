@@ -39,14 +39,15 @@ private slots:
     /**
      * @brief quitWithoutSavingWarning: Warns the user when closing the window that they have unsaved changes
      */
-    void quitWithoutSavingWarning();
+    // void quitWithoutSavingWarning();
 
     /**
      * @brief loadWithoutSavingWarning: Warns the user when loading a new file that they have unsaved changes
      */
-    void loadWithoutSavingWarning();
+    // void loadWithoutSavingWarning();
 
     // Extra Slots TBD
+    // void onFrameChanged();
 
 private:
     /**
