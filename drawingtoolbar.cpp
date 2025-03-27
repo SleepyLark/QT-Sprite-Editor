@@ -37,30 +37,30 @@ DrawingToolBar::DrawingToolBar(QWidget *parent)
 
 void DrawingToolBar::selectBrush()
 {
-    emit toolSelected(0); // 0 represents the brush tool
+    emit toolSelected(ToolType::Brush);
 }
 
 void DrawingToolBar::selectEraser()
 {
-    emit toolSelected(1); // 1 represents the eraser tool
+    emit toolSelected(ToolType::Eraser);
 }
 
 void DrawingToolBar::selectColorBucket()
 {
-    emit toolSelected(2); // 2 represents the paint bucket tool
+    emit toolSelected(ToolType::ColorBucket);
 }
 
 void DrawingToolBar::selectColorPicker()
 {
-    emit colorPicked(); // Signal that the color picker was activated
+    emit colorPicked();
 }
 
 void DrawingToolBar::selectRectangle()
 {
-    emit toolSelected(3); // 3 represents the rectangle shape tool
+    emit toolSelected(ToolType::Rectangle);
 }
 
 void DrawingToolBar::selectCircle()
 {
-    emit toolSelected(4); // 4 represents the circle shape tool
+    emit toolSelected(ToolType::Circle);
 }

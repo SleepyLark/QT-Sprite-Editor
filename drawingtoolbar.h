@@ -1,9 +1,9 @@
 #ifndef DRAWINGTOOLBAR_H
 #define DRAWINGTOOLBAR_H
 
+#include <QToolBar>
 #include <QAction>
 #include <QObject>
-#include <QToolBar>
 
 /**
  * @class DrawingToolBar
@@ -18,6 +18,19 @@ class DrawingToolBar : public QToolBar
 
 public:
     /**
+     * @brief Enum for tool selection.
+     */
+    enum ToolType {
+        Brush,
+        Eraser,
+        ColorBucket,
+        ColorPicker,
+        Rectangle,
+        Circle
+    };
+    Q_ENUM(ToolType)
+
+    /**
      * @brief Constructs the DrawingToolBar with an optional parent widget.
      * @param parent The parent widget (optional, default is nullptr).
      */
@@ -26,9 +39,9 @@ public:
 signals:
     /**
      * @brief Emitted when a tool is selected.
-     * @param toolType An integer representing the selected tool.
+     * @param tool The selected tool type.
      */
-    void toolSelected(int toolType);
+    void toolSelected(ToolType tool);
 
     /**
      * @brief Emitted when the color picker tool is activated.
