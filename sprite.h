@@ -7,6 +7,10 @@
 
 using json = nlohmann::json;
 
+/**
+ * @class Sprite
+ * @brief The Sprite class
+ */
 class Sprite
 {
 private:
@@ -14,52 +18,63 @@ private:
     int width;                 // Weidth of the image
     std::vector<Frame> frames; // The Frame data of the Sprite
     int fps;                   // The given frames per second in the creation of the sprite
+    int currentFramesIndex;    // The index in the frames vector which the current shown frame is at
 
 public:
 
     /**
-     * @brief Sprite: default constructor. Sets all values to 0; Needed inorder to use the JSON library
+     * @brief Sprite default constructor. Sets all values to 0; Needed inorder to use the JSON library
      */
     Sprite();
 
     /**
-     * @brief Sprite: The whole animation of the sprite which holds all the frames, all the data, all the fps.
+     * @brief Sprite The whole animation of the sprite which holds all the frames, all the data, all the fps.
+     * @param height the height of the sprite
+     * @param width the width of the sprite
+     * @param fps the speed at which the sprite's animation plays out (in frames per second)
      */
     Sprite(int height, int width, int fps);
 
     /**
-     * @brief save: Saving to JSON
+     * @brief save Converts the sprite into a JSON string then saves it to the file given by filename
+     * @param filename The name of the file to save to
      */
     void save(std::string filename);
 
     /**
-     * @brief load: Loading to JSON
+     * @brief load Imports the JSON string stored in the given file, then deserializes the object
+     * @param: filename The name of the file to load from
      */
     void load(std::string filename);
 
     /**
-     * @brief getHeight
+     * @brief getHeight Returns the height of the sprite
      * @return Height of sprite
      */
     int getHeight();
 
     /**
-     * @brief getWidth
+     * @brief getWidth Returns the width of the sprite
      * @return Width of sprite
      */
     int getWidth();
 
     /**
-     * @brief getFPS
+     * @brief getFPS Returns the fps of the sprite
      * @return FPS (frames per second) of sprite
      */
     int getFPS();
 
     /**
-     * @brief getAllFrames
-     * @return
+     * @brief getAllFrames Returns the vector containing all of the frames in the sprite
+     * @return Vector containg all of the frames in the sprite
      */
     std::vector<Frame> getAllFrames();
+
+    /**
+     * @brief getFrame Returns the currently selectly frame in the sprite
+     * @return The currently selected frame in the sprite
+     */
     Frame getFrame();
 
     /**
