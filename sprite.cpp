@@ -83,5 +83,7 @@ void from_json(const json& jsonData, Sprite& sprite)
     }
 
     sprite.frames = framesToLoad; // replace vector with our new vector of frames.
+
+    //need a signal to send current frame to canvas/frame
 }
 

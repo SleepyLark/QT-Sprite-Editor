@@ -18,7 +18,7 @@ SOURCES += \
     main.cpp \
     mainwindow.cpp \
     menutoolbar.cpp \
-    spriteapp.cpp
+    sprite.cpp
 
 HEADERS += \
     animationpreview.h \
@@ -30,7 +30,7 @@ HEADERS += \
     json.h \
     mainwindow.h \
     menutoolbar.h \
-    spriteapp.h
+    sprite.h
 
 FORMS += \
     mainwindow.ui

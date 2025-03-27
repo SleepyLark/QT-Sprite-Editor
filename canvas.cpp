@@ -11,6 +11,9 @@ Canvas::Canvas(QWidget *parent)
     this->setFixedSize(image.width() * pixelSize, image.height() * pixelSize);//makes it look like your drawing the pixels... kinda
 }
 
+/*
+ * moved to frame to better isolate view from model.
+ *
 void Canvas::setTool(int toolType) {//easy
     currentTool = toolType;
 }
@@ -19,6 +22,9 @@ void Canvas::setColor(const QColor &color) {//easy
     currentColor = color;
 }
 
+*/
+
+//slot that listens for signal from sprite about frame.
 void Canvas::setFrame(Frame *frame) {//easy
     currentFrame = frame;
     update();
@@ -52,6 +58,7 @@ void Canvas::mousePressEvent(QMouseEvent *event) {
     drawAt(currentPoint);
 }
 
+
 void Canvas::mouseMoveEvent(QMouseEvent *event) {// but maybe left and right wont matter
     if (drawing){
         if ((event->buttons() & Qt::RightButton) && drawing) {
@@ -74,6 +81,7 @@ void Canvas::mouseReleaseEvent(QMouseEvent *event) {//stops drawing
 
 }
 
+//
 void Canvas::drawAt(QPoint position) {//draw
     int px = position.x() / pixelSize;
     int py = position.y() / pixelSize;
@@ -92,3 +100,4 @@ void Canvas::drawAt(QPoint position) {//draw
     //emit frameChanged();
     update();
 }
+*/
