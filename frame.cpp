@@ -16,7 +16,8 @@
 
 using json = nlohmann::json;
 
-Frame::Frame() {
+Frame::Frame()
+{
     //defaults the flag to false to indicate no changes have been made.
     frameHasChanged = false;
 
@@ -24,6 +25,8 @@ Frame::Frame() {
     * but we can change it or possible allow the user to edit the numnber of pixels at a later date.
     */
     imageData = QImage( 32, 28, QImage::Format_ARGB32);
+
+    pixelColor = QColor();
 }
 
 /**
@@ -31,15 +34,17 @@ Frame::Frame() {
     @param toolType An integer representing the selected tool (e.g., 0 = brush, 1 = eraser, ect.).
 
 */
-void Frame::setTool(int toolType) {
+void Frame::setTool(int toolType)
+{
     currentTool = toolType;
 }
 
-QImage Frame::getImage(){
+QImage Frame::getImage()
+{
     return imageData;
 }
 
-void Frame::to_json(json& jsonData, const Frame& frame)
+void to_json(json& jsonData, const Frame& frame)
 {
     jsonData = json();
     //width
@@ -47,12 +52,14 @@ void Frame::to_json(json& jsonData, const Frame& frame)
     //height
     jsonData["height"] = frame.imageData.width();
     // QImage data that holds RGBA values.
-    jsonData["Colors"] = json::array();
-    for (int row = 0; row < frame.imageData.height(); row++){
+    jsonData["colors"] = json::array();
+    for (int row = 0; row < frame.imageData.height(); row++)
+    {
         json rowPixels = json::array();
-        for (int columns=0; columns < frame.imageData.width(); columns++){
-            rowPixels.push_back({pixelColor.red(), pixelColor.green(), pixelColor.blue(), pixelColor.alpha() });
-            }
+        for (int columns=0; columns < frame.imageData.width(); columns++)
+        {
+            rowPixels.push_back({frame.pixelColor.red(), frame.pixelColor.green(), frame.pixelColor.blue(), frame.pixelColor.alpha() });
+        }
     }
 }
 
@@ -68,12 +75,15 @@ void from_json(const json& jsonData, Frame& frame)
 
     //retrieve individual pixels
     const json& pixelData = jsonData.at("Colors");
-    for (int row = 0; row < frame.imageData.height(); row++){
+    for (int row = 0; row < frame.imageData.height(); row++)
+    {
         const json& rowPixels = pixelData.at(row);
-        for (int columns=0; columns < frame.imageData.width(); columns++){
+        for (int columns=0; columns < frame.imageData.width(); columns++)
+        {
             //Get QColor values (RGBA)
             std::vector<int> rgbData = rowPixels.at(columns).get<std::vector<int>>();
-            if (rgbData.size() >=4){
+            if (rgbData.size() >=4)
+            {
                 //Create QColor from values
                 QColor pixelColor(rgbData[0], rgbData[1],rgbData[2], rgbData[3]);
                 //set pixels
@@ -87,7 +97,8 @@ void from_json(const json& jsonData, Frame& frame)
     @brief drawAt: Draws a pixel or erases at the given screen position. Converts widget coordinates to image pixel space using pixelSize.
     @param position The screen position where drawing should occur.
 */
-void Frame::drawAt(QPoint position, QColor pixelColor) {
+void Frame::drawAt(QPoint position, QColor pixelColor)
+{
     // get mouse position
     int px = position.x() / pixelSize;
     int py = position.y() / pixelSize;
