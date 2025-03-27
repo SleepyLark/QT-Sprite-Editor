@@ -59,8 +59,8 @@ void to_json(json& jsonData, const Sprite& sprite)
     jsonData = json{
                 {"height",sprite.height},
                 {"width",sprite.width},
-                {"fps",sprite.fps}
-                //{"frames",sprite.frames} // Frame needs to have a to_json() method for this to work
+                {"fps",sprite.fps},
+                {"frames",sprite.frames} // Frame needs to have a to_json() method for this to work
     };
 }
 
@@ -77,7 +77,7 @@ void from_json(const json& jsonData, Sprite& sprite)
     {
         Frame frameToAdd;  // Create a temporary Frame object
 
-        // TODO: do whatever work needs to be done for this to work
+        frameToAdd = framesJson.get<Frame>();
 
         framesToLoad.push_back(frameToAdd);  // Add the frame to the temporary vector.
     }

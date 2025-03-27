@@ -24,9 +24,7 @@ Frame::Frame()
     /* Creates a Qimage for pixel manipulation. I have arbitrarily decided to use 32 x 28 as that is a classic pixel size,
     * but we can change it or possible allow the user to edit the numnber of pixels at a later date.
     */
-    imageData = QImage( 32, 28, QImage::Format_ARGB32);
-
-    pixelColor = QColor();
+    imageData = QImage( 32, 32, QImage::Format_ARGB32);
 }
 
 /**
@@ -56,10 +54,13 @@ void to_json(json& jsonData, const Frame& frame)
     for (int row = 0; row < frame.imageData.height(); row++)
     {
         json rowPixels = json::array();
-        for (int columns=0; columns < frame.imageData.width(); columns++)
+        for (int column=0; column < frame.imageData.width(); column++)
         {
-            rowPixels.push_back({frame.pixelColor.red(), frame.pixelColor.green(), frame.pixelColor.blue(), frame.pixelColor.alpha() });
+            QPoint currentPixel(row,column);
+            QColor currentColor = frame.imageData.pixelColor(currentPixel);
+            rowPixels.push_back({currentColor.red(), currentColor.green(), currentColor.blue(), currentColor.alpha()});
         }
+        jsonData["colors"].push_back(rowPixels);
     }
 }
 
@@ -74,7 +75,7 @@ void from_json(const json& jsonData, Frame& frame)
     frame.imageData = QImage(imageWidth, imageHeight, QImage::Format_ARGB32);
 
     //retrieve individual pixels
-    const json& pixelData = jsonData.at("Colors");
+    const json& pixelData = jsonData.at("colors");
     for (int row = 0; row < frame.imageData.height(); row++)
     {
         const json& rowPixels = pixelData.at(row);
