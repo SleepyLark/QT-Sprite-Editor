@@ -1,6 +1,8 @@
 #include "canvas.h"
 #include <QPainter>
 #include <QMouseEvent>
+#include <QDebug>
+
 
 Canvas::Canvas(QWidget *parent)
     : QWidget(parent), currentFrame(nullptr), currentColor(Qt::black), currentTool(0), pixelSize(15), drawing(false)
@@ -9,24 +11,26 @@ Canvas::Canvas(QWidget *parent)
     image.fill(Qt::white);
 
     this->setFixedSize(image.width() * pixelSize, image.height() * pixelSize);//makes it look like your drawing the pixels... kinda
+    qDebug("here!");
 }
 
-/*
- * moved to frame to better isolate view from model.
- *
-void Canvas::setTool(int toolType) {//easy
+void Canvas::setTool(int toolType) {
     currentTool = toolType;
 }
 
-void Canvas::setColor(const QColor &color) {//easy
+void Canvas::setColor(const QColor &color) {
     currentColor = color;
 }
 
-*/
-
 //slot that listens for signal from sprite about frame.
-void Canvas::setFrame(Frame *frame) {//easy
+void Canvas::setFrame(Frame *frame) {
     currentFrame = frame;
+
+    if (currentFrame) {
+        image = currentFrame->getImage(); // sync right away
+    }
+
+    qDebug("currentFrame!");
     update();
 }
 
@@ -37,17 +41,51 @@ QImage Canvas::getCurrentImage() const {//easy
 void Canvas::paintEvent(QPaintEvent *event) {
     QPainter painter(this);
 
+    if (onionVisible) {
+        qDebug("I made it to paintEvent!");
+        /*painter.setOpacity(0.3);*/ // semi-transparent
+
+        for (int i = 0; i < onionLayersBefore.size(); ++i) {
+            const QImage &layer = onionLayersBefore[i];
+
+            for (int y = 0; y < layer.height(); ++y) {
+                for (int x = 0; x < layer.width(); ++x) {
+                    QColor color = layer.pixelColor(x, y);
+                    if (color.alpha() > 0) {
+                        painter.fillRect(x * pixelSize, y * pixelSize,
+                                         pixelSize, pixelSize, color);
+                    }
+                }
+            }
+        }
+
+        for (int i = 0; i < onionLayersAfter.size(); ++i) {
+            const QImage &layer = onionLayersAfter[i];
+
+            for (int y = 0; y < layer.height(); ++y) {
+                for (int x = 0; x < layer.width(); ++x) {
+                    QColor color = layer.pixelColor(x, y);
+                    if (color.alpha() > 0) {
+                        painter.fillRect(x * pixelSize, y * pixelSize,
+                                         pixelSize, pixelSize, color);
+                    }
+                }
+            }
+        }
+        // painter.setOpacity(1.0); // restore full opacity
+    }
+
+    // regular frame
     for (int y = 0; y < image.height(); y++) {
         for (int x = 0; x < image.width(); x++) {
             QColor color = image.pixelColor(x, y);
 
             QRect pixelRect(x * pixelSize, y * pixelSize, pixelSize, pixelSize);
             painter.fillRect(pixelRect, color);
-
-            //painter.drawRect(pixelRect);
         }
     }
 }
+
 
 void Canvas::mousePressEvent(QMouseEvent *event) {
     if (event->button() == Qt::RightButton) {
@@ -56,6 +94,7 @@ void Canvas::mousePressEvent(QMouseEvent *event) {
     drawing = true;
     QPoint currentPoint = event->position().toPoint();
     drawAt(currentPoint);
+    qDebug("MousePress!");
 }
 
 
@@ -67,12 +106,7 @@ void Canvas::mouseMoveEvent(QMouseEvent *event) {// but maybe left and right won
 
         QPoint currentPoint = event->position().toPoint();
         drawAt(currentPoint);
-        // QPainter painter(&image);// doesnt work but could
-        // QPen pen(Qt::black, 1);
-        // painter.setPen(pen);
-        // painter.drawLine(lastPoint, currentPoint);
-        // lastPoint = currentPoint;
-        // update();
+        qDebug("MouseMove!");
     }
 }
 
@@ -82,22 +116,76 @@ void Canvas::mouseReleaseEvent(QMouseEvent *event) {//stops drawing
 }
 
 
-void Canvas::drawAt(QPoint position) {//draw
+void Canvas::drawAt(QPoint position) {
+    if (!currentFrame) {
+        qDebug() << "currentFrame is null! sorry you cant draw yet";
+        return;
+    }
+
     int px = position.x() / pixelSize;
     int py = position.y() / pixelSize;
 
     QPainter painter(&image);
-    QPen Brush(currentColor, 1);//we could send in white then the ifelse would go bye bye
+    QPen Brush(currentColor, 1);
     painter.setPen(Brush);
 
     if (currentTool == 0) {///handles erasing here
         painter.drawPoint(px, py);
+        currentFrame->drawAt(position, currentColor);
     } else if (currentTool == 1) {
         painter.setPen(QPen(Qt::white));
         painter.drawPoint(px, py);
+        currentFrame->drawAt(position, Qt::white);
     }
 
-    //emit frameChanged();
+    //emit frameChanged();//notifies drawAt in the frame
     update();
 }
+
+
+QImage Canvas::setOpacity(QImage& frame, double opacity)
+{
+    QImage newImg(frame.size(), QImage::Format_ARGB32);
+    newImg.fill(Qt::transparent);
+
+    QPainter painter(&newImg);
+    painter.setOpacity(opacity);
+    painter.drawImage(QRect(0, 0, frame.width(), frame.height()), frame);
+
+    return newImg;
+}
+
+
+/**
+     * @brief setONionLayers: Sets the onion skin layers to be displayed.
+     * Accepts a list of QImages that will be rendered with
+     * reduced opacity behind the current frame.
+     * @param frames: A QVector of QImage objects representing onion layers.
+     */
+void Canvas::setOnionLayers(QVector<QImage> beforeFrames, QVector<QImage> afterFrames){
+    onionLayersBefore.clear();
+    onionLayersAfter.clear();
+    double opacity = 0.1;
+    for (QImage frame : beforeFrames) {
+        QImage newFrame;
+        opacity += .8/beforeFrames.size();
+        newFrame = setOpacity(frame, opacity);
+        onionLayersBefore.push_back(newFrame);
+    }
+
+    opacity = 0.0;
+    for (QImage frame : afterFrames) {
+        QImage newFrame;
+        opacity += 0.5;
+        newFrame = setOpacity(frame, opacity);
+        onionLayersAfter.push_back(newFrame);
+    }
+}
+
+//could be used in like a button or something. maybe it should be a slot?
+void Canvas::toggleShowOnionLayer(){
+    onionVisible = !onionVisible;
+    update();
+}
+
 
