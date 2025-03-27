@@ -21,8 +21,6 @@ private:
     int pixelSize;
     //Flag to recognize if we are currently drawing.
     bool drawing;
-    //Tracks the position and color in the canvas.
-    void drawAt(QPoint position, QColor pixelColor);
     // Stores RGBA values
     QColor pixelColor;
 
@@ -40,11 +38,17 @@ public:
     QImage getImage();
 
     /**
+     * FOR DEBUGGING; MAKE PRIVATE LATER
+     * Tracks the position and color in the canvas.
+     */
+    void drawAt(QPoint position, QColor pixelColor);
+
+    /**
      * @brief to_json: method called by the JSON library to generate a dictionary of data members to be saved as a JSON object. Should be called when using '='.
      * @param jsonData the JSON object to save to.
      * @param frame the Frame object to get data from
      */
-    void to_json(json& jsonData, const Frame& frame);
+    friend void to_json(json& jsonData, const Frame& frame);
 
     /**
      * @brief from_json method called by the JSON library to extract data from a JSON to a specific object type. Called when using 'get<your_type>()'. Object needs to be default constructible according to the docs.
