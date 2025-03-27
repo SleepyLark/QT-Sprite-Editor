@@ -81,7 +81,7 @@ void Canvas::mouseReleaseEvent(QMouseEvent *event) {//stops drawing
 
 }
 
-//
+
 void Canvas::drawAt(QPoint position) {//draw
     int px = position.x() / pixelSize;
     int py = position.y() / pixelSize;
@@ -100,4 +100,4 @@ void Canvas::drawAt(QPoint position) {//draw
     //emit frameChanged();
     update();
 }
-*/
+
