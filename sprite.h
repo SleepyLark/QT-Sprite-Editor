@@ -13,6 +13,8 @@ using json = nlohmann::json;
  */
 class Sprite
 {
+    Q_OBJECT
+
 private:
     int height;                // Height of the image
     int width;                 // Weidth of the image
@@ -102,6 +104,9 @@ signals:
      * @brief loadError This signal is called if there is an error while loading
      */
     void loadError();
+
+public slots:
+    void saveSprite(const QString& fileName);
 
 };
 

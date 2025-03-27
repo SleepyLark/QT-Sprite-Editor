@@ -21,7 +21,7 @@ private:
     Ui::Dialog *ui;
 
 signals:
-    string fileNameSent(const QString& fileName);
+    void fileNameSent(const QString& fileName);
 
 private slots:
     void sendFileName();

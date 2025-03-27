@@ -17,6 +17,7 @@ Dialog::~Dialog()
 }
 
 void Dialog::sendFileName(){
-    emit fileNameSent(ui->textEdit->toPlainText());
+    QString fileName = ui->textEdit->toPlainText();
+    emit fileNameSent(fileName);
     close();
 }

@@ -11,6 +11,8 @@
 #include "canvas.h"
 #include "dialog.h"
 
+using std::string;
+
 // ColorPicker implemenation here in the cpp
 
 QT_BEGIN_NAMESPACE
@@ -54,6 +56,8 @@ private slots:
      * filename then emits a signal to sprite model to save data to given filename.
      */
     void saveTriggered();
+
+    void handleFileName(const QString& fileName);
 
     // Extra Slots TBD
     // void onFrameChanged();
@@ -106,5 +110,7 @@ private:
      * @brief currentColor: The current color of the brush in the drawingToolBar
      */
     //QColor currentColor;
+signals:
+    void spriteSave(const QString& fileName);
 };
 #endif // MAINWINDOW_H

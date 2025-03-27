@@ -13,9 +13,9 @@ using std::ofstream;
 using std::string;
 using std::to_string;
 
-Sprite::Sprite():height(0), width(0), fps(0), currentFramesIndex(0) {}
+Sprite::Sprite():height(0), width(0), fps(0) {}
 
-Sprite::Sprite(int height, int width, int fps): height(height), width(width), fps(fps), currentFramesIndex(0) {}
+Sprite::Sprite(int height, int width, int fps): height(height), width(width), fps(fps) {}
 
 void Sprite::save(string filename)
 {
@@ -87,27 +87,7 @@ void from_json(const json& jsonData, Sprite& sprite)
     //need a signal to send current frame to canvas/frame
 }
 
-int Sprite::getHeight()
-{
-    return height;
-}
-
-int Sprite::getWidth()
-{
-    return width;
-}
-
-int Sprite::getFPS()
-{
-    return fps;
-}
-
-vector<Frame> Sprite::getAllFrames()
-{
-    return frames;
-}
-
-Frame Sprite::getFrame()
-{
-    return frames.at(currentFramesIndex);
+void Sprite::saveSprite(const QString& fileName){
+    string file = fileName.toStdString();
+    save(file);
 }
