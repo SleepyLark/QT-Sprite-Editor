@@ -7,6 +7,9 @@
 #include "drawingtoolbar.h"
 #include "framepanel.h"
 #include "menutoolbar.h"
+#include "sprite.h"
+#include "canvas.h"
+#include "dialog.h"
 
 // ColorPicker implemenation here in the cpp
 
@@ -46,6 +49,12 @@ private slots:
      */
     // void loadWithoutSavingWarning();
 
+    /**
+     * @brief saveTriggered: Called when the save option is clicked within the File menu. Opens the dialog box to get
+     * filename then emits a signal to sprite model to save data to given filename.
+     */
+    void saveTriggered();
+
     // Extra Slots TBD
     // void onFrameChanged();
 
@@ -53,7 +62,10 @@ private:
     /**
      * @brief ui: The Frame Sprite Editor itself
      */
-    Ui::MainWindow *ui;
+    Ui::MainWindow* ui;
+    Sprite* sprite;
+    Canvas* canvas;
+    Dialog* dialog;
 
     /**
      * @brief canvas: The Canvas which the user draws upon

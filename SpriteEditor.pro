@@ -12,6 +12,7 @@ SOURCES += \
     animationpreview.cpp \
     canvas.cpp \
     colorpicker.cpp \
+    dialog.cpp \
     drawingtoolbar.cpp \
     frame.cpp \
     framepanel.cpp \
@@ -24,6 +25,7 @@ HEADERS += \
     animationpreview.h \
     canvas.h \
     colorpicker.h \
+    dialog.h \
     drawingtoolbar.h \
     frame.h \
     framepanel.h \
@@ -33,6 +35,7 @@ HEADERS += \
     sprite.h
 
 FORMS += \
+    dialog.ui \
     mainwindow.ui
 
 # Default rules for deployment.
