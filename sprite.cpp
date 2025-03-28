@@ -4,7 +4,7 @@
 #include "json.h"
 #include <fstream>
 #include <vector>
-
+//TODO: ADD COPY CONSTRUCTOR
 using json = nlohmann::json;
 using std::vector;
 using std::ifstream;
@@ -12,11 +12,18 @@ using std::ofstream;
 using std::string;
 
 Sprite::Sprite(QObject *parent)
-    : QObject{parent},height(0), width(0),frames{}, fps(0), currentFramesIndex(0){}
+    : QObject{parent},height(0), width(0),frames(new vector<Frame>()), fps(0), currentFramesIndex(0){}
 
-Sprite::Sprite():QObject{nullptr}, height(0), width(0),frames{}, fps(0), currentFramesIndex(0) {}
+Sprite::Sprite()
+    : QObject{nullptr}, height(0), width(0),frames(new vector<Frame>()), fps(0), currentFramesIndex(0) {}
 
-Sprite::Sprite(int width, int height, int fps): height(height), width(width), frames(), fps(fps), currentFramesIndex(0) {}
+Sprite::Sprite(int width, int height, int fps)
+    : height(height), width(width), frames(new vector<Frame>()), fps(fps), currentFramesIndex(0) {}
+
+Sprite::~Sprite()
+{
+    delete frames;
+}
 
 void Sprite::save(string filename)
 {
@@ -88,37 +95,36 @@ void Sprite::setFPS(int fps)
     this->fps = fps;
 }
 
-vector<Frame> Sprite::getAllFrames()
+vector<Frame>* Sprite::getAllFrames()
 {
     return this->frames;
 }
 
-Frame Sprite::getFrame(int index)
+Frame* Sprite::getFrame(int index)
 {
-    return frames.at(index);
+    return &frames->at(index);
 }
 
 void Sprite::addFrame(int index)
 {
-    if(index < 0 || index >= frames.size())
+    if(index < 0 || index >= frames->size())
     {
-        frames.push_back(Frame(width,height));
+        index = 0;
     }
-    else
-    {
-        frames.emplace(frames.begin() + index, Frame(width,height));
-    }
+
+    frames->emplace(frames->begin() + index, Frame(width,height));
+
 }
 
 void Sprite::removeFrame(int index)
 {
-    if(index < 0 || index >= frames.size())
+    if(index < 0 || index >= frames->size())
     {
-        frames.pop_back();
+        frames->pop_back();
     }
     else
     {
-        frames.erase(frames.begin() + index);
+        frames->erase(frames->begin() + index);
     }
 }
 
@@ -128,7 +134,7 @@ void to_json(json& jsonData, const Sprite& sprite)
                 {"height",sprite.height},
                 {"width",sprite.width},
                 {"fps",sprite.fps},
-                {"frames",sprite.frames}
+                {"frames",*sprite.frames}
     };
 }
 
@@ -140,17 +146,13 @@ void from_json(const json& jsonData, Sprite& sprite)
 
     // there may be a way to get it to load a json for a list of a specific object, but for now this way works too
     // similar to how copy constructors work, we'll need to get the data from the json and use it to make a new Frame to be added to the list
-    vector<Frame> framesToLoad;
+    vector<Frame>* framesToLoad = new vector<Frame>();
     for (const auto& framesJson : jsonData.at("frames"))
     {
-        Frame frameToAdd;  // Create a temporary Frame object
-
-        frameToAdd = framesJson.get<Frame>();
-
-        framesToLoad.push_back(frameToAdd);  // Add the frame to the temporary vector.
+        framesToLoad->push_back(framesJson.get<Frame>());  // Add the frame to the temporary vector.
     }
 
-    sprite.frames = framesToLoad; // replace vector with our new vector of frames.
+    sprite.frames = framesToLoad; // replace vector with our new vector of frames->
 }
 
 void Sprite::saveSprite(const QString& fileName)

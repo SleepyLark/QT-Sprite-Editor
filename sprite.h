@@ -18,7 +18,7 @@ class Sprite : public QObject
 private:
     int height;                // Height of the image
     int width;                 // Width of the image
-    std::vector<Frame> frames; // The Frame data of the Sprite
+    std::vector<Frame>* frames; // The Frame data of the Sprite
     int fps;                   // The given frames per second in the creation of the sprite
     int currentFramesIndex;    // The index in the frames vector which the current shown frame is at
 
@@ -56,6 +56,11 @@ public:
     Sprite(int height, int width, int fps); // probably doesn't need this constructor since I believe this is built first in 'main.cpp' so we won't know what the size is until after the user says.
 
     /**
+     * @brief Destructor
+     */
+    ~Sprite();
+
+    /**
      * @brief getHeight Returns the height of the sprite
      * @return Height of sprite
      */
@@ -78,14 +83,14 @@ public:
      * @brief getAllFrames Returns the vector containing all of the frames in the sprite
      * @return Vector containg all of the frames in the sprite
      */
-    std::vector<Frame> getAllFrames();
+    std::vector<Frame>* getAllFrames();
 
     /**
      * @brief getFrame Returns the currently selectly frame in the sprite
      * @param index position in vector
      * @return The currently selected frame in the sprite
      */
-    Frame getFrame(int index);
+    Frame* getFrame(int index);
 
     /**
      * @brief addFrame add a new empty Frame to the vector

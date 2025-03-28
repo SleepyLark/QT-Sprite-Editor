@@ -41,6 +41,17 @@ public:
      */
     Frame(int width, int height);
 
+    Frame(const Frame &other);
+
+    Frame &operator=(Frame other);
+
+    /**
+     * @brief Destructor
+     */
+    ~Frame();
+
+
+
     /**
      * @brief Retrieves the current image data.
      * @return A QImage representing the frame's pixel data.
