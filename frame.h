@@ -14,7 +14,7 @@ private:
     // Checks to see if the frame is edited
     bool frameHasChanged;
      // QImage holds the RGBA values
-    QImage imageData;
+    QImage* imageData;
     //Integer to represent the current tool/brush selected
     int currentTool;
     //Integer to keep track of pixel size
@@ -37,6 +37,17 @@ public:
      * @param height of the frame
      */
     Frame(int width, int height);
+
+    Frame(const Frame &other);
+
+    Frame &operator=(Frame other);
+
+    /**
+     * @brief Destructor
+     */
+    ~Frame();
+
+
 
     /**
      * @brief getImage

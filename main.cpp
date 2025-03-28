@@ -9,10 +9,5 @@ int main(int argc, char *argv[])
     Sprite m(nullptr);
     MainWindow w(&m);
     w.show();
-
-    //m.loadSprite(QString("test.spp"));
-
-    m.saveSprite(QString("test2"));
-
     return a.exec();
 }
