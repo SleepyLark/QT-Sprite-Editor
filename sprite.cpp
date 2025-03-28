@@ -3,7 +3,6 @@
 #include "frame.h"
 #include "json.h"
 #include <fstream>
-#include <iostream>
 #include <vector>
 
 using json = nlohmann::json;
@@ -11,11 +10,13 @@ using std::vector;
 using std::ifstream;
 using std::ofstream;
 using std::string;
-using std::to_string;
 
-Sprite::Sprite():height(0), width(0), fps(0) {}
+Sprite::Sprite(QObject *parent)
+    : QObject{parent},height(0), width(0),frames{}, fps(0), currentFramesIndex(0){}
 
-Sprite::Sprite(int height, int width, int fps): height(height), width(width), fps(fps) {}
+Sprite::Sprite():QObject{nullptr}, height(0), width(0),frames{}, fps(0), currentFramesIndex(0) {}
+
+Sprite::Sprite(int width, int height, int fps): height(height), width(width), frames(), fps(fps), currentFramesIndex(0) {}
 
 void Sprite::save(string filename)
 {
@@ -45,12 +46,79 @@ void Sprite::load(string filename) // NOT FINISHED
         // TODO: probably need to do error handling as well
         // (ex. improper values, missing data members in JSON, etc.)
         // either could check it here or handle it in `from_json()` and throw an exception from there.
-        *this = jsonToLoad.get<Sprite>();
+        from_json(jsonToLoad, *this);
+
+        //TODO: need a signal to send current frame to canvas/frame
+        inputFile.close();
     }
     else
     {
         // file doesn't exist or couldn't be opened
         // emit loadError();
+    }
+}
+
+int Sprite::getHeight()
+{
+    return this->height;
+}
+
+int Sprite::getWidth()
+{
+    return this->width;
+}
+
+int Sprite::getFPS()
+{
+    return this->fps;
+}
+
+void Sprite::setHeight(int height)
+{
+    this->height = height;
+}
+
+void Sprite::setWidth(int width)
+{
+    this->width = width;
+}
+
+void Sprite::setFPS(int fps)
+{
+    this->fps = fps;
+}
+
+vector<Frame> Sprite::getAllFrames()
+{
+    return this->frames;
+}
+
+Frame Sprite::getFrame(int index)
+{
+    return frames.at(index);
+}
+
+void Sprite::addFrame(int index)
+{
+    if(index < 0 || index >= frames.size())
+    {
+        frames.push_back(Frame(width,height));
+    }
+    else
+    {
+        frames.emplace(frames.begin() + index, Frame(width,height));
+    }
+}
+
+void Sprite::removeFrame(int index)
+{
+    if(index < 0 || index >= frames.size())
+    {
+        frames.pop_back();
+    }
+    else
+    {
+        frames.erase(frames.begin() + index);
     }
 }
 
@@ -60,7 +128,7 @@ void to_json(json& jsonData, const Sprite& sprite)
                 {"height",sprite.height},
                 {"width",sprite.width},
                 {"fps",sprite.fps},
-                {"frames",sprite.frames} // Frame needs to have a to_json() method for this to work
+                {"frames",sprite.frames}
     };
 }
 
@@ -83,11 +151,16 @@ void from_json(const json& jsonData, Sprite& sprite)
     }
 
     sprite.frames = framesToLoad; // replace vector with our new vector of frames.
-
-    //need a signal to send current frame to canvas/frame
 }
 
-void Sprite::saveSprite(const QString& fileName){
+void Sprite::saveSprite(const QString& fileName)
+{
     string file = fileName.toStdString();
     save(file);
+}
+
+void Sprite::loadSprite(const QString& fileName)
+{
+    string file = fileName.toStdString();
+    load(file);
 }

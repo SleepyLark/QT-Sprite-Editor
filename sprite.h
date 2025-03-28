@@ -11,31 +11,16 @@ using json = nlohmann::json;
  * @class Sprite
  * @brief The Sprite class
  */
-class Sprite
+class Sprite : public QObject
 {
     Q_OBJECT
 
 private:
     int height;                // Height of the image
-    int width;                 // Weidth of the image
+    int width;                 // Width of the image
     std::vector<Frame> frames; // The Frame data of the Sprite
     int fps;                   // The given frames per second in the creation of the sprite
     int currentFramesIndex;    // The index in the frames vector which the current shown frame is at
-
-public:
-
-    /**
-     * @brief Sprite default constructor. Sets all values to 0; Needed inorder to use the JSON library
-     */
-    Sprite();
-
-    /**
-     * @brief Sprite The whole animation of the sprite which holds all the frames, all the data, all the fps.
-     * @param height the height of the sprite
-     * @param width the width of the sprite
-     * @param fps the speed at which the sprite's animation plays out (in frames per second)
-     */
-    Sprite(int height, int width, int fps);
 
     /**
      * @brief save Converts the sprite into a JSON string then saves it to the file given by filename
@@ -48,6 +33,27 @@ public:
      * @param: filename The name of the file to load from
      */
     void load(std::string filename);
+
+public:
+
+    /**
+     * @brief Sprite default constructor. Sets all values to 0; Needed inorder to use the JSON library
+     */
+    Sprite();
+
+    /**
+     * @brief Sprite Constructs the model.
+     * @param parent The QObject that holds this object
+     */
+    explicit Sprite(QObject *parent = nullptr);
+
+    /**
+     * @brief Sprite The whole animation of the sprite which holds all the frames, all the data, all the fps.
+     * @param height the height of the sprite
+     * @param width the width of the sprite
+     * @param fps the speed at which the sprite's animation plays out (in frames per second)
+     */
+    Sprite(int height, int width, int fps); // probably doesn't need this constructor since I believe this is built first in 'main.cpp' so we won't know what the size is until after the user says.
 
     /**
      * @brief getHeight Returns the height of the sprite
@@ -67,6 +73,7 @@ public:
      */
     int getFPS();
 
+
     /**
      * @brief getAllFrames Returns the vector containing all of the frames in the sprite
      * @return Vector containg all of the frames in the sprite
@@ -75,9 +82,26 @@ public:
 
     /**
      * @brief getFrame Returns the currently selectly frame in the sprite
+     * @param index position in vector
      * @return The currently selected frame in the sprite
      */
-    Frame getFrame();
+    Frame getFrame(int index);
+
+    /**
+     * @brief addFrame add a new empty Frame to the vector
+     * @param index where to add it in the vector, default and out-of-range numbers will append a Frame to the end.
+     */
+    void addFrame(int index=-1);
+
+    /**
+     * @brief removeFrame removes a Frame from the vector
+     * @param index where to add it in the vector, default and out-of-range numbers will delete the Frame to the end.
+     */
+    void removeFrame(int index=-1);
+
+
+
+    //====[JSON]====
 
     /**
      * @brief to_json: method called by the JSON library to generate a dictionary of data members to be saved as a JSON object. Should be called when using '='.
@@ -107,7 +131,11 @@ signals:
 
 public slots:
     void saveSprite(const QString& fileName);
+    void loadSprite(const QString& fileName);
 
+    void setHeight(int height);
+    void setWidth(int width);
+    void setFPS(int fps);
 };
 
 #endif // SPRITE_H
