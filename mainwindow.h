@@ -59,7 +59,14 @@ private slots:
      */
     void saveTriggered();
 
-    void handleFileName(const QString& fileName);
+    /**
+     * @brief loadTriggered: Called when load option is clicked within the File menu.
+     * Opens a QFileDialog to handle file selection.
+     */
+    void loadTriggered();
+
+    //uncomment if we use fallback methods for connecting dialog to model
+    // void handleFileName(const QString& fileName);
 
     // Extra Slots TBD
     // void onFrameChanged();
@@ -114,6 +121,17 @@ private:
      */
     //QColor currentColor;
 signals:
+    /**
+     * @brief spriteSave: Emitted when a filename is given to the file save dialog box.
+     * @param fileName: the filename to save given as a QString.
+     */
     void spriteSave(const QString& fileName);
+
+    /**
+     * @brief spriteLoad: Emitted when a file is selected from the load dialog box.
+     * @param fileName: the filename to load given as a QString.
+     */
+    void spriteLoad(const QString& fileName);
+
 };
 #endif // MAINWINDOW_H

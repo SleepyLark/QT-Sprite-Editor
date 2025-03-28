@@ -1,9 +1,9 @@
 #include "sprite.h"
-
 #include "frame.h"
 #include "json.h"
 #include <fstream>
 #include <vector>
+
 //TODO: ADD COPY CONSTRUCTOR
 using json = nlohmann::json;
 using std::vector;
@@ -31,7 +31,6 @@ void Sprite::save(string filename)
     if(outputFile.is_open())
     {
         json jsonData = *this;
-
         outputFile << std::setw(4) << jsonData;
         outputFile.close();
     }
