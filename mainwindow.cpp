@@ -5,10 +5,9 @@
 
 using std::string;
 
-MainWindow::MainWindow(QWidget *parent)
-    : QMainWindow(parent)
-    , ui(new Ui::MainWindow),
-    sprite(new Sprite),
+MainWindow::MainWindow(Sprite* model, QWidget *parent)
+    : QMainWindow(parent),
+    ui(new Ui::MainWindow),
     canvas(new Canvas)
 {
     ui->setupUi(this);
@@ -18,7 +17,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     // fall back if dialog to sprite direct connect does not work.
     connect(dialog, &Dialog::fileNameSent, this, &MainWindow::handleFileName);
-    connect(this, &MainWindow::spriteSave, sprite, &Sprite::saveSprite);
+    connect(this, &MainWindow::spriteSave, model, &Sprite::saveSprite);
 }
 
 MainWindow::~MainWindow()
