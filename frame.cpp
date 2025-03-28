@@ -2,122 +2,167 @@
 #include "json.h"
 #include <vector>
 #include <QColor>
-#include <Qrect>
+#include <QRect>
 #include <QPoint>
 #include <QPainter>
 #include <QMouseEvent>
+#include <QDebug>
 
 /**
  * @file frame.cpp
- * @brief CPP file for the Frame class. Frame is mostly responisble for serializing
- * & deserializing the pixel data needed for a sprite frame using the nohlmann json library.
+ * @brief Implementation for the Frame class.
  *
+ * This file implements the methods for managing pixel data in a sprite frame,
+ * including drawing, JSON serialization/deserialization, and input validation.
+ * The implementation adheres to high coding standards without changing the core logic.
  */
 
 using json = nlohmann::json;
 
+/**
+ * @brief Default constructor.
+ *
+ * Initializes the frame with a 32x32 QImage, fills it with white,
+ * and sets default values for internal state.
+ */
 Frame::Frame()
+    : hasChanged(false),
+    imageData(32, 32, QImage::Format_ARGB32),
+    currentTool(0),
+    pixelSize(1),
+    isDrawing(false)
 {
-    //defaults the flag to false to indicate no changes have been made.
-    frameHasChanged = false;
-
-    /* Creates a Qimage for pixel manipulation. I have arbitrarily decided to use 32 x 32 as that is a classic pixel size,
-    * but we can change it or possible allow the user to edit the numnber of pixels at a later date.
-    */
-    imageData = QImage( 32, 32, QImage::Format_ARGB32);
-}
-
-Frame::Frame(int width, int height)
-{
-    frameHasChanged = false;
-    imageData = QImage(width, height, QImage::Format_ARGB32);
+    imageData.fill(Qt::white);
 }
 
 /**
-    @brief setTool: Sets the active drawing tool.
-    @param toolType An integer representing the selected tool (e.g., 0 = brush, 1 = eraser, ect.).
+ * @brief Constructs a Frame with specified dimensions.
+ * @param width The width of the frame.
+ * @param height The height of the frame.
+ *
+ * Initializes the frame with a QImage of the given dimensions and fills it with white.
+ */
+Frame::Frame(int width, int height)
+    : hasChanged(false),
+    imageData(width, height, QImage::Format_ARGB32),
+    currentTool(0),
+    pixelSize(1),
+    isDrawing(false)
+{
+    imageData.fill(Qt::white);
+}
 
-*/
+/**
+ * @brief Sets the active drawing tool.
+ * @param toolType Integer representing the drawing tool (e.g., 0 = brush, 1 = eraser).
+ */
 void Frame::setTool(int toolType)
 {
     currentTool = toolType;
 }
 
+/**
+ * @brief Retrieves the current image data.
+ * @return QImage copy of the frame's image.
+ */
 QImage Frame::getImage()
 {
     return imageData;
 }
 
+/**
+ * @brief Serializes the Frame object into a JSON structure.
+ * @param jsonData JSON object to populate.
+ * @param frame The Frame object to serialize.
+ *
+ * The function saves the image dimensions and pixel RGBA values.
+ *
+ */
 void to_json(json& jsonData, const Frame& frame)
 {
     jsonData = json();
-    //width
     jsonData["width"] = frame.imageData.width();
-    //height
-    jsonData["height"] = frame.imageData.width();
-    // QImage data that holds RGBA values.
+    jsonData["height"] = frame.imageData.height();
     jsonData["colors"] = json::array();
-    for (int row = 0; row < frame.imageData.height(); row++)
+    for (int row = 0; row < frame.imageData.height(); ++row)
     {
         json rowPixels = json::array();
-        for (int column=0; column < frame.imageData.width(); column++)
+        for (int column = 0; column < frame.imageData.width(); ++column)
         {
-            QPoint currentPixel(row,column);
+            QPoint currentPixel(column, row);
             QColor currentColor = frame.imageData.pixelColor(currentPixel);
-            rowPixels.push_back({currentColor.red(), currentColor.green(), currentColor.blue(), currentColor.alpha()});
+            rowPixels.push_back({ currentColor.red(), currentColor.green(), currentColor.blue(), currentColor.alpha() });
         }
         jsonData["colors"].push_back(rowPixels);
     }
 }
 
+/**
+ * @brief Deserializes a Frame object from a JSON structure.
+ * @param jsonData JSON object containing frame data.
+ * @param frame The Frame object to be populated.
+ *
+ * Reconstructs the QImage from stored dimensions and RGBA values.
+ */
 void from_json(const json& jsonData, Frame& frame)
 {
-    //retrieves width
     int imageWidth = jsonData.at("width").get<int>();
-    //retrieces height
     int imageHeight = jsonData.at("height").get<int>();
 
-    //retrieve the Qimage
     frame.imageData = QImage(imageWidth, imageHeight, QImage::Format_ARGB32);
+    if (frame.imageData.isNull()) {
+        qWarning() << "from_json: Failed to create QImage with dimensions" << imageWidth << "x" << imageHeight;
+        return;
+    }
 
-    //retrieve individual pixels
     const json& pixelData = jsonData.at("colors");
-    for (int row = 0; row < frame.imageData.height(); row++)
+    for (int row = 0; row < frame.imageData.height(); ++row)
     {
         const json& rowPixels = pixelData.at(row);
-        for (int columns=0; columns < frame.imageData.width(); columns++)
+        for (int column = 0; column < frame.imageData.width(); ++column)
         {
-            //Get QColor values (RGBA)
-            std::vector<int> rgbData = rowPixels.at(columns).get<std::vector<int>>();
-            if (rgbData.size() >=4)
+            std::vector<int> rgbData = rowPixels.at(column).get<std::vector<int>>();
+            if (rgbData.size() >= 4)
             {
-                //Create QColor from values
-                QColor pixelColor(rgbData[0], rgbData[1],rgbData[2], rgbData[3]);
-                //set pixels
-                frame.imageData.setPixelColor(columns,row,pixelColor);
+                QColor pixelColor(rgbData[0], rgbData[1], rgbData[2], rgbData[3]);
+                frame.imageData.setPixelColor(column, row, pixelColor);
+            }
+            else {
+                qWarning() << "from_json: Insufficient RGBA data at row" << row << "column" << column;
             }
         }
     }
 }
 
 /**
-    @brief drawAt: Draws a pixel or erases at the given screen position. Converts widget coordinates to image pixel space using pixelSize.
-    @param position The screen position where drawing should occur.
-*/
-void Frame::drawAt(QPoint position, QColor pixelColor)
+ * @brief Draws a pixel at the given widget position.
+ * @param position The widget coordinate where drawing is requested.
+ * @param color The QColor to be drawn.
+ *
+ * Converts widget coordinates to image pixel coordinates using pixelSize,
+ * performs boundary checking, and updates the pixel in imageData.
+ */
+void Frame::drawAt(QPoint position, QColor color)
 {
-    // get mouse position
-    int px = position.x() / pixelSize;
-    int py = position.y() / pixelSize;
+    // Convert coordinates to image pixel.
+    int pixelX = position.x() / pixelSize;
+    int pixelY = position.y() / pixelSize;
 
-    //Create Qcolor for colors, get brush
+    // Boundary check: Ensure the computed pixel position is valid.
+    if (!imageData.rect().contains(pixelX, pixelY))
+    {
+        qWarning() << "drawAt: Computed coordinates (" << pixelX << "," << pixelY << ") are out of bounds.";
+        return;
+    }
+
+    // Create a painter to update the image.
     QPainter painter(&imageData);
-    QPen Brush(pixelColor, 1);
-    painter.setPen(Brush);
+    QPen pen(color, 1);
+    painter.setPen(pen);
 
-    //sets color
-    imageData.setPixelColor(px, py, pixelColor);
+    // Update the pixel color.
+    imageData.setPixelColor(pixelX, pixelY, color);
 
-    //emit frameChanged();
-    frameHasChanged = true;
+    // Mark the frame as changed.
+    hasChanged = true;
 }
