@@ -579,6 +579,19 @@
       <string>PushButton</string>
      </property>
     </widget>
+    <widget class="QPushButton" name="colorPickerButton">
+     <property name="geometry">
+      <rect>
+       <x>20</x>
+       <y>170</y>
+       <width>80</width>
+       <height>24</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>PushButton</string>
+     </property>
+    </widget>
    </widget>
    <widget class="Canvas" name="canvas" native="true">
     <property name="geometry">
@@ -609,7 +622,7 @@
      <x>0</x>
      <y>0</y>
      <width>800</width>
-     <height>24</height>
+     <height>21</height>
     </rect>
    </property>
    <widget class="QMenu" name="menuFile">

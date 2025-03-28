@@ -1,5 +1,6 @@
 #include "drawingtoolbar.h"
 #include <QAction>
+#include <QPushButton>
 
 DrawingToolBar::DrawingToolBar(QWidget *parent)
     : QToolBar(parent)
