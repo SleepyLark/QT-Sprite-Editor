@@ -11,7 +11,6 @@ CONFIG += c++17
 SOURCES += \
     animationpreview.cpp \
     canvas.cpp \
-    colorpicker.cpp \
     dialog.cpp \
     drawingtoolbar.cpp \
     frame.cpp \
@@ -24,7 +23,6 @@ SOURCES += \
 HEADERS += \
     animationpreview.h \
     canvas.h \
-    colorpicker.h \
     dialog.h \
     drawingtoolbar.h \
     frame.h \

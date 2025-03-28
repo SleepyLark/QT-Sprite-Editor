@@ -10,6 +10,8 @@
 #include "sprite.h"
 #include "canvas.h"
 #include "dialog.h"
+#include <QColor>
+#include <QColorDialog>
 
 using std::string;
 
@@ -70,21 +72,22 @@ private:
     Sprite* sprite;
     Canvas* canvas;
     Dialog* dialog;
-
     /**
      * @brief canvas: The Canvas which the user draws upon
      */
     //QPainter canvas;
 
     /**
-     * @brief drawingToolbar: The Tool bar consisting of the tools needed to draw on the canvas
+     * @brief Handles the selection of a drawing tool from the toolbar.
+     * @param tool The selected tool.
      */
-    //QToolBar drawingToolbar;
+    void onToolSelected(DrawingToolBar::ToolType tool);
 
     /**
-     * @brief colorPicker: The Color/wheel/panel/rectangle to choose the colors
+     * @brief Handles the activation of the color picker tool.
      */
-    //QColorDialog colorPicker;
+    void onColorChanged(const QColor &color);
+
 
     /**
      * @brief animationPreview: Previews the current frames in a panel
