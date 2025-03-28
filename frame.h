@@ -6,25 +6,25 @@
 #include <QMouseEvent>
 #include <QColor>
 
-// Alias for the JSON library for brevity.
+// Alias for the JSON library.
 using json = nlohmann::json;
 
 /**
  * @class Frame
  * @brief Represents a single sprite frame with pixel data.
  *
- * The Frame class encapsulates a QImage for storing RGBA pixel data,
+ * The Frame class encapsulates a dynamically allocated QImage for storing RGBA pixel data,
  * supports drawing operations, and handles JSON serialization/deserialization.
  * Extensive input validation and boundary checking ensure smooth animations.
  */
 class Frame {
 private:
-    bool hasChanged;         ///< Flag indicating if the frame has been modified.
-    QImage imageData;        ///< QImage storing RGBA pixel data.
-    int currentTool;         ///< Integer representing the current drawing tool (e.g., 0 = brush, 1 = eraser).
-    int pixelSize;           ///< Factor for converting widget coordinates to image pixel coordinates.
-    bool isDrawing;          ///< True if a drawing operation is in progress.
-    QColor currentPixelColor;///< (Optional) Stores current pixel color; currently not used.
+    bool frameHasChanged;         ///< Flag indicating if the frame has been modified.
+    QImage* imageData;            ///< Pointer to a QImage storing RGBA pixel data.
+    int currentTool;              ///< Current drawing tool (e.g., 0 = brush, 1 = eraser).
+    int pixelSize;                ///< Factor for converting widget coordinates to image pixel coordinates.
+    bool isDrawing;               ///< True if a drawing operation is in progress.
+    QColor currentPixelColor;     ///< (Optional) Stores current pixel color; currently not used.
 
 public:
     /**
@@ -41,16 +41,23 @@ public:
      */
     Frame(int width, int height);
 
+    /**
+     * @brief Copy constructor.
+     * @param other The Frame object to copy.
+     */
     Frame(const Frame &other);
 
+    /**
+     * @brief Assignment operator.
+     * @param other The Frame object to assign from.
+     * @return Reference to the assigned Frame.
+     */
     Frame &operator=(Frame other);
 
     /**
-     * @brief Destructor
+     * @brief Destructor.
      */
     ~Frame();
-
-
 
     /**
      * @brief Retrieves the current image data.
@@ -61,7 +68,7 @@ public:
     /**
      * @brief Draws a pixel at the specified widget position.
      *
-     * Converts the provided widget coordinates to image pixel coordinates using pixelSize,
+     * Converts widget coordinates to image pixel coordinates using pixelSize,
      * checks boundaries to prevent errors, and sets the pixel to the specified color.
      *
      * @param position The position in widget coordinates where drawing should occur.
@@ -76,7 +83,6 @@ public:
      * @param frame The Frame object to serialize.
      *
      * Converts image dimensions and pixel color data into a JSON structure.
-     * NOTE: The original logic stores the width for both "width" and "height".
      */
     friend void to_json(json& jsonData, const Frame& frame);
 
@@ -93,9 +99,22 @@ public:
      */
     void setTool(int toolType);
 
-    // Mouse event handlers (for potential integration with a drawing canvas).
+    /**
+     * @brief Handles mouse press events.
+     * @param event The QMouseEvent containing event details.
+     */
     void mousePressEvent(QMouseEvent *event);
+
+    /**
+     * @brief Handles mouse move events.
+     * @param event The QMouseEvent containing event details.
+     */
     void mouseMoveEvent(QMouseEvent *event);
+
+    /**
+     * @brief Handles mouse release events.
+     * @param event The QMouseEvent containing event details.
+     */
     void mouseReleaseEvent(QMouseEvent *event);
 };
 

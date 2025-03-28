@@ -62,12 +62,6 @@ private slots:
      */
     void onFPSValueChanged(int fpsValue);
 
-    /**
-     * @brief Processes changes in the easing type selection.
-     * @param easingType The newly selected easing type.
-     */
-    void onEasingTypeChanged(const QString& easingType);
-
 private:
 
     /**
