@@ -79,6 +79,8 @@ private:
     Sprite* sprite;
     Canvas* canvas;
     Dialog* dialog;
+    QColor lastColor1;
+    QColor lastColor2;
     /**
      * @brief canvas: The Canvas which the user draws upon
      */
