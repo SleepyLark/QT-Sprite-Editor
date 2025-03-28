@@ -10,13 +10,16 @@ using std::string;
 MainWindow::MainWindow(Sprite* model, QWidget *parent)
     : QMainWindow(parent),
     ui(new Ui::MainWindow),
-    canvas(new Canvas),
     lastColor1(Qt::white),  // Start with white as default color
     lastColor2(Qt::white),
     dialog(new Dialog(this))
-
 {
+    model->setHeight(32);
+    model->setWidth(32);
+    model->addFrame();
     ui->setupUi(this);
+
+    ui->canvas->setFrame(model->getFrame(0));
     //connect(ui->canvas, &Canvas::frameChanged, this, &MainWindow::onFrameChanged);
 
     connect(ui->actionSave, &QAction::triggered, this, &MainWindow::saveTriggered);
@@ -114,8 +117,3 @@ void MainWindow::onColorChanged(const QColor &color) {
         ui->colorHistoryButton2->setStyleSheet("background-color: " + lastColor2.name());
     }
 }
-
-
-
-
-
