@@ -21,10 +21,16 @@ Frame::Frame()
     //defaults the flag to false to indicate no changes have been made.
     frameHasChanged = false;
 
-    /* Creates a Qimage for pixel manipulation. I have arbitrarily decided to use 32 x 28 as that is a classic pixel size,
+    /* Creates a Qimage for pixel manipulation. I have arbitrarily decided to use 32 x 32 as that is a classic pixel size,
     * but we can change it or possible allow the user to edit the numnber of pixels at a later date.
     */
     imageData = QImage( 32, 32, QImage::Format_ARGB32);
+}
+
+Frame::Frame(int width, int height)
+{
+    frameHasChanged = false;
+    imageData = QImage(width, height, QImage::Format_ARGB32);
 }
 
 /**

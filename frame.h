@@ -2,7 +2,7 @@
 #define FRAME_H
 
 #include "json.h"
-#include <vector>
+
 #include <QImage>
 #include <QMouseEvent>
 
@@ -22,7 +22,7 @@ private:
     //Flag to recognize if we are currently drawing.
     bool drawing;
     // Stores RGBA values
-    QColor pixelColor;
+    QColor pixelColor; //is this needed? it's currently not being used in the class
 
 
 public:
@@ -30,6 +30,13 @@ public:
      * @brief Frame: The frame with the pixel data
      */
     Frame();
+
+    /**
+     * @brief Frame The frame with the pixel data
+     * @param width of the frame
+     * @param height of the frame
+     */
+    Frame(int width, int height);
 
     /**
      * @brief getImage
@@ -42,6 +49,8 @@ public:
      * Tracks the position and color in the canvas.
      */
     void drawAt(QPoint position, QColor pixelColor);
+
+    //====[JSON]====
 
     /**
      * @brief to_json: method called by the JSON library to generate a dictionary of data members to be saved as a JSON object. Should be called when using '='.
