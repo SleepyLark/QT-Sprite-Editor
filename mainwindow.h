@@ -89,6 +89,8 @@ private:
     Canvas* canvas;
     Dialog* dialog;
     bool changed;
+    QColor lastColor1;
+    QColor lastColor2;
 
     /**
      * @brief canvas: The Canvas which the user draws upon

@@ -10,7 +10,9 @@ using std::string;
 MainWindow::MainWindow(Sprite* model, QWidget *parent)
     : QMainWindow(parent),
     ui(new Ui::MainWindow),
-    canvas(new Canvas)
+    canvas(new Canvas),
+    lastColor1(Qt::white),
+    lastColor2(Qt::white)
 {
     ui->setupUi(this);
     //connect(ui->canvas, &Canvas::frameChanged, this, &MainWindow::onFrameChanged);
@@ -29,6 +31,24 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
     connect(ui->actionNew, &QAction::triggered, this, &MainWindow::newTriggered);
     connect(this,&MainWindow::spriteNew, model, &Sprite::newSpriteRequested);
 
+
+    ui->brushButton->setIcon(QIcon(":/icons/paintbrush-solid.svg"));
+    ui->brushButton->setIconSize(QSize(32, 32));
+
+    ui->eraserButton->setIcon(QIcon(":/icons/eraser-solid.svg"));
+    ui->eraserButton->setIconSize(QSize(32, 32));
+
+    ui->paintBucketButton->setIcon(QIcon(":/icons/fill-solid.svg"));
+    ui->paintBucketButton->setIconSize(QSize(32, 32));
+
+    ui->eyeDropperButton->setIcon(QIcon(":/icons/eye-dropper-solid.svg"));
+    ui->eyeDropperButton->setIconSize(QSize(32, 32));
+
+    ui->drawRectangleButton->setIcon(QIcon(":/icons/square-regular.svg"));
+    ui->drawRectangleButton->setIconSize(QSize(32, 32));
+
+    ui->drawCircleButton->setIcon(QIcon(":/icons/circle-regular.svg"));
+    ui->drawCircleButton->setIconSize(QSize(32, 32));
 
     // Connect UI buttons directly to tool selection
     connect(ui->brushButton, &QPushButton::clicked, [=]() { onToolSelected(DrawingToolBar::Brush); });
@@ -112,6 +132,21 @@ void MainWindow::onToolSelected(DrawingToolBar::ToolType tool) {
 void MainWindow::onColorChanged(const QColor &color) {
     // Testing to see if the color is selected. It gives a hexadecimal number for the color id
     qDebug() << "Selected Color: " << color.name();
+
+    if (color.isValid()) {
+        lastColor2 = lastColor1;  // Move old color to lastColor2
+        lastColor1 = color;       // Set new color
+
+        qDebug() << "Selected Color: " << color.name();
+        qDebug() << "Last Color 1: " << lastColor1.name();
+        qDebug() << "Last Color 2: " << lastColor2.name();
+
+        // Optionally update buttons if you have UI elements for the colors
+        ui->colorHistoryButton1->setStyleSheet("background-color: " + lastColor1.name());
+        ui->colorHistoryButton2->setStyleSheet("background-color: " + lastColor2.name());
+    }
+
+
 }
 
 void MainWindow::changedStatus(bool changed){
