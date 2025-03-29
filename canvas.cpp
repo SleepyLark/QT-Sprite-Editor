@@ -5,10 +5,9 @@
 
 
 Canvas::Canvas(QWidget *parent)
-    : QWidget(parent), currentFrame(nullptr), currentColor(Qt::black), currentTool(0), pixelSize(15), drawing(false)
+    : QWidget(parent), currentFrame(nullptr), currentColor(Qt::black), currentTool(0), pixelSize(1), drawing(false)
 {
-    image = QImage(32, 28, QImage::Format_ARGB32);// this and pixSize linked. find balance or sum.. width then height
-    image.fill(Qt::white);
+    image = QImage(400, 400, QImage::Format_ARGB32);// this and pixSize linked. find balance or sum.. width then height
 
     this->setFixedSize(image.width() * pixelSize, image.height() * pixelSize);//makes it look like your drawing the pixels... kinda
     qDebug("here!");
@@ -27,9 +26,11 @@ void Canvas::setFrame(Frame *frame) {
     currentFrame = frame;
 
     if (currentFrame) {
-        image = currentFrame->getImage(); // sync right away
+        image = currentFrame -> getImage().scaled(400, 400, Qt::AspectRatioMode(Qt::KeepAspectRatio), Qt::TransformationMode(Qt::SmoothTransformation));
+        image.fill(Qt::white);
+        QImage frameImage = currentFrame ->getImage();
+        frameImage.height() > frameImage.width() ? pixelSize = 400 / frameImage.height() : pixelSize = 400 / frameImage.width();
     }
-
     qDebug("currentFrame!");
     update();
 }
@@ -88,9 +89,6 @@ void Canvas::paintEvent(QPaintEvent *event) {
 
 
 void Canvas::mousePressEvent(QMouseEvent *event) {
-    if (event->button() == Qt::RightButton) {
-        currentTool = 1;
-    }
     drawing = true;
     QPoint currentPoint = event->position().toPoint();
     drawAt(currentPoint);
@@ -100,10 +98,6 @@ void Canvas::mousePressEvent(QMouseEvent *event) {
 
 void Canvas::mouseMoveEvent(QMouseEvent *event) {// but maybe left and right wont matter
     if (drawing){
-        if ((event->buttons() & Qt::RightButton) && drawing) {
-            currentTool = 1;
-        }
-
         QPoint currentPoint = event->position().toPoint();
         drawAt(currentPoint);
         qDebug("MouseMove!");
@@ -114,7 +108,6 @@ void Canvas::mouseReleaseEvent(QMouseEvent *event) {//stops drawing
     drawing = false;
 
 }
-
 
 void Canvas::drawAt(QPoint position) {
     if (!currentFrame) {
@@ -130,12 +123,16 @@ void Canvas::drawAt(QPoint position) {
     painter.setPen(Brush);
 
     if (currentTool == 0) {///handles erasing here
+        painter.setCompositionMode(QPainter::CompositionMode_SourceOver);
         painter.drawPoint(px, py);
         currentFrame->drawAt(position, currentColor);
     } else if (currentTool == 1) {
-        painter.setPen(QPen(Qt::white));
+        painter.setCompositionMode(QPainter::CompositionMode_Source);
+        QPen eraser(Qt::transparent,1);
+        painter.setPen(eraser);
         painter.drawPoint(px, py);
-        currentFrame->drawAt(position, Qt::white);
+
+        currentFrame->drawAt(position, Qt::transparent);
     }
 
     //emit frameChanged();//notifies drawAt in the frame

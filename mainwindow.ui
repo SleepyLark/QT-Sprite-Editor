@@ -624,8 +624,8 @@
      <rect>
       <x>150</x>
       <y>10</y>
-      <width>401</width>
-      <height>391</height>
+      <width>400</width>
+      <height>400</height>
      </rect>
     </property>
     <property name="sizePolicy">

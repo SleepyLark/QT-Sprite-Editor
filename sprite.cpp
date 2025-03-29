@@ -18,7 +18,10 @@ Sprite::Sprite()
     : QObject{nullptr}, height(0), width(0),frames({}), fps(0), changesMade(false), currentFramesIndex(0) {}
 
 Sprite::Sprite(int width, int height, int fps)
-    : height(height), width(width), frames({}), fps(fps), currentFramesIndex(0) {}
+    : height(height), width(width), frames({}), fps(fps), currentFramesIndex(0)
+    {
+        addFrame(0);
+    }
 
 Sprite::~Sprite()
 {
@@ -184,5 +187,9 @@ void Sprite::changedStatusRequested(){
 }
 
  void Sprite::newSpriteRequested(int height, int width){
-     Sprite(width, height, this->fps);
+     this->height = height;
+     this->width = width;
+     this->currentFramesIndex=0;
+     this->frames.clear();
+     addFrame(0);
  }

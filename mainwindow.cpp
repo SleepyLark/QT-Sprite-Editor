@@ -10,6 +10,7 @@ using std::string;
 MainWindow::MainWindow(Sprite* model, QWidget *parent)
     : QMainWindow(parent),
     ui(new Ui::MainWindow),
+    sprite(model),
     canvas(new Canvas),
     lastColor1(Qt::white),
     lastColor2(Qt::white)
@@ -64,6 +65,9 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
             onColorChanged(color);  // Call your existing slot directly
         }
     });
+
+    newTriggered();
+    // ui->canvas->setFrame(model->getFrame(0));
 
 }
 
@@ -120,6 +124,7 @@ void MainWindow::newTriggered(){
         emit spriteNew(height, width);
     }
 
+    ui->canvas->setFrame(sprite->getFrame(0));
 
 }
 

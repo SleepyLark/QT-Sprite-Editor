@@ -191,11 +191,11 @@ void Frame::drawAt(QPoint position, QColor pixelColor)
     int pixelY = position.y() / pixelSize;
 
     // Boundary checking to ensure valid drawing area.
-    if (!imageData->rect().contains(pixelX, pixelY))
-    {
-        qWarning() << "Attempted to draw out-of-bounds at pixel (" << pixelX << "," << pixelY << ").";
-        return;
-    }
+    // if (!imageData->rect().contains(pixelX, pixelY))
+    // {
+    //     qWarning() << "Attempted to draw out-of-bounds at pixel (" << pixelX << "," << pixelY << ").";
+    //     return;
+    // }
 
     // Draw the pixel.
     QPainter painter(imageData);

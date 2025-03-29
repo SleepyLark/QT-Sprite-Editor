@@ -83,7 +83,6 @@ public:
      */
     void setOnionLayers(QVector<QImage> beforeFrames, QVector<QImage> afterFrames);
 
-
 private:
 
     // pointer to the current Frame (model) being edited and displayed.
