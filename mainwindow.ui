@@ -556,7 +556,7 @@
     <widget class="QPushButton" name="drawCircleButton">
      <property name="geometry">
       <rect>
-       <x>10</x>
+       <x>70</x>
        <y>110</y>
        <width>41</width>
        <height>41</height>
@@ -569,7 +569,7 @@
     <widget class="QPushButton" name="drawRectangleButton">
      <property name="geometry">
       <rect>
-       <x>70</x>
+       <x>10</x>
        <y>110</y>
        <width>41</width>
        <height>41</height>

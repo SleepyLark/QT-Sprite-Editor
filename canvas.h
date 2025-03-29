@@ -10,6 +10,16 @@ class Canvas: public QWidget
     Q_OBJECT
 
 public:
+
+    enum Tool {
+        Pencil,
+        Eraser,
+        Rectangle,
+        Circle,
+        Eyedropper,
+        PaintBucket
+    };
+
     /**
      * @brief Canvas: Constructs the Canvas widget for displaying and editing pixel art.
      * Initializes internal drawing state and sets default drawing tool and color.
@@ -21,7 +31,7 @@ public:
      * @brief setTool: Sets the current drawing tool to be used (e.g., brush or eraser).
      * @param toolType Integer representing the selected tool (0 = brush, 1 = eraser).
      */
-    void setTool(int toolType);
+    void setTool(Tool toolType);
 
     /**
      * @brief setColor: Sets the drawing color used when the brush tool is active.
@@ -83,6 +93,9 @@ public:
      */
     void setOnionLayers(QVector<QImage> beforeFrames, QVector<QImage> afterFrames);
 
+    //Richard is testing fill
+    void floodFill(int x, int y, QColor oldColor, QColor newColor);
+
 private:
 
     // pointer to the current Frame (model) being edited and displayed.
@@ -90,7 +103,7 @@ private:
     // the currently selected drawing color used by the brush tool.
     QColor currentColor;
     // indicates the active drawing tool
-    int currentTool;
+    Tool currentTool;
     // tracks whether the user is currently performing a drawing action.
     bool drawing;
     // local copy of the frame's image data used for rendering in the view.
@@ -110,6 +123,9 @@ private:
     QVector<QImage> onionLayersAfter;
     // internal toggle
     bool onionVisible = false;
+    QPoint startPoint;  // Start position of the shape
+    QPoint endPoint;    // Current end position while drawing
+
 
     /**
      * @brief draw: Draws on the canvas at the specified position.

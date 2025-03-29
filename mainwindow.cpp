@@ -52,12 +52,12 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
     ui->drawCircleButton->setIconSize(QSize(32, 32));
 
     // Connect UI buttons directly to tool selection
-    connect(ui->brushButton, &QPushButton::clicked, [=]() { onToolSelected(DrawingToolBar::Brush); });
-    connect(ui->eraserButton, &QPushButton::clicked, [=]() { onToolSelected(DrawingToolBar::Eraser); });
-    connect(ui->paintBucketButton, &QPushButton::clicked, [=]() { onToolSelected(DrawingToolBar::ColorBucket); });
-    connect(ui->eyeDropperButton, &QPushButton::clicked, [=]() { onToolSelected(DrawingToolBar::ColorPicker); });
-    connect(ui->drawRectangleButton, &QPushButton::clicked, [=]() { onToolSelected(DrawingToolBar::Rectangle); });
-    connect(ui->drawCircleButton, &QPushButton::clicked, [=]() { onToolSelected(DrawingToolBar::Circle); });
+    connect(ui->brushButton, &QPushButton::clicked, this, [this]() { ui->canvas->setTool(Canvas::Tool::Pencil); });
+    connect(ui->eraserButton, &QPushButton::clicked, this, [this]() { ui->canvas->setTool(Canvas::Tool::Eraser); });
+    connect(ui->drawCircleButton, &QPushButton::clicked, this, [this]() { ui->canvas->setTool(Canvas::Tool::Circle); });
+    connect(ui->drawRectangleButton, &QPushButton::clicked, this, [this]() { ui->canvas->setTool(Canvas::Tool::Rectangle); });
+    connect(ui->eyeDropperButton, &QPushButton::clicked, this, [this]() { ui->canvas->setTool(Canvas::Tool::Eyedropper); });
+    connect(ui->paintBucketButton, &QPushButton::clicked, this, [this]() { ui->canvas->setTool(Canvas::Tool::PaintBucket); });
 
     connect(ui->colorPickerButton, &QPushButton::clicked, [=]() {
         QColor color = QColorDialog::getColor(Qt::white, this, "Select Color");
@@ -130,8 +130,8 @@ void MainWindow::newTriggered(){
 
 
 void MainWindow::onToolSelected(DrawingToolBar::ToolType tool) {
-    // Testing To see if the other buttons work
-    qDebug() << "Selected Tool: " << tool;
+    qDebug() << "Selected Tool: " << static_cast<int>(tool);
+
 }
 
 void MainWindow::onColorChanged(const QColor &color) {
@@ -149,6 +149,7 @@ void MainWindow::onColorChanged(const QColor &color) {
         // Optionally update buttons if you have UI elements for the colors
         ui->colorHistoryButton1->setStyleSheet("background-color: " + lastColor1.name());
         ui->colorHistoryButton2->setStyleSheet("background-color: " + lastColor2.name());
+        canvas->setColor(color);
     }
 
 

@@ -2,10 +2,11 @@
 #include <QPainter>
 #include <QMouseEvent>
 #include <QDebug>
+#include <Queue>
 
 
 Canvas::Canvas(QWidget *parent)
-    : QWidget(parent), currentFrame(nullptr), currentColor(Qt::black), currentTool(0), pixelWidth(1), pixelHeight(1), drawing(false)
+    : QWidget(parent), currentFrame(nullptr), currentColor(Qt::black), currentTool(Pencil), pixelWidth(1), pixelHeight(1), drawing(false)
 {
     image = QImage(400, 400, QImage::Format_ARGB32);// this and pixSize linked. find balance or sum.. width then height
 
@@ -13,9 +14,10 @@ Canvas::Canvas(QWidget *parent)
     qDebug("here!");
 }
 
-void Canvas::setTool(int toolType) {
+void Canvas::setTool(Tool toolType) {
     currentTool = toolType;
 }
+
 
 void Canvas::setColor(const QColor &color) {
     currentColor = color;
@@ -42,6 +44,7 @@ QImage Canvas::getCurrentImage() const {//easy
 
 void Canvas::paintEvent(QPaintEvent *event) {
     QPainter painter(this);
+
 
     if (onionVisible) {
         qDebug("I made it to paintEvent!");
@@ -86,29 +89,81 @@ void Canvas::paintEvent(QPaintEvent *event) {
             painter.fillRect(pixelRect, color);
         }
     }
+
+    // **Draw shape preview while dragging**
+    if (drawing && (currentTool == Rectangle || currentTool == Circle)) {  // 3 = Rectangle, 2 = Circle
+        QPen previewPen(Qt::red, 2, Qt::DashLine);  // Dashed red preview
+        painter.setPen(previewPen);
+
+        QRect shapeRect(startPoint, endPoint);
+
+        if (currentTool == 2) {  // Rectangle Tool
+            painter.drawRect(shapeRect);
+        } else if (currentTool == 3) {  // Circle Tool
+            painter.drawEllipse(shapeRect);
+        }
+    }
 }
 
 
 void Canvas::mousePressEvent(QMouseEvent *event) {
     drawing = true;
     QPoint currentPoint = event->position().toPoint();
-    drawAt(currentPoint);
-    qDebug("MousePress!");
+
+    if (currentTool == Rectangle || currentTool == Circle) { // Circle or Rectangle
+        startPoint = event->pos();
+        endPoint = startPoint;
+        update(); // Trigger repaint
+    } else {
+        drawAt(currentPoint);
+    }
 }
 
 
 void Canvas::mouseMoveEvent(QMouseEvent *event) {// but maybe left and right wont matter
-    if (drawing){
+    if (drawing && (currentTool == Rectangle || currentTool == Circle)) {
+        endPoint = event->pos();
+        update(); // Redraw dynamically while dragging
+    } else if (drawing) {
         QPoint currentPoint = event->position().toPoint();
         drawAt(currentPoint);
-        qDebug("MouseMove!");
     }
 }
 
-void Canvas::mouseReleaseEvent(QMouseEvent *event) {//stops drawing
-    drawing = false;
+void Canvas::mouseReleaseEvent(QMouseEvent *event) {
+    if (drawing && (currentTool == Rectangle || currentTool == Circle)) {
+        endPoint = event->pos();
+        drawing = false;
 
+        if (!currentFrame) {
+            qDebug() << "currentFrame is null! Cannot draw!";
+            return;
+        }
+
+        // Convert widget coordinates to image coordinates
+        int startX = startPoint.x() / pixelWidth;
+        int startY = startPoint.y() / pixelHeight;
+        int endX = endPoint.x() / pixelWidth;
+        int endY = endPoint.y() / pixelHeight;
+
+        QRect rect(QPoint(startX, startY), QPoint(endX, endY));
+        rect = rect.normalized(); // Ensure width/height are positive
+
+        QPainter imagePainter(&image);
+        imagePainter.setPen(QPen(currentColor, 1));
+
+        if (currentTool == Rectangle) {  // Rectangle Tool
+            imagePainter.drawRect(rect);
+        } else if (currentTool == Circle) {  // Circle Tool
+            imagePainter.drawEllipse(rect);
+        }
+
+        update(); // Refresh UI
+    }
+
+    drawing = false;
 }
+
 
 void Canvas::drawAt(QPoint position) {
     if (!currentFrame) {
@@ -123,22 +178,63 @@ void Canvas::drawAt(QPoint position) {
     QPen Brush(currentColor, 1);
     painter.setPen(Brush);
 
-    if (currentTool == 0) {///handles erasing here
-        painter.setCompositionMode(QPainter::CompositionMode_SourceOver);
+    if (currentTool == Pencil) {  // Pencil Tool
         painter.drawPoint(px, py);
-        currentFrame->drawAt(position, currentColor);
-    } else if (currentTool == 1) {
-        painter.setCompositionMode(QPainter::CompositionMode_Source);
-        QPen eraser(Qt::transparent,1);
-        painter.setPen(eraser);
-        painter.drawPoint(px, py);
-
-        currentFrame->drawAt(position, Qt::transparent);
+        currentFrame->drawAt(QPoint(px, py), currentColor);
     }
-
+    else if (currentTool == Eraser) {  // Eraser Tool
+        image.setPixelColor(px, py, Qt::transparent);
+        currentFrame->drawAt(QPoint(px, py), Qt::transparent);
+    }
+    else if (currentTool == Eyedropper) {  // Eyedropper
+        QColor pickedColor = image.pixelColor(px, py);
+        if (pickedColor.isValid()) {
+            setColor(pickedColor);
+        }
+    }
+    else if (currentTool == PaintBucket) {  // Paint Bucket (Flood Fill)
+        QColor targetColor = image.pixelColor(px, py);
+        if (targetColor != currentColor) {
+            floodFill(px, py, targetColor, currentColor);
+        }
+    }
     //emit frameChanged();//notifies drawAt in the frame
     update();
 }
+
+void Canvas::floodFill(int x, int y, QColor oldColor, QColor newColor) {
+    if (oldColor == newColor) return;  // Prevent infinite loop
+    if (x < 0 || x >= image.width() || y < 0 || y >= image.height()) return;
+    if (image.pixelColor(x, y) != oldColor) return;
+
+    std::queue<QPoint> pixels;
+    pixels.push(QPoint(x, y));
+
+    while (!pixels.empty()) {
+        QPoint p = pixels.front();
+        pixels.pop();
+
+        int px = p.x();
+        int py = p.y();
+
+        // Ensure we don't go outside image boundaries
+        if (px < 0 || px >= image.width() || py < 0 || py >= image.height()) continue;
+        if (image.pixelColor(px, py) != oldColor) continue;
+
+        // Set the new color
+        image.setPixelColor(px, py, newColor);
+        currentFrame->drawAt(QPoint(px, py), newColor);
+
+        // Push neighboring pixels
+        pixels.push(QPoint(px + 1, py));
+        pixels.push(QPoint(px - 1, py));
+        pixels.push(QPoint(px, py + 1));
+        pixels.push(QPoint(px, py - 1));
+    }
+
+    update();
+}
+
 
 
 QImage Canvas::setOpacity(QImage& frame, double opacity)
