@@ -5,11 +5,11 @@
 
 
 Canvas::Canvas(QWidget *parent)
-    : QWidget(parent), currentFrame(nullptr), currentColor(Qt::black), currentTool(0), pixelSize(1), drawing(false)
+    : QWidget(parent), currentFrame(nullptr), currentColor(Qt::black), currentTool(0), pixelWidth(1), pixelHeight(1), drawing(false)
 {
     image = QImage(400, 400, QImage::Format_ARGB32);// this and pixSize linked. find balance or sum.. width then height
 
-    this->setFixedSize(image.width() * pixelSize, image.height() * pixelSize);//makes it look like your drawing the pixels... kinda
+    this->setFixedSize(image.width() * pixelWidth, image.height() * pixelHeight);//makes it look like your drawing the pixels... kinda
     qDebug("here!");
 }
 
@@ -29,7 +29,8 @@ void Canvas::setFrame(Frame *frame) {
         image = currentFrame -> getImage().scaled(400, 400, Qt::AspectRatioMode(Qt::KeepAspectRatio), Qt::TransformationMode(Qt::SmoothTransformation));
         image.fill(Qt::white);
         QImage frameImage = currentFrame ->getImage();
-        frameImage.height() > frameImage.width() ? pixelSize = 400 / frameImage.height() : pixelSize = 400 / frameImage.width();
+        pixelHeight = 400 / frameImage.height();
+        pixelWidth = 400 / frameImage.width();
     }
     qDebug("currentFrame!");
     update();
@@ -53,8 +54,8 @@ void Canvas::paintEvent(QPaintEvent *event) {
                 for (int x = 0; x < layer.width(); ++x) {
                     QColor color = layer.pixelColor(x, y);
                     if (color.alpha() > 0) {
-                        painter.fillRect(x * pixelSize, y * pixelSize,
-                                         pixelSize, pixelSize, color);
+                        painter.fillRect(x * pixelWidth, y * pixelHeight,
+                                         pixelWidth, pixelHeight, color);
                     }
                 }
             }
@@ -67,8 +68,8 @@ void Canvas::paintEvent(QPaintEvent *event) {
                 for (int x = 0; x < layer.width(); ++x) {
                     QColor color = layer.pixelColor(x, y);
                     if (color.alpha() > 0) {
-                        painter.fillRect(x * pixelSize, y * pixelSize,
-                                         pixelSize, pixelSize, color);
+                        painter.fillRect(x * pixelWidth, y * pixelHeight,
+                                         pixelWidth, pixelHeight, color);
                     }
                 }
             }
@@ -81,7 +82,7 @@ void Canvas::paintEvent(QPaintEvent *event) {
         for (int x = 0; x < image.width(); x++) {
             QColor color = image.pixelColor(x, y);
 
-            QRect pixelRect(x * pixelSize, y * pixelSize, pixelSize, pixelSize);
+            QRect pixelRect(x * pixelWidth, y * pixelHeight, pixelWidth, pixelHeight);
             painter.fillRect(pixelRect, color);
         }
     }
@@ -115,8 +116,8 @@ void Canvas::drawAt(QPoint position) {
         return;
     }
 
-    int px = position.x() / pixelSize;
-    int py = position.y() / pixelSize;
+    int px = position.x() / pixelWidth;
+    int py = position.y() / pixelHeight;
 
     QPainter painter(&image);
     QPen Brush(currentColor, 1);

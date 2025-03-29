@@ -96,7 +96,8 @@ private:
     // local copy of the frame's image data used for rendering in the view.
     QImage image;
     // number of screen pixels used to display one image pixel
-    int pixelSize;
+    int pixelWidth;
+    int pixelHeight;
     // button to toggle
     // QPushButton *showOnionLayer;
     // // how many layers before/after to show
