@@ -18,7 +18,7 @@ class Sprite : public QObject
 private:
     int height;                // Height of the image
     int width;                 // Width of the image
-    std::vector<Frame>* frames; // The Frame data of the Sprite
+    std::vector<Frame*> frames; // The Frame data of the Sprite
     int fps;                   // The given frames per second in the creation of the sprite
     int currentFramesIndex;    // The index in the frames vector which the current shown frame is at
 
@@ -83,7 +83,7 @@ public:
      * @brief getAllFrames Returns the vector containing all of the frames in the sprite
      * @return Vector containg all of the frames in the sprite
      */
-    std::vector<Frame>* getAllFrames();
+    std::vector<Frame*>* getAllFrames();
 
     /**
      * @brief getFrame Returns the currently selectly frame in the sprite

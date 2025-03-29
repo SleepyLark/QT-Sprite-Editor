@@ -1,0 +1,10 @@
+<RCC>
+    <qresource prefix="/icons">
+        <file>circle-regular.svg</file>
+        <file>eraser-solid.svg</file>
+        <file>eye-dropper-solid.svg</file>
+        <file>fill-solid.svg</file>
+        <file>paintbrush-solid.svg</file>
+        <file>square-regular.svg</file>
+    </qresource>
+</RCC>

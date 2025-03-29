@@ -118,7 +118,7 @@ void AnimationPreview::updateAnimationFrame()
     }
 
     // Retrieve pointer to the vector of frames.
-    std::vector<Frame>* frames = spriteModel->getAllFrames();
+    std::vector<Frame*>* frames = spriteModel->getAllFrames();
     if (frames->empty()) {
         qWarning() << "Sprite model contains no frames.";
         return;
@@ -129,8 +129,8 @@ void AnimationPreview::updateAnimationFrame()
         currentFrameIndex = 0;
 
     // Retrieve the current frame.
-    Frame currentFrame = frames->at(currentFrameIndex);
-    QImage frameImage = currentFrame.getImage();
+    Frame* currentFrame = frames->at(currentFrameIndex);
+    QImage frameImage = currentFrame->getImage();
     if (frameImage.isNull()) {
         qWarning() << "The current frame's image is null.";
         return;
