@@ -12,10 +12,10 @@ using std::ofstream;
 using std::string;
 
 Sprite::Sprite(QObject *parent)
-    : QObject{parent},height(0), width(0),frames({}), fps(0), currentFramesIndex(0){}
+    : QObject{parent},height(0), width(0),frames({}), fps(0),changesMade(false), currentFramesIndex(0){}
 
 Sprite::Sprite()
-    : QObject{nullptr}, height(0), width(0),frames({}), fps(0), currentFramesIndex(0) {}
+    : QObject{nullptr}, height(0), width(0),frames({}), fps(0), changesMade(false), currentFramesIndex(0) {}
 
 Sprite::Sprite(int width, int height, int fps)
     : height(height), width(width), frames({}), fps(fps), currentFramesIndex(0) {}
@@ -177,4 +177,8 @@ void Sprite::loadSprite(const QString& fileName)
 {
     string file = fileName.toStdString();
     load(file);
+}
+
+void Sprite::changedStatusRequested(){
+    emit hasChanged(changesMade);
 }

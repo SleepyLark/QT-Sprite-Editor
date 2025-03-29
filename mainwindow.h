@@ -6,7 +6,6 @@
 #include "canvas.h"
 #include "drawingtoolbar.h"
 #include "framepanel.h"
-#include "menutoolbar.h"
 #include "sprite.h"
 #include "canvas.h"
 #include "dialog.h"
@@ -65,8 +64,14 @@ private slots:
      */
     void loadTriggered();
 
-    //uncomment if we use fallback methods for connecting dialog to model
-    // void handleFileName(const QString& fileName);
+    /**
+     * @brief newTriggered: Called when new option is clicked within File menu.
+     * Asks if user wants to save their current sprite if any changes have been made
+     * then loads a new sprite.
+     */
+    void newTriggered();
+
+    void changedStatus(bool changed);
 
     // Extra Slots TBD
     // void onFrameChanged();
@@ -79,8 +84,8 @@ private:
     Sprite* sprite;
     Canvas* canvas;
     Dialog* dialog;
-    QColor lastColor1;
-    QColor lastColor2;
+    bool changed;
+
     /**
      * @brief canvas: The Canvas which the user draws upon
      */
@@ -109,11 +114,6 @@ private:
     //QWidget frames;
 
     /**
-     * @brief menuToolbar: Allows for saving and loading files
-     */
-    //QMenuBar menuToolbar;
-
-    /**
      * @brief dialogWindow: For the save and close warnings
      */
     //QDialog dialogWindow;
@@ -134,6 +134,16 @@ signals:
      * @param fileName: the filename to load given as a QString.
      */
     void spriteLoad(const QString& fileName);
+
+    /**
+     * @brief spriteNew: Emitted when a new sprite is requested to be created.
+     */
+    void spriteNew();
+
+    /**
+     * @brief requestChangedStatus: Emitted when view needs to check if the sprite(model) has changed.
+     */
+    void requestChangedStatus();
 
 };
 #endif // MAINWINDOW_H

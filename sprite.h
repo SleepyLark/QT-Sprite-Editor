@@ -20,7 +20,9 @@ private:
     int width;                 // Width of the image
     std::vector<Frame*> frames; // The Frame data of the Sprite
     int fps;                   // The given frames per second in the creation of the sprite
+    bool changesMade;          // Tracks if a sprite has had any changes made to it
     int currentFramesIndex;    // The index in the frames vector which the current shown frame is at
+
 
     /**
      * @brief save Converts the sprite into a JSON string then saves it to the file given by filename
@@ -134,9 +136,12 @@ signals:
      */
     void loadError();
 
+    void hasChanged(bool status);
+
 public slots:
     void saveSprite(const QString& fileName);
     void loadSprite(const QString& fileName);
+    void changedStatusRequested();
 
     void setHeight(int height);
     void setWidth(int width);
