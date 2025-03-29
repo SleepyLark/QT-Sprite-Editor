@@ -17,11 +17,6 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
 
     connect(ui->actionSave, &QAction::triggered, this, &MainWindow::saveTriggered);
     connect(ui->actionLoad, &QAction::triggered, this, &MainWindow::loadTriggered);
-    connect(dialog, &Dialog::fileNameSent, model, &Sprite::saveSprite);
-
-    // fall back if dialog to sprite direct connect does not work.
-    // connect(dialog, &Dialog::fileNameSent, this, &MainWindow::handleFileName);
-    // connect(this, &MainWindow::spriteSave, model, &Sprite::saveSprite);
 
     // Connect UI buttons directly to tool selection
     connect(ui->brushButton, &QPushButton::clicked, [=]() { onToolSelected(DrawingToolBar::Brush); });
@@ -47,8 +42,17 @@ MainWindow::~MainWindow()
 
 //Look into using the QFileDialog instead of a separate dialog box. AcceptMode of QFileDialog might allow you to save.
 void MainWindow::saveTriggered(){
-    dialog = new Dialog(this);
-    dialog->exec();
+    QString fileName = QFileDialog::getSaveFileName(
+        this,
+        "Save File",
+        "",
+        "Sprite Files (*.spp)"); //File Filter
+
+    if(!fileName.isEmpty()){
+        emit spriteSave(fileName);
+    }
+    // dialog = new Dialog(this);
+    // dialog->exec();
 }
 
 void MainWindow::loadTriggered(){

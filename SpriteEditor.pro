@@ -17,7 +17,6 @@ SOURCES += \
     framepanel.cpp \
     main.cpp \
     mainwindow.cpp \
-    menutoolbar.cpp \
     sprite.cpp
 
 HEADERS += \
@@ -29,7 +28,6 @@ HEADERS += \
     framepanel.h \
     json.h \
     mainwindow.h \
-    menutoolbar.h \
     sprite.h
 
 FORMS += \
