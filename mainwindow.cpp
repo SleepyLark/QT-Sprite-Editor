@@ -16,12 +16,18 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
     //connect(ui->canvas, &Canvas::frameChanged, this, &MainWindow::onFrameChanged);
 
     connect(ui->actionSave, &QAction::triggered, this, &MainWindow::saveTriggered);
+    connect(this, &MainWindow::spriteSave, model, &Sprite::saveSprite);
+
     connect(ui->actionLoad, &QAction::triggered, this, &MainWindow::loadTriggered);
-    connect(ui->actionNew, &QAction::triggered, this, &MainWindow::newTriggered);
+    connect(this, &MainWindow::spriteLoad, model, &Sprite::loadSprite);
 
     //should these be using model from above or sprite from the .h file
+    //Slots/Signals for checking if a sprite has been changed to trigger save dialog.
     connect(this, &MainWindow::requestChangedStatus, model, &Sprite::changedStatusRequested);
     connect(model, &Sprite::hasChanged, this, &MainWindow::changedStatus);
+
+    connect(ui->actionNew, &QAction::triggered, this, &MainWindow::newTriggered);
+    // connect(this,&MainWindow::spriteNew, model, &Sprite::newSpriteRequested);
 
     // Connect UI buttons directly to tool selection
     connect(ui->brushButton, &QPushButton::clicked, [=]() { onToolSelected(DrawingToolBar::Brush); });
@@ -59,7 +65,7 @@ void MainWindow::saveTriggered(){
 }
 
 void MainWindow::loadTriggered(){
-    // Add logic check to see if any changes have been made to current sprite.
+    emit requestChangedStatus();
     if(changed){
         saveTriggered();
     }
@@ -78,7 +84,11 @@ void MainWindow::loadTriggered(){
 }
 
 void MainWindow::newTriggered(){
-    // Logic check to see if changes have occured
+    emit requestChangedStatus();
+    if(changed){
+        saveTriggered();
+    }
+    changed = !changed;
 
     emit spriteNew(); // needs to pointed at a slot in sprite that creates a new sprite obj.
 }

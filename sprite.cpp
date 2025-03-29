@@ -182,3 +182,8 @@ void Sprite::loadSprite(const QString& fileName)
 void Sprite::changedStatusRequested(){
     emit hasChanged(changesMade);
 }
+
+// TODO implement by placing a constructor inside
+// void Sprite:newSpriteRequested(){
+
+// }

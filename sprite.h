@@ -142,7 +142,7 @@ public slots:
     void saveSprite(const QString& fileName);
     void loadSprite(const QString& fileName);
     void changedStatusRequested();
-
+    // void newSpriteRequested();
     void setHeight(int height);
     void setWidth(int width);
     void setFPS(int fps);
