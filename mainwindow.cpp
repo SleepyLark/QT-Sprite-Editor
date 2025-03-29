@@ -27,7 +27,8 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
     connect(model, &Sprite::hasChanged, this, &MainWindow::changedStatus);
 
     connect(ui->actionNew, &QAction::triggered, this, &MainWindow::newTriggered);
-    // connect(this,&MainWindow::spriteNew, model, &Sprite::newSpriteRequested);
+    connect(this,&MainWindow::spriteNew, model, &Sprite::newSpriteRequested);
+
 
     // Connect UI buttons directly to tool selection
     connect(ui->brushButton, &QPushButton::clicked, [=]() { onToolSelected(DrawingToolBar::Brush); });
@@ -90,8 +91,18 @@ void MainWindow::newTriggered(){
     }
     changed = !changed;
 
-    emit spriteNew(); // needs to pointed at a slot in sprite that creates a new sprite obj.
+    Dialog dialog(this);
+    int result = dialog.exec();
+    if(result == QDialog::Accepted){
+        int height = dialog.getHeight();
+        int width = dialog.getWidth();
+        qDebug() << "Height: " << height << " Width: " << width;
+        emit spriteNew(height, width);
+    }
+
+
 }
+
 
 void MainWindow::onToolSelected(DrawingToolBar::ToolType tool) {
     // Testing To see if the other buttons work

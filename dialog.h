@@ -17,14 +17,20 @@ public:
     explicit Dialog(QWidget *parent = nullptr);
     ~Dialog();
 
+    /**
+     * @brief getHeight: Gets the desired height for a new sprite.
+     * @return The desired height.
+     */
+    int getHeight() const;
+
+    /**
+     * @brief getWidth: Gets the desired width for a new sprite.
+     * @return  The desired width.
+     */
+    int getWidth() const;
+
 private:
     Ui::Dialog *ui;
-
-signals:
-    void fileNameSent(const QString& fileName);
-
-private slots:
-    void sendFileName();
 };
 
 #endif // DIALOG_H

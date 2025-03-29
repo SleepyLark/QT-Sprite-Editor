@@ -183,7 +183,6 @@ void Sprite::changedStatusRequested(){
     emit hasChanged(changesMade);
 }
 
-// TODO implement by placing a constructor inside
-// void Sprite:newSpriteRequested(){
-
-// }
+ void Sprite::newSpriteRequested(int height, int width){
+     Sprite(width, height, this->fps);
+ }

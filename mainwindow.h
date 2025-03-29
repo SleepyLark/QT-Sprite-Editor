@@ -71,6 +71,10 @@ private slots:
      */
     void newTriggered();
 
+    /**
+     * @brief changedStatus: Queries the sprite(model) to see if there have been any changes applied to it.
+     * @param changed: If the sprite has been changed or not.
+     */
     void changedStatus(bool changed);
 
     // Extra Slots TBD
@@ -138,7 +142,7 @@ signals:
     /**
      * @brief spriteNew: Emitted when a new sprite is requested to be created.
      */
-    void spriteNew();
+    void spriteNew(int height, int width);
 
     /**
      * @brief requestChangedStatus: Emitted when view needs to check if the sprite(model) has changed.
