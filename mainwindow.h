@@ -9,6 +9,7 @@
 #include "sprite.h"
 #include "canvas.h"
 #include "dialog.h"
+#include "frame.h"
 #include "animationpreview.h"
 #include <QColor>
 #include <QColorDialog>

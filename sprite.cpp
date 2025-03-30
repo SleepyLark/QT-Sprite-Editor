@@ -182,11 +182,13 @@ void Sprite::loadSprite(const QString& fileName)
     load(file);
 }
 
-void Sprite::changedStatusRequested(){
+void Sprite::changedStatusRequested()
+{
     emit hasChanged(changesMade);
 }
 
- void Sprite::newSpriteRequested(int height, int width){
+ void Sprite::newSpriteRequested(int height, int width)
+{
      this->height = height;
      this->width = width;
      this->currentFramesIndex=0;

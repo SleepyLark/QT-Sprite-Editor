@@ -4,6 +4,7 @@
 #include <QDebug>
 #include <QFileDialog>
 #include <QVBoxLayout>
+#include <QPixmap>
 
 
 using std::string;
@@ -17,8 +18,6 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
     lastColor2(Qt::white)
 {
     ui->setupUi(this);
-    //connect(ui->canvas, &Canvas::frameChanged, this, &MainWindow::onFrameChanged);
-
 
     connect(ui->actionSave, &QAction::triggered, this, &MainWindow::saveTriggered);
     connect(this, &MainWindow::spriteSave, model, &Sprite::saveSprite);
@@ -26,8 +25,6 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
     connect(ui->actionLoad, &QAction::triggered, this, &MainWindow::loadTriggered);
     connect(this, &MainWindow::spriteLoad, model, &Sprite::loadSprite);
 
-    //should these be using model from above or sprite from the .h file
-    //Slots/Signals for checking if a sprite has been changed to trigger save dialog.
     connect(this, &MainWindow::requestChangedStatus, model, &Sprite::changedStatusRequested);
     connect(model, &Sprite::hasChanged, this, &MainWindow::changedStatus);
 
@@ -116,7 +113,11 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
     connect(ui->fpsSlider, &QSlider::valueChanged,
             animationPreview, &AnimationPreview::setFPS);
 
+    // look into linking up the add button from UI to sprite.
+    // connect(ui->addFrameButton, &QPushButton::clicked, model, &Sprite::addFrameRequested);
+
     newTriggered();
+
     // ui->canvas->setFrame(model->getFrame(0));
 
     ui->menubar->raise();
@@ -158,9 +159,23 @@ void MainWindow::loadTriggered(){
             ui->canvas->setFrame(sprite->getFrame(0));
         }
     }
+
+    std::vector<Frame*>* frames = sprite->getAllFrames();
+    qDebug() << frames->size();
+
+    //look to refactor using a for loop as we need the indexing var. Also might need to swap labels to qpushbuttons to handle clicks.
+    int i = 0;
+    for(Frame* frame : *frames)
+    {
+        QLabel *label = new QLabel(ui->containerWidget);
+        label->setPixmap( QPixmap::fromImage(frame->getImage()));
+        label->setScaledContents(true);
+        label->setGeometry(i++ * 200, 0, 200, 200);
+    }
 }
 
-void MainWindow::newTriggered(){
+void MainWindow::newTriggered()
+    {
     emit requestChangedStatus();
     if(changed){
         saveTriggered();
