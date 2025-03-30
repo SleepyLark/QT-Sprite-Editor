@@ -33,7 +33,7 @@ Sprite::~Sprite()
 
 void Sprite::save(string filename)
 {
-    ofstream outputFile(filename+".spp");
+    ofstream outputFile(filename);
     if(outputFile.is_open())
     {
         json jsonData = *this;

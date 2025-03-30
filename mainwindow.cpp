@@ -119,10 +119,7 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
     newTriggered();
     // ui->canvas->setFrame(model->getFrame(0));
 
-    // If using a test sprite, disconnect the connection that clears the sprite.
-    disconnect(this, &MainWindow::spriteNew, sprite, &Sprite::newSpriteRequested);
-    qDebug() << "Disconnected spriteNew signal for testing.";
-
+    ui->menubar->raise();
 }
 
 MainWindow::~MainWindow()
@@ -158,6 +155,7 @@ void MainWindow::loadTriggered(){
         QStringList selectedFiles = loadDialog.selectedFiles();
         if(!selectedFiles.isEmpty()){
             emit spriteLoad(selectedFiles[0]);
+            ui->canvas->setFrame(sprite->getFrame(0));
         }
     }
 }

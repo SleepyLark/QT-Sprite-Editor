@@ -32,8 +32,8 @@ void Canvas::setFrame(Frame *frame) {
     currentFrame = frame;
 
     if (currentFrame) {
-        image = currentFrame -> getImage().scaled(400, 400, Qt::AspectRatioMode(Qt::KeepAspectRatio), Qt::TransformationMode(Qt::SmoothTransformation));
-        image.fill(Qt::white);
+        image = currentFrame -> getImage();
+        //image.fill(Qt::white);
         QImage frameImage = currentFrame ->getImage();
         pixelHeight = 400 / frameImage.height();
         pixelWidth = 400 / frameImage.width();
