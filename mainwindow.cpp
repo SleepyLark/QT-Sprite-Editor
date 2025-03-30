@@ -31,6 +31,9 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
     connect(ui->actionNew, &QAction::triggered, this, &MainWindow::newTriggered);
     connect(this,&MainWindow::spriteNew, model, &Sprite::newSpriteRequested);
 
+    connect(ui->indexSelector,&QSpinBox::valueChanged, this, &MainWindow::selectFrame);
+    connect(this, &MainWindow::updateFrameIndex, model, &Sprite::updateIndex);
+
 
     ui->brushButton->setIcon(QIcon(":/icons/paintbrush-solid.svg"));
     ui->brushButton->setIconSize(QSize(32, 32));
@@ -127,7 +130,8 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
             animationPreview, &AnimationPreview::setFPS);
 
     // look into linking up the add button from UI to sprite.
-    // connect(ui->addFrameButton, &QPushButton::clicked, model, &Sprite::addFrameRequested);
+    connect(ui->addFrameButton, &QPushButton::clicked, model, &Sprite::addFrameRequested);
+    connect(ui->addFrameButton, &QPushButton::clicked, this, &MainWindow::frameAdded);
 
     newTriggered();
 
@@ -172,19 +176,9 @@ void MainWindow::loadTriggered(){
             ui->canvas->setFrame(sprite->getFrame(0));
         }
     }
-
-    std::vector<Frame*>* frames = sprite->getAllFrames();
-    qDebug() << frames->size();
-
-    //look to refactor using a for loop as we need the indexing var. Also might need to swap labels to qpushbuttons to handle clicks.
-    int i = 0;
-    for(Frame* frame : *frames)
-    {
-        QLabel *label = new QLabel(ui->containerWidget);
-        label->setPixmap( QPixmap::fromImage(frame->getImage()));
-        label->setScaledContents(true);
-        label->setGeometry(i++ * 200, 0, 200, 200);
-    }
+    frameAdded();
+    qDeleteAll(ui->containerWidget->findChildren<QLabel*>());
+    ui->containerWidget->update();
 }
 
 void MainWindow::newTriggered()
@@ -205,6 +199,8 @@ void MainWindow::newTriggered()
     }
 
     ui->canvas->setFrame(sprite->getFrame(0));
+    qDeleteAll(ui->containerWidget->findChildren<QLabel*>());
+    ui->containerWidget->update();
 
 }
 
@@ -276,6 +272,37 @@ void MainWindow::handleOnionLayerInput(int numberOfLayers){
     }
 
     ui->canvas->setOnionLayers(beforeFrames, afterFrames);
+}
+
+void MainWindow::frameAdded(){
+    std::vector<Frame*>* frames = sprite->getAllFrames();
+    qDebug() << frames->size();
+    QHBoxLayout *layout = qobject_cast<QHBoxLayout *>(ui->containerWidget->layout());
+
+    if(!layout){
+        layout = new QHBoxLayout(ui->containerWidget);
+        ui->containerWidget->setLayout(layout);
+    }
+
+    Frame *frame = frames->at(sprite->getCurrentIndex() - 1);
+
+    QImage image = frame->getImage();
+    if(!image.isNull()){
+        QLabel *label = new QLabel(ui->containerWidget);
+        label->setPixmap( QPixmap::fromImage(image));
+        label->setScaledContents(true);
+        layout->addWidget(label);
+    }
+
+    ui->containerWidget->update();
+    ui->scrollArea->update();
+
+    ui->canvas->setFrame(sprite->getFrame(sprite->getCurrentIndex()));
+}
+
+void MainWindow::selectFrame(int index){
+    ui->canvas->setFrame(sprite->getFrame(index - 1));
+    emit updateFrameIndex(index - 1);
 }
 
 

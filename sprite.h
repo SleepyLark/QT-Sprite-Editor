@@ -21,7 +21,7 @@ private:
     std::vector<Frame*> frames; // The Frame data of the Sprite
     int fps;                   // The given frames per second in the creation of the sprite
     bool changesMade;          // Tracks if a sprite has had any changes made to it
-    int currentFramesIndex;    // The index in the frames vector which the current shown frame is at
+    int currentFrameIndex = 0;    // The index in the frames vector which the current shown frame is at
 
 
     /**
@@ -95,6 +95,12 @@ public:
     Frame* getFrame(int index);
 
     /**
+     * @brief getCurrentIndex Returns the index of the currently selected frame.
+     * @return Index of currently selected frame.
+     */
+    int getCurrentIndex();
+
+    /**
      * @brief addFrame add a new empty Frame to the vector
      * @param index where to add it in the vector, default and out-of-range numbers will append a Frame to the end.
      */
@@ -146,6 +152,8 @@ public slots:
     void setHeight(int height);
     void setWidth(int width);
     void setFPS(int fps);
+    void addFrameRequested();
+    void updateIndex(int newIndex);
 };
 
 #endif // SPRITE_H

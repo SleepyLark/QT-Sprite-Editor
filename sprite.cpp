@@ -12,13 +12,13 @@ using std::ofstream;
 using std::string;
 
 Sprite::Sprite(QObject *parent)
-    : QObject{parent},height(0), width(0),frames({}), fps(0),changesMade(false), currentFramesIndex(0){}
+    : QObject{parent},height(0), width(0),frames({}), fps(0),changesMade(false),  currentFrameIndex(0){}
 
 Sprite::Sprite()
-    : QObject{nullptr}, height(0), width(0),frames({}), fps(0), changesMade(false), currentFramesIndex(0) {}
+    : QObject{nullptr}, height(0), width(0),frames({}), fps(0), changesMade(false),  currentFrameIndex(0) {}
 
 Sprite::Sprite(int width, int height, int fps)
-    : height(height), width(width), frames({}), fps(fps), currentFramesIndex(0)
+    : height(height), width(width), frames({}), fps(fps),  currentFrameIndex(0)
     {
         addFrame(0);
     }
@@ -110,6 +110,10 @@ Frame* Sprite::getFrame(int index)
     return frames.at(index);
 }
 
+int Sprite::getCurrentIndex(){
+    return this->currentFrameIndex;
+}
+
 void Sprite::addFrame(int index)
 {
     if(index < 0 || index >= frames.size())
@@ -117,7 +121,7 @@ void Sprite::addFrame(int index)
         index = 0;
     }
     Frame* newFrame = new Frame(width,height);
-    frames.emplace(frames.begin() + index, newFrame);
+    frames.emplace_back(newFrame);
 
 }
 
@@ -191,7 +195,16 @@ void Sprite::changedStatusRequested()
 {
      this->height = height;
      this->width = width;
-     this->currentFramesIndex=0;
+     this->currentFrameIndex=0;
      this->frames.clear();
      addFrame(0);
  }
+
+void Sprite::addFrameRequested(){
+    addFrame(currentFrameIndex);
+    currentFrameIndex++;
+}
+
+void Sprite::updateIndex(int newIndex){
+    currentFrameIndex = newIndex;
+}

@@ -91,6 +91,12 @@ private slots:
 
     void handleOnionLayerInput(int numberOfLayers);
 
+    /**
+     * @brief frameAdded Lets GUI know a frame has been added and it needs to rerender frame container.
+     */
+    void frameAdded();
+
+    void selectFrame(int index);
 private:
     /**
      * @brief ui: The Frame Sprite Editor itself
@@ -159,6 +165,8 @@ signals:
      * Send a Signal to canvas to update the color of the brush
      */
     void colorChanged(const QColor &color);
+
+    void updateFrameIndex(int newIndex);
 
 };
 #endif // MAINWINDOW_H

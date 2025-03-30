@@ -33,7 +33,7 @@ void Canvas::setFrame(Frame *frame) {
 
     if (currentFrame) {
         image = currentFrame -> getImage();
-        //image.fill(Qt::white);
+        // image.fill(Qt::transparent);
         QImage frameImage = currentFrame ->getImage();
         pixelHeight = 400 / frameImage.height();
         pixelWidth = 400 / frameImage.width();
