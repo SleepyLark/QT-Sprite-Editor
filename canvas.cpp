@@ -5,6 +5,9 @@
 #include <Queue>
 
 
+// Color when choosing eyedropper change the primary color to the eyedropper color
+//
+
 Canvas::Canvas(QWidget *parent)
     : QWidget(parent), currentFrame(nullptr), currentColor(Qt::black), currentTool(Pencil), pixelWidth(1), pixelHeight(1), drawing(false)
 {
@@ -191,6 +194,7 @@ void Canvas::drawAt(QPoint position) {
         QColor pickedColor = image.pixelColor(px, py);
         if (pickedColor.isValid()) {
             setColor(pickedColor);
+            emit colorPicked(pickedColor);
         }
     }
     else if (currentTool == PaintBucket) {  // Paint Bucket (Flood Fill)

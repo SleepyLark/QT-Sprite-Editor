@@ -167,6 +167,13 @@ signals:
      * that the current frame has changed.
      */
     // void frameChanged();
+
+    /**
+     * @brief colorPicked
+     * @param color
+     * For eye dropper
+     */
+    void colorPicked(const QColor &color);
 };
 
 #endif // CANVAS_H

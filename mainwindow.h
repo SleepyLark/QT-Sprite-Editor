@@ -91,7 +91,9 @@ private slots:
     /**
      * @brief Handles the activation of the color picker tool.
      */
-    void onColorChanged(const QColor &color, bool fromHistory);
+    void onColorChanged(const QColor &color, bool fromHistory, bool fromEyedropper);
+
+    void onEyedropperColorPicked(const QColor &pickedColor);
 
 
     // Extra Slots TBD

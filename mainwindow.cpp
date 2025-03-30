@@ -64,6 +64,7 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
     connect(ui->colorHistoryButton1, &QPushButton::clicked, this, &MainWindow::swapToLastColor1);
     connect(ui->colorHistoryButton2, &QPushButton::clicked, this, &MainWindow::swapToLastColor2);
 
+    connect(ui->canvas, &Canvas::colorPicked, this, &MainWindow::onEyedropperColorPicked);
 
     connect(this, &MainWindow::colorChanged, ui->canvas, &Canvas::setColor);
 
@@ -71,7 +72,7 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
     connect(ui->colorPickerButton, &QPushButton::clicked, [=]() {
         QColor color = QColorDialog::getColor(Qt::white, this, "Select Color");
         if (color.isValid()) {
-            onColorChanged(color, false);  // Call your existing slot directly
+            onColorChanged(color, false, false);  // Call your existing slot directly
         }
     });
 
@@ -187,11 +188,20 @@ void MainWindow::onToolSelected(DrawingToolBar::ToolType tool) {
 
 }
 
-void MainWindow::onColorChanged(const QColor &color, bool fromHistory) {
+void MainWindow::onEyedropperColorPicked(const QColor &pickedColor) {
+    lastColor1 = pickedColor;  // Update main color
+    onColorChanged(pickedColor, false, true);
+}
+
+
+void MainWindow::onColorChanged(const QColor &color, bool fromHistory, bool fromEyedropper) {
     if (!color.isValid()) return;
 
     // Only shift history if the color is not from a history button
-    if (!fromHistory && color != lastColor1) {
+    if(fromEyedropper){
+        lastColor1 = color;
+    }
+    else if (!fromHistory && color != lastColor1) {
         lastColor2 = lastColor1;
         lastColor1 = color;
     }
@@ -207,15 +217,16 @@ void MainWindow::onColorChanged(const QColor &color, bool fromHistory) {
     emit colorChanged(color);
 }
 
+
 void MainWindow::swapToLastColor1() {
     if (lastColor1.isValid()) {
-        onColorChanged(lastColor1, true);
+        onColorChanged(lastColor1, true, false);
     }
 }
 
 void MainWindow::swapToLastColor2() {
     if (lastColor2.isValid()) {
-        onColorChanged(lastColor2, true);
+        onColorChanged(lastColor2, true, false);
     }
 }
 
