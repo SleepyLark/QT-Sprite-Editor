@@ -33,11 +33,7 @@ public:
      */
     void setTool(Tool toolType);
 
-    /**
-     * @brief setColor: Sets the drawing color used when the brush tool is active.
-     * @param color The QColor to use for drawing.
-     */
-    void setColor(const QColor &color);
+
 
     /**
      * @brief setFrame: Assigns a Frame to the Canvas for editing and display.
@@ -93,8 +89,17 @@ public:
      */
     void setOnionLayers(QVector<QImage> beforeFrames, QVector<QImage> afterFrames);
 
-    //Richard is testing fill
+    /**
+     * @brief floodFill
+     * @param x
+     * @param y
+     * @param oldColor
+     * @param newColor
+     *
+     * Richard Will comment this later
+     */
     void floodFill(int x, int y, QColor oldColor, QColor newColor);
+
 
 private:
 
@@ -137,7 +142,16 @@ private:
      */
     void drawAt(QPoint position);
 
+public slots:
+    /**
+     * @brief setColor: Sets the drawing color used when the brush tool is active.
+     * @param color The QColor to use for drawing.
+     */
+    void setColor(const QColor &color);
+
+
 private slots:
+
     /**
      * @brief onFrameChanged: Slot triggered when the associated frame's
      * image data is modified. Updates the internal image and triggers a

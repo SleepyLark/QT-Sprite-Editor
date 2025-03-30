@@ -21,6 +21,7 @@ void Canvas::setTool(Tool toolType) {
 
 void Canvas::setColor(const QColor &color) {
     currentColor = color;
+    update();
 }
 
 //slot that listens for signal from sprite about frame.

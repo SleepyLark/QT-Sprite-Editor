@@ -640,6 +640,9 @@
       <height>300</height>
      </size>
     </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: rgb(255, 255, 255);</string>
+    </property>
    </widget>
    <widget class="QPushButton" name="playPauseButton">
     <property name="geometry">

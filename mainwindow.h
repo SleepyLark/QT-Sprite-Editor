@@ -41,6 +41,10 @@ public:
      */
     void loadProject();
 
+    void swapToLastColor1();
+
+    void swapToLastColor2();
+
 private slots:
 
     /**
@@ -87,7 +91,7 @@ private slots:
     /**
      * @brief Handles the activation of the color picker tool.
      */
-    void onColorChanged(const QColor &color);
+    void onColorChanged(const QColor &color, bool fromHistory);
 
 
     // Extra Slots TBD
@@ -154,6 +158,14 @@ signals:
      * @brief requestChangedStatus: Emitted when view needs to check if the sprite(model) has changed.
      */
     void requestChangedStatus();
+
+    /**
+     * @brief colorChanged
+     * @param color
+     *
+     * Send a Signal to canvas to update the color of the brush
+     */
+    void colorChanged(const QColor &color);
 
 };
 #endif // MAINWINDOW_H

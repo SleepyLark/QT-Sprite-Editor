@@ -19,6 +19,7 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
     ui->setupUi(this);
     //connect(ui->canvas, &Canvas::frameChanged, this, &MainWindow::onFrameChanged);
 
+
     connect(ui->actionSave, &QAction::triggered, this, &MainWindow::saveTriggered);
     connect(this, &MainWindow::spriteSave, model, &Sprite::saveSprite);
 
@@ -60,10 +61,17 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
     connect(ui->eyeDropperButton, &QPushButton::clicked, this, [this]() { ui->canvas->setTool(Canvas::Tool::Eyedropper); });
     connect(ui->paintBucketButton, &QPushButton::clicked, this, [this]() { ui->canvas->setTool(Canvas::Tool::PaintBucket); });
 
+    connect(ui->colorHistoryButton1, &QPushButton::clicked, this, &MainWindow::swapToLastColor1);
+    connect(ui->colorHistoryButton2, &QPushButton::clicked, this, &MainWindow::swapToLastColor2);
+
+
+    connect(this, &MainWindow::colorChanged, ui->canvas, &Canvas::setColor);
+
+
     connect(ui->colorPickerButton, &QPushButton::clicked, [=]() {
         QColor color = QColorDialog::getColor(Qt::white, this, "Select Color");
         if (color.isValid()) {
-            onColorChanged(color);  // Call your existing slot directly
+            onColorChanged(color, false);  // Call your existing slot directly
         }
     });
 
@@ -179,25 +187,36 @@ void MainWindow::onToolSelected(DrawingToolBar::ToolType tool) {
 
 }
 
-void MainWindow::onColorChanged(const QColor &color) {
-    // Testing to see if the color is selected. It gives a hexadecimal number for the color id
-    qDebug() << "Selected Color: " << color.name();
+void MainWindow::onColorChanged(const QColor &color, bool fromHistory) {
+    if (!color.isValid()) return;
 
-    if (color.isValid()) {
-        lastColor2 = lastColor1;  // Move old color to lastColor2
-        lastColor1 = color;       // Set new color
-
-        qDebug() << "Selected Color: " << color.name();
-        qDebug() << "Last Color 1: " << lastColor1.name();
-        qDebug() << "Last Color 2: " << lastColor2.name();
-
-        // Optionally update buttons if you have UI elements for the colors
-        ui->colorHistoryButton1->setStyleSheet("background-color: " + lastColor1.name());
-        ui->colorHistoryButton2->setStyleSheet("background-color: " + lastColor2.name());
-        canvas->setColor(color);
+    // Only shift history if the color is not from a history button
+    if (!fromHistory && color != lastColor1) {
+        lastColor2 = lastColor1;
+        lastColor1 = color;
     }
 
+    qDebug() << "Selected Color: " << color.name();
+    qDebug() << "Last Color 1: " << lastColor1.name();
+    qDebug() << "Last Color 2: " << lastColor2.name();
 
+    // Update buttons
+    ui->colorHistoryButton1->setStyleSheet("background-color: " + lastColor1.name());
+    ui->colorHistoryButton2->setStyleSheet("background-color: " + lastColor2.name());
+
+    emit colorChanged(color);
+}
+
+void MainWindow::swapToLastColor1() {
+    if (lastColor1.isValid()) {
+        onColorChanged(lastColor1, true);
+    }
+}
+
+void MainWindow::swapToLastColor2() {
+    if (lastColor2.isValid()) {
+        onColorChanged(lastColor2, true);
+    }
 }
 
 void MainWindow::changedStatus(bool changed){
