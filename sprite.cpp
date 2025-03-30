@@ -184,6 +184,8 @@ void Sprite::loadSprite(const QString& fileName)
 {
     string file = fileName.toStdString();
     load(file);
+    this->currentFrameIndex = 0;
+    emit indexChanged();
 }
 
 void Sprite::changedStatusRequested()
@@ -198,13 +200,29 @@ void Sprite::changedStatusRequested()
      this->currentFrameIndex=0;
      this->frames.clear();
      addFrame(0);
+     emit indexChanged();
  }
 
 void Sprite::addFrameRequested(){
     addFrame(currentFrameIndex);
     currentFrameIndex++;
+    emit indexChanged();
 }
 
 void Sprite::updateIndex(int newIndex){
     currentFrameIndex = newIndex;
+    emit indexChanged();
+}
+
+void Sprite::removeFrameRequested(){
+    removeFrame(currentFrameIndex);
+    if(currentFrameIndex == 0 && frames.size() <= 1){
+        addFrame(0);
+        return;
+    }
+    if(currentFrameIndex == 0){
+        return;
+    }
+    currentFrameIndex--;
+    emit indexChanged();
 }

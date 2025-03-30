@@ -96,7 +96,23 @@ private slots:
      */
     void frameAdded();
 
+    /**
+     * @brief selectFrame: Handles when the spin box tied to choosing current frame is changed and makes that the currently shown frame on the canvas
+     * and emits the signal(\ref updateFrameIndex).
+     * @param index: The index of the frame to be selected
+     */
     void selectFrame(int index);
+
+    /**
+     * @brief frameRemoved: Removes currently selected frame from frame container
+     */
+    void frameRemoved();
+
+    /**
+     * @brief canvasUpdate: Receives a signal from sprite to let it know to update currently drawn canvas.
+     */
+    void canvasUpdate();
+
 private:
     /**
      * @brief ui: The Frame Sprite Editor itself
@@ -166,6 +182,10 @@ signals:
      */
     void colorChanged(const QColor &color);
 
+    /**
+     * @brief updateFrameIndex: Emits to the sprite to let it know to update the value of current index.
+     * @param newIndex: The new value for current index.
+     */
     void updateFrameIndex(int newIndex);
 
 };

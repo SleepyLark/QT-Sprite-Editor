@@ -144,6 +144,11 @@ signals:
 
     void hasChanged(bool status);
 
+    /**
+     * @brief indexChanged: Emitted any time the currentFrameIndex changes.
+     */
+    void indexChanged();
+
 public slots:
     void saveSprite(const QString& fileName);
     void loadSprite(const QString& fileName);
@@ -154,6 +159,7 @@ public slots:
     void setFPS(int fps);
     void addFrameRequested();
     void updateIndex(int newIndex);
+    void removeFrameRequested();
 };
 
 #endif // SPRITE_H

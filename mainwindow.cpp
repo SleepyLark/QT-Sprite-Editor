@@ -34,7 +34,6 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
     connect(ui->indexSelector,&QSpinBox::valueChanged, this, &MainWindow::selectFrame);
     connect(this, &MainWindow::updateFrameIndex, model, &Sprite::updateIndex);
 
-
     ui->brushButton->setIcon(QIcon(":/icons/paintbrush-solid.svg"));
     ui->brushButton->setIconSize(QSize(32, 32));
 
@@ -133,9 +132,12 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
     connect(ui->addFrameButton, &QPushButton::clicked, model, &Sprite::addFrameRequested);
     connect(ui->addFrameButton, &QPushButton::clicked, this, &MainWindow::frameAdded);
 
-    newTriggered();
+    connect(ui->removeButton, &QPushButton::clicked, this, &MainWindow::frameRemoved);
+    connect(ui->removeButton, &QPushButton::clicked, model, &Sprite::removeFrameRequested);
 
-    // ui->canvas->setFrame(model->getFrame(0));
+    connect(model, &Sprite::indexChanged, this, &MainWindow::canvasUpdate);
+
+    newTriggered();
 
     ui->menubar->raise();
 }
@@ -173,7 +175,7 @@ void MainWindow::loadTriggered(){
         QStringList selectedFiles = loadDialog.selectedFiles();
         if(!selectedFiles.isEmpty()){
             emit spriteLoad(selectedFiles[0]);
-            ui->canvas->setFrame(sprite->getFrame(0));
+            // ui->canvas->setFrame(sprite->getFrame(0));
         }
     }
     frameAdded();
@@ -198,7 +200,7 @@ void MainWindow::newTriggered()
         emit spriteNew(height, width);
     }
 
-    ui->canvas->setFrame(sprite->getFrame(0));
+    // ui->canvas->setFrame(sprite->getFrame(0));
     qDeleteAll(ui->containerWidget->findChildren<QLabel*>());
     ui->containerWidget->update();
 
@@ -284,26 +286,49 @@ void MainWindow::frameAdded(){
         ui->containerWidget->setLayout(layout);
     }
 
-    Frame *frame = frames->at(sprite->getCurrentIndex() - 1);
+    Frame *frame = frames->at(sprite->getCurrentIndex());
 
-    QImage image = frame->getImage();
-    if(!image.isNull()){
-        QLabel *label = new QLabel(ui->containerWidget);
+    if(ui->containerWidget->children().size() > sprite->getCurrentIndex()){
+        QLayoutItem *item = layout->itemAt(sprite->getCurrentIndex() - 1);
+        QWidget *widget = item->widget();
+        QLabel *label = qobject_cast<QLabel *>(widget);
+        QImage image = frame->getImage();
         label->setPixmap( QPixmap::fromImage(image));
-        label->setScaledContents(true);
-        layout->addWidget(label);
     }
+    else{
+        QImage image = frame->getImage();
+        if(!image.isNull()){
+            QLabel *label = new QLabel(ui->containerWidget);
+            label->setPixmap( QPixmap::fromImage(image));
+            label->setScaledContents(true);
+            layout->addWidget(label);
+        }
+    }
+
 
     ui->containerWidget->update();
     ui->scrollArea->update();
 
-    ui->canvas->setFrame(sprite->getFrame(sprite->getCurrentIndex()));
+    // canvasUpdate();
 }
 
 void MainWindow::selectFrame(int index){
-    ui->canvas->setFrame(sprite->getFrame(index - 1));
     emit updateFrameIndex(index - 1);
 }
 
+void MainWindow::frameRemoved(){
+    QHBoxLayout *layout = qobject_cast<QHBoxLayout *>(ui->containerWidget->layout());
+    QLayoutItem * item = layout->itemAt(sprite->getCurrentIndex());
+    layout ->removeItem(item);
+
+    ui->containerWidget->update();
+
+    // canvasUpdate();
+}
+
+void MainWindow::canvasUpdate(){
+    ui->canvas->setFrame(sprite->getFrame(sprite->getCurrentIndex()));
+    ui->canvas->update();
+}
 
 
