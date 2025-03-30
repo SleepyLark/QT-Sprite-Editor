@@ -225,7 +225,11 @@ void Canvas::floodFill(int x, int y, QColor oldColor, QColor newColor) {
 
         // Ensure we don't go outside image boundaries
         if (px < 0 || px >= image.width() || py < 0 || py >= image.height()) continue;
-        if (image.pixelColor(px, py) != oldColor) continue;
+
+        QColor currentPixelColor = image.pixelColor(px,py);
+
+        // Fill if the pixel is either old or transparent
+        if(currentPixelColor != oldColor && currentPixelColor.alpha() != 0) continue;;
 
         // Set the new color
         image.setPixelColor(px, py, newColor);

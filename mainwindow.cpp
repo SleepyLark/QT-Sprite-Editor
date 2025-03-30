@@ -208,12 +208,6 @@ void MainWindow::newTriggered()
 
 }
 
-
-void MainWindow::onToolSelected(DrawingToolBar::ToolType tool) {
-    qDebug() << "Selected Tool: " << static_cast<int>(tool);
-
-}
-
 void MainWindow::onEyedropperColorPicked(const QColor &pickedColor) {
     lastColor1 = pickedColor;  // Update main color
     onColorChanged(pickedColor, false, true);

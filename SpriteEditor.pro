@@ -12,7 +12,6 @@ SOURCES += \
     animationpreview.cpp \
     canvas.cpp \
     dialog.cpp \
-    drawingtoolbar.cpp \
     frame.cpp \
     framepanel.cpp \
     main.cpp \
@@ -23,7 +22,6 @@ HEADERS += \
     animationpreview.h \
     canvas.h \
     dialog.h \
-    drawingtoolbar.h \
     frame.h \
     framepanel.h \
     json.h \

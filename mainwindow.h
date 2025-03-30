@@ -4,7 +4,6 @@
 #include <QMainWindow>
 #include "animationpreview.h"
 #include "canvas.h"
-#include "drawingtoolbar.h"
 #include "framepanel.h"
 #include "sprite.h"
 #include "canvas.h"
@@ -84,12 +83,6 @@ private slots:
     void changedStatus(bool changed);
 
     /**
-     * @brief Handles the selection of a drawing tool from the toolbar.
-     * @param tool The selected tool.
-     */
-    void onToolSelected(DrawingToolBar::ToolType tool);
-
-    /**
      * @brief Handles the activation of the color picker tool.
      */
     void onColorChanged(const QColor &color, bool fromHistory, bool fromEyedropper);
@@ -109,7 +102,6 @@ private:
     bool changed;
     QColor lastColor1;
     QColor lastColor2;
-    DrawingToolBar toolbar;
     AnimationPreview* animationPreview;
 
     /**
