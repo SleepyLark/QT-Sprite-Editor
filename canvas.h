@@ -74,13 +74,15 @@ public:
      */
     QImage getCurrentImage() const;
 
+
+    QImage setOpacity(QImage& frame, double opacity);
+
     /**
      * @brief showOnionLayer: Enables or disables onion skin layer visibility.
      * Toggles whether onion skin frames are drawn behind the current frame.
      */
-    void toggleShowOnionLayer();
+    void toggleShowOnionLayer(bool showOn);
 
-    QImage setOpacity(QImage& frame, double opacity);
     /**
      * @brief setONionLayers: Sets the onion skin layers to be displayed.
      * Accepts a list of QImages that will be rendered with
@@ -150,15 +152,6 @@ public slots:
     void setColor(const QColor &color);
 
 
-private slots:
-
-    /**
-     * @brief onFrameChanged: Slot triggered when the associated frame's
-     * image data is modified. Updates the internal image and triggers a
-     * repaint to reflect changes in the view. This is typically
-     * connected to the Frame's frameChanged() signal.
-     */
-    // void onFrameChanged();
 
 signals:
     /**

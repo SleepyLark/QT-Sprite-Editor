@@ -640,6 +640,9 @@
       <height>300</height>
      </size>
     </property>
+    <property name="autoFillBackground">
+     <bool>false</bool>
+    </property>
     <property name="styleSheet">
      <string notr="true">background-color: rgb(255, 255, 255);</string>
     </property>
@@ -752,6 +755,42 @@
     </property>
     <property name="text">
      <string>Add Frame</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="onionLayersButton">
+    <property name="geometry">
+     <rect>
+      <x>570</x>
+      <y>300</y>
+      <width>111</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Layers Disabled</string>
+    </property>
+   </widget>
+   <widget class="QSpinBox" name="onionLayerSpinBox">
+    <property name="geometry">
+     <rect>
+      <x>690</x>
+      <y>300</y>
+      <width>71</width>
+      <height>41</height>
+     </rect>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label">
+    <property name="geometry">
+     <rect>
+      <x>570</x>
+      <y>280</y>
+      <width>111</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Onion Skinning</string>
     </property>
    </widget>
   </widget>

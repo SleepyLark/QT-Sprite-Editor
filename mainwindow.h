@@ -96,9 +96,7 @@ private slots:
 
     void onEyedropperColorPicked(const QColor &pickedColor);
 
-
-    // Extra Slots TBD
-    // void onFrameChanged();
+    void handleOnionLayerInput(int numberOfLayers);
 
 private:
     /**

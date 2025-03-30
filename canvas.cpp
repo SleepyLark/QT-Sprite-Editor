@@ -42,13 +42,14 @@ void Canvas::setFrame(Frame *frame) {
     update();
 }
 
-QImage Canvas::getCurrentImage() const {//easy
-    return image.copy(); // maybe ref??
+QImage Canvas::getCurrentImage() const {
+    return image.copy();
 }
 
 void Canvas::paintEvent(QPaintEvent *event) {
     QPainter painter(this);
 
+    painter.fillRect(rect(), Qt::white);
 
     if (onionVisible) {
         qDebug("I made it to paintEvent!");
@@ -282,8 +283,8 @@ void Canvas::setOnionLayers(QVector<QImage> beforeFrames, QVector<QImage> afterF
 }
 
 //could be used in like a button or something. maybe it should be a slot?
-void Canvas::toggleShowOnionLayer(){
-    onionVisible = !onionVisible;
+void Canvas::toggleShowOnionLayer(bool showOn){
+    onionVisible = showOn;
     update();
 }
 

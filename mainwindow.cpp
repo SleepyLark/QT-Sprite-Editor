@@ -50,6 +50,8 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
     ui->drawCircleButton->setIcon(QIcon(":/icons/circle-regular.svg"));
     ui->drawCircleButton->setIconSize(QSize(32, 32));
 
+    ui->onionLayersButton->setCheckable(true);
+
     // Connect UI buttons directly to tool selection
     connect(ui->brushButton, &QPushButton::clicked, this, [this]() { ui->canvas->setTool(Canvas::Tool::Pencil); });
     connect(ui->eraserButton, &QPushButton::clicked, this, [this]() { ui->canvas->setTool(Canvas::Tool::Eraser); });
@@ -65,6 +67,17 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
 
     connect(this, &MainWindow::colorChanged, ui->canvas, &Canvas::setColor);
 
+    connect(ui->onionLayersButton, &QPushButton::toggled, this, [=](bool checked) {
+        if (checked) {
+            ui->onionLayersButton->setText("Layers Enabled");
+            ui->canvas->toggleShowOnionLayer(true);
+        } else {
+            ui->onionLayersButton->setText("Layers Disabled");
+            ui->canvas->toggleShowOnionLayer(false);
+        }
+    });
+
+    connect(ui->onionLayerSpinBox, &QSpinBox::valueChanged, this, &MainWindow::handleOnionLayerInput);
 
     connect(ui->colorPickerButton, &QPushButton::clicked, [=]() {
         QColor color = QColorDialog::getColor(Qt::white, this, "Select Color");
@@ -245,6 +258,30 @@ void MainWindow::swapToLastColor2() {
 
 void MainWindow::changedStatus(bool changed){
     this->changed = changed;
+}
+
+void MainWindow::handleOnionLayerInput(int numberOfLayers){
+    std::vector<Frame*>* allFrames = sprite->getAllFrames();
+    int currentIndex = 0;  // for now assuming always editing frame 0*** update this once frame switching is added!!!
+
+    QVector<QImage> beforeFrames;
+    QVector<QImage> afterFrames;
+
+    // get frames before
+    for (int i = currentIndex - numberOfLayers; i < currentIndex; i++) {
+        if (i >= 0 && i < allFrames->size()) {
+            beforeFrames.push_back((*allFrames)[i]->getImage());
+        }
+    }
+
+    // get frames after
+    for (int i = currentIndex + 1; i <= currentIndex + numberOfLayers; i++) {
+        if (i >= 0 && i < allFrames->size()) {
+            afterFrames.push_back((*allFrames)[i]->getImage());
+        }
+    }
+
+    ui->canvas->setOnionLayers(beforeFrames, afterFrames);
 }
 
 
