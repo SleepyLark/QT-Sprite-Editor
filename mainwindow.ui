@@ -641,24 +641,11 @@
      </size>
     </property>
    </widget>
-   <widget class="QLabel" name="previewDisplay">
-    <property name="geometry">
-     <rect>
-      <x>650</x>
-      <y>10</y>
-      <width>141</width>
-      <height>141</height>
-     </rect>
-    </property>
-    <property name="text">
-     <string>TextLabel</string>
-    </property>
-   </widget>
    <widget class="QPushButton" name="playPauseButton">
     <property name="geometry">
      <rect>
-      <x>640</x>
-      <y>170</y>
+      <x>560</x>
+      <y>190</y>
       <width>92</width>
       <height>29</height>
      </rect>
@@ -670,7 +657,7 @@
    <widget class="QSlider" name="fpsSlider">
     <property name="geometry">
      <rect>
-      <x>640</x>
+      <x>560</x>
       <y>220</y>
       <width>141</width>
       <height>31</height>
@@ -678,6 +665,29 @@
     </property>
     <property name="orientation">
      <enum>Qt::Orientation::Horizontal</enum>
+    </property>
+   </widget>
+   <widget class="QGraphicsView" name="previewDisplay">
+    <property name="geometry">
+     <rect>
+      <x>560</x>
+      <y>10</y>
+      <width>231</width>
+      <height>171</height>
+     </rect>
+    </property>
+   </widget>
+   <widget class="QLabel" name="fpsLabel">
+    <property name="geometry">
+     <rect>
+      <x>560</x>
+      <y>250</y>
+      <width>71</width>
+      <height>21</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>FPS Value: 10</string>
     </property>
    </widget>
   </widget>

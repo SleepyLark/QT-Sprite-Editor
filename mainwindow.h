@@ -9,6 +9,7 @@
 #include "sprite.h"
 #include "canvas.h"
 #include "dialog.h"
+#include "animationpreview.h"
 #include <QColor>
 #include <QColorDialog>
 
@@ -104,6 +105,7 @@ private:
     QColor lastColor1;
     QColor lastColor2;
     DrawingToolBar toolbar;
+    AnimationPreview* animationPreview;
 
     /**
      * @brief canvas: The Canvas which the user draws upon

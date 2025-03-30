@@ -107,6 +107,12 @@ QImage Frame::getImage()
     return *imageData; // Return a copy to prevent accidental modifications.
 }
 
+void Frame::setImage(const QImage &newImage)
+{
+    *imageData = newImage;
+    frameHasChanged = true;
+}
+
 /**
  * @brief Serializes a Frame object into a JSON object.
  * @param jsonData The JSON object to populate.

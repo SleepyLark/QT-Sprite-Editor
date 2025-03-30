@@ -3,6 +3,7 @@
 #include <QAction>
 #include <QDebug>
 #include <QFileDialog>
+#include <QVBoxLayout>
 
 
 using std::string;
@@ -66,8 +67,52 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
         }
     });
 
+    // Connect the  FPS slider's valueChanged signal to update the label.
+    connect(ui->fpsSlider, &QSlider::valueChanged, this, [=](int value) {
+        ui->fpsLabel->setText(QString::number(value) + " FPS");
+    });
+
+
+    // Instantiate AnimationPreview by passing the QGraphicsView pointer from the UI.
+    animationPreview = new AnimationPreview(sprite, ui->previewDisplay, this);
+
+    // Style the preview display (QGraphicsView)
+    ui->previewDisplay->setStyleSheet(
+        "QGraphicsView {"
+        "   border: 1px solid #cccccc;"
+        "   border-radius: 4px;"
+        "   background-color: #f9f9f9;"
+        "}"
+        );
+
+    // Set the FPS slider to only accept values from 0 to 60.
+    ui->fpsSlider->setRange(0, 60);
+
+    //sets the Preview Window to be centered and turn off the scroll bar that was always persent.
+    ui->previewDisplay->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    ui->previewDisplay->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    ui->previewDisplay->setAlignment(Qt::AlignCenter);
+
+    // Ensure the QGraphicsView has a scene.
+    if (!ui->previewDisplay->scene())
+        ui->previewDisplay->setScene(new QGraphicsScene(this));
+    QGraphicsScene* scene = ui->previewDisplay->scene();
+    scene->clear();
+    scene->addRect(ui->previewDisplay->rect(), QPen(Qt::blue));
+
+    // Connect MainWindow UI controls to AnimationPreview slots.
+    connect(ui->playPauseButton, &QPushButton::clicked,
+            animationPreview, &AnimationPreview::togglePlayPause);
+
+    connect(ui->fpsSlider, &QSlider::valueChanged,
+            animationPreview, &AnimationPreview::setFPS);
+
     newTriggered();
     // ui->canvas->setFrame(model->getFrame(0));
+
+    // If using a test sprite, disconnect the connection that clears the sprite.
+    disconnect(this, &MainWindow::spriteNew, sprite, &Sprite::newSpriteRequested);
+    qDebug() << "Disconnected spriteNew signal for testing.";
 
 }
 

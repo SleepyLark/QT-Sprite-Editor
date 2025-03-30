@@ -65,6 +65,11 @@ public:
      */
     QImage getImage();
 
+    /** @brief Sets image data.
+    *
+    */
+    void setImage(const QImage &newImage);
+
     /**
      * @brief Draws a pixel at the specified widget position.
      *
