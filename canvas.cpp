@@ -1,4 +1,7 @@
+//Reviewed by Arnaud Cavalletto
+
 #include "canvas.h"
+#include "tool.h"
 #include <QPainter>
 #include <QMouseEvent>
 #include <Queue>
@@ -16,7 +19,6 @@ void Canvas::setTool(Tool toolType)
 {
     currentTool = toolType;
 }
-
 
 void Canvas::setColor(const QColor &color)
 {
@@ -117,7 +119,6 @@ void Canvas::paintEvent(QPaintEvent *event)
     }
 }
 
-
 void Canvas::mousePressEvent(QMouseEvent *event)
 {
     drawing = true;
@@ -133,7 +134,6 @@ void Canvas::mousePressEvent(QMouseEvent *event)
         drawAt(currentPoint);
     }
 }
-
 
 void Canvas::mouseMoveEvent(QMouseEvent *event)
 {
@@ -184,7 +184,6 @@ void Canvas::mouseReleaseEvent(QMouseEvent *event)
 
     drawing = false;
 }
-
 
 void Canvas::drawAt(QPoint position)
     {
@@ -295,9 +294,7 @@ void Canvas::floodFill(int x, int y, QColor oldColor, QColor newColor)
     update();
 }
 
-
-
-QImage Canvas::setOpacity(QImage& frame, double opacity)
+QImage Canvas::setTransparency(QImage& frame, double opacity)
 {
     QImage newImg(frame.size(), QImage::Format_ARGB32);
     newImg.fill(Qt::transparent);
@@ -333,7 +330,7 @@ void Canvas::setOnionLayers(QVector<QImage> beforeFrames, QVector<QImage> afterF
             frame = frame.scaled(image.size());
         }
 
-        QImage newFrame = setOpacity(frame, opacity);
+        QImage newFrame = setTransparency(frame, opacity);
         onionLayersBefore.push_back(newFrame);
         opacity += step;
     }
@@ -349,7 +346,7 @@ void Canvas::setOnionLayers(QVector<QImage> beforeFrames, QVector<QImage> afterF
             frame = frame.scaled(image.size());
         }
 
-        QImage newFrame = setOpacity(frame, afterOpacity);
+        QImage newFrame = setTransparency(frame, afterOpacity);
         onionLayersAfter.push_back(newFrame);
         afterOpacity += afterStep;
     }
