@@ -51,34 +51,51 @@ void Canvas::paintEvent(QPaintEvent *event)
 {
     QPainter painter(this);
 
-    painter.fillRect(rect(), Qt::white);
+    QColor color1(240,240,240);
+    QColor color2(200,200,200);
+
+    for (int y = 0; y < height(); y += pixelSize)
+    {
+        for (int x = 0; x < width(); x += pixelSize)
+        {
+            bool pixelPosition = (x / pixelSize) + (y / pixelSize);
+            bool isEven = pixelPosition % 2 == 0;
+            if(isEven)
+            {
+                painter.fillRect(x, y, pixelSize, pixelSize, color1);
+            }else
+            {
+                painter.fillRect(x, y, pixelSize, pixelSize, color2);
+            }
+        }
+    }
 
     if (onionVisible) {
-        for (int i = 0; i < onionLayersBefore.size(); ++i)
+        for (int i = 0; i < onionLayersBefore.size(); i++)
         {
             const QImage &layer = onionLayersBefore[i];
 
-            for (int y = 0; y < layer.height(); ++y)
+            for (int y = 0; y < layer.height(); y++)
             {
-                for (int x = 0; x < layer.width(); ++x)
+                for (int x = 0; x < layer.width(); x++)
                 {
                     QColor color = layer.pixelColor(x, y);
                     if (color.alpha() > 0)
                     {
                         painter.fillRect(x * pixelSize, y * pixelSize,
-                            pixelSize, pixelSize, color);
+                                         pixelSize, pixelSize, color);
                     }
                 }
             }
         }
 
-        for (int i = 0; i < onionLayersAfter.size(); ++i)
+        for (int i = 0; i < onionLayersAfter.size(); i++)
         {
             const QImage &layer = onionLayersAfter[i];
 
-            for (int y = 0; y < layer.height(); ++y)
+            for (int y = 0; y < layer.height(); y++)
             {
-                for (int x = 0; x < layer.width(); ++x)
+                for (int x = 0; x < layer.width(); x++)
                 {
                     QColor color = layer.pixelColor(x, y);
                     if (color.alpha() > 0)
@@ -129,7 +146,7 @@ void Canvas::mousePressEvent(QMouseEvent *event)
         startPoint = event->pos();
         endPoint = startPoint;
         update();
-    } else
+    }else
     {
         drawAt(currentPoint);
     }
@@ -200,9 +217,9 @@ void Canvas::drawAt(QPoint position)
 
     if (currentTool == Pencil)
     {
-        for (int dx = 0; dx < penSize; ++dx)
+        for (int dx = 0; dx < penSize; dx++)
         {
-            for (int dy = 0; dy < penSize; ++dy)
+            for (int dy = 0; dy < penSize; dy++)
             {
                 int drawX = px + dx;
                 int drawY = py + dy;
@@ -217,9 +234,9 @@ void Canvas::drawAt(QPoint position)
     }
     else if (currentTool == Eraser)
     {
-        for (int dx = 0; dx < penSize; ++dx)
+        for (int dx = 0; dx < penSize; dx++)
         {
-            for (int dy = 0; dy < penSize; ++dy)
+            for (int dy = 0; dy < penSize; dy++)
             {
                 int drawX = px + dx;
                 int drawY = py + dy;
@@ -299,9 +316,9 @@ QImage Canvas::setTransparency(QImage& frame, double opacity)
     QImage newImg(frame.size(), QImage::Format_ARGB32);
     newImg.fill(Qt::transparent);
 
-    for (int y = 0; y < frame.height(); ++y)
+    for (int y = 0; y < frame.height(); y++)
     {
-        for (int x = 0; x < frame.width(); ++x)
+        for (int x = 0; x < frame.width(); x++)
         {
             QColor color = frame.pixelColor(x, y);
             if (color.alpha() > 0)
