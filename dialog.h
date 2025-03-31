@@ -1,3 +1,4 @@
+//Reviewed by Kyleigh Messinger
 #ifndef DIALOG_H
 #define DIALOG_H
 
@@ -5,6 +6,11 @@
 
 using std::string;
 
+/**
+ * @brief Class that creates a pop out window or 'diolog box' for the user to
+ * input data into, or read data from. Its specifically used for entering pixel
+ * dimensions for the sprite, and is called whenever a new sprite project is opened.
+ */
 namespace Ui {
 class Dialog;
 }
