@@ -25,7 +25,7 @@ private:
 
     /**
      * @brief Applies the FPS setting to the timer interval.
-     * @param fps Desired frames per second.
+     * @param fps: Desired frames per second.
      */
     void ApplyFPS(int fps);
 
@@ -39,10 +39,12 @@ private:
 
 public:
     /**
-     * @brief Constructor for AnimationPreview.
-     * @param sprite The sprite model to be animated.
-     * @param view The QGraphicsView used for rendering.
-     * @param parent The parent widget.
+     * @brief Constructor: for AnimationPreview.
+     * @param sprite: The sprite model to be animated.
+     * @param view: The QGraphicsView used for rendering.
+     * @param parent: The parent widget.
+     *
+     * The Constructor for animation preview
      */
     explicit AnimationPreview(Sprite* sprite, QGraphicsView* view, QWidget* parent = nullptr);
 
@@ -55,6 +57,8 @@ public:
     /**
      * @brief Checks if the animation is currently playing.
      * @return True if the animation is playing, otherwise false.
+     *
+     * As stated in the return method checks to see if the animation is playing.
      */
     bool getIsPlaying() const { return isPlaying; }
 
@@ -70,12 +74,16 @@ private slots:
 public slots:
     /**
      * @brief Toggles between playing and pausing the animation.
+     *
+     * Toggle on and off the animation
      */
     void togglePlayPause();
 
     /**
      * @brief Sets the animation speed in frames per second.
-     * @param fps Desired frames per second.
+     * @param fps: Desired frames per second.
+     *
+     * Sets the FPS for the animation to play
      */
     void setFPS(int fps);
 
