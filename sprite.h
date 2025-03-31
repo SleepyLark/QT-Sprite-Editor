@@ -21,8 +21,7 @@ private:
     std::vector<Frame*> frames; // The Frame data of the Sprite
     int fps;                   // The given frames per second in the creation of the sprite
     bool changesMade;          // Tracks if a sprite has had any changes made to it
-    int currentFrameIndex = 0;    // The index in the frames vector which the current shown frame is at
-
+    int currentFrameIndex;    // The index in the frames vector which the current shown frame is at
 
     /**
      * @brief save Converts the sprite into a JSON string then saves it to the file given by filename
@@ -88,9 +87,9 @@ public:
     std::vector<Frame*>* getAllFrames();
 
     /**
-     * @brief getFrame Returns the currently selectly frame in the sprite
+     * @brief getFrame Returns the frame at the index in the sprite's vector
      * @param index position in vector
-     * @return The currently selected frame in the sprite
+     * @return The frame at the index in the sprite
      */
     Frame* getFrame(int index);
 
@@ -101,10 +100,21 @@ public:
     int getCurrentIndex();
 
     /**
-     * @brief addFrame add a new empty Frame to the vector
+     * @brief getCurrentFrame Returns the currently selected frame based on currentFrameIndex
+     * @return The currently selected frame.
+     */
+    Frame* getCurrentFrame();
+
+    /**
+     * @brief addFrame add a new empty Frame to the end of the vector
+     */
+    void addFrame();
+
+    /**
+     * @brief insertFrame inserts a new empty Frame to the vector
      * @param index where to add it in the vector, default and out-of-range numbers will append a Frame to the end.
      */
-    void addFrame(int index=-1);
+    void insertFrame(int index);
 
     /**
      * @brief removeFrame removes a Frame from the vector

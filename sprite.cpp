@@ -12,15 +12,16 @@ using std::ofstream;
 using std::string;
 
 Sprite::Sprite(QObject *parent)
-    : QObject{parent},height(0), width(0),frames({}), fps(0),changesMade(false),  currentFrameIndex(0){}
+    : QObject{parent},height(0), width(0),frames({}), fps(0),changesMade(false), currentFrameIndex(0){}
 
 Sprite::Sprite()
-    : QObject{nullptr}, height(0), width(0),frames({}), fps(0), changesMade(false),  currentFrameIndex(0) {}
+    : QObject{nullptr}, height(0), width(0),frames({}), fps(0), changesMade(false), currentFrameIndex(0) {}
 
 Sprite::Sprite(int width, int height, int fps)
-    : height(height), width(width), frames({}), fps(fps),  currentFrameIndex(0)
+    : height(height), width(width), frames({}), fps(fps), currentFrameIndex(0)
+
     {
-        addFrame(0);
+        addFrame();
     }
 
 Sprite::~Sprite()
@@ -60,7 +61,6 @@ void Sprite::load(string filename) // NOT FINISHED
         // either could check it here or handle it in `from_json()` and throw an exception from there.
         from_json(jsonToLoad, *this);
 
-        //TODO: need a signal to send current frame to canvas/frame
         inputFile.close();
     }
     else
@@ -114,15 +114,26 @@ int Sprite::getCurrentIndex(){
     return this->currentFrameIndex;
 }
 
-void Sprite::addFrame(int index)
+Frame* Sprite::getCurrentFrame()
+{
+    return frames.at(currentFrameIndex);
+}
+
+
+void Sprite::addFrame()
+{
+    Frame* newFrame = new Frame(width,height);
+    frames.emplace_back(newFrame);
+}
+
+void Sprite::insertFrame(int index)
 {
     if(index < 0 || index >= frames.size())
     {
         index = 0;
     }
     Frame* newFrame = new Frame(width,height);
-    frames.emplace_back(newFrame);
-
+    frames.emplace(frames.begin() + index, newFrame);
 }
 
 void Sprite::removeFrame(int index)
@@ -199,12 +210,20 @@ void Sprite::changedStatusRequested()
      this->width = width;
      this->currentFrameIndex=0;
      this->frames.clear();
-     addFrame(0);
+
+     addFrame();
      emit indexChanged();
  }
 
 void Sprite::addFrameRequested(){
-    addFrame(currentFrameIndex);
+    if(currentFrameIndex == frames.size()-1)
+    {
+        addFrame();
+    }
+    else
+    {
+        insertFrame(getCurrentIndex());
+    }
     currentFrameIndex++;
     emit indexChanged();
 }
@@ -217,7 +236,7 @@ void Sprite::updateIndex(int newIndex){
 void Sprite::removeFrameRequested(){
     removeFrame(currentFrameIndex);
     if(currentFrameIndex == 0 && frames.size() <= 1){
-        addFrame(0);
+        addFrame();
         return;
     }
     if(currentFrameIndex == 0){
