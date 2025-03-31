@@ -20,3 +20,7 @@ int Dialog::getHeight() const{
 int Dialog::getWidth() const{
     return ui->widthSpinBox->value();
 }
+
+QString Dialog::getName() const{
+    return ui->projectName->text();
+}

@@ -29,6 +29,12 @@ public:
      */
     int getWidth() const;
 
+    /**
+     * @brief getName: Gets name for new project
+     * @return The desired name.
+     */
+    QString getName() const;
+
 private:
     Ui::Dialog *ui;
 };

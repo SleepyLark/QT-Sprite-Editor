@@ -125,6 +125,7 @@ private:
     QColor lastColor1;
     QColor lastColor2;
     AnimationPreview* animationPreview;
+    QString projectName;
 
     /**
      * @brief canvas: The Canvas which the user draws upon

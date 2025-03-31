@@ -15,7 +15,8 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
     sprite(model),
     canvas(new Canvas),
     lastColor1(Qt::white),
-    lastColor2(Qt::white)
+    lastColor2(Qt::white),
+    projectName("Untitled")
 {
     ui->setupUi(this);
 
@@ -152,7 +153,7 @@ void MainWindow::saveTriggered(){
     QString fileName = QFileDialog::getSaveFileName(
         this,
         "Save File",
-        "",
+        projectName,
         "Sprite Files (*.spp)"); //File Filter
 
     if(!fileName.isEmpty()){
@@ -197,6 +198,11 @@ void MainWindow::newTriggered()
         int height = dialog.getHeight();
         int width = dialog.getWidth();
         qDebug() << "Height: " << height << " Width: " << width;
+        QString newName = dialog.getName();
+        if(!newName.isEmpty())
+        {
+            projectName = newName;
+        }
         emit spriteNew(height, width);
     }
 
