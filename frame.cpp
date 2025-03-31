@@ -30,7 +30,7 @@ Frame::Frame()
     currentTool(0),
     pixelSize(1) // Default scaling factor; adjust as needed.
 {
-    imageData->fill(Qt::white);
+    imageData->fill(Qt::transparent);
 }
 
 /**
@@ -46,7 +46,7 @@ Frame::Frame(int width, int height)
     currentTool(0),
     pixelSize(1)
 {
-    imageData->fill(Qt::white);
+    imageData->fill(Qt::transparent);
 }
 
 /**
