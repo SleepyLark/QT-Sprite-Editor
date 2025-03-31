@@ -85,6 +85,7 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
     )";
     ui->playPauseButton->setStyleSheet(ButtonStyle);
     ui->addFrameButton->setStyleSheet(ButtonStyle);
+    ui->removeFrameButton->setStyleSheet(ButtonStyle);
     ui->onionLayersButton->setStyleSheet(ButtonStyle);
 
     // FPS Slider
