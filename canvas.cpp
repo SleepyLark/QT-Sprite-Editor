@@ -316,27 +316,31 @@ void Canvas::setOnionLayers(QVector<QImage> beforeFrames, QVector<QImage> afterF
     onionLayersAfter.clear();
     //qDebug() << "number of before frames" << beforeFrames.size();
 
+    double step = 0.8 / beforeFrames.size();
     double opacity = 0.1;
-    for (QImage frame : beforeFrames) {
-        QImage newFrame;
 
-        //qDebug() << "Layer size:" << frame.size() << "Expected:" << image.size();
+    for (QImage frame : beforeFrames) {
+        if (frame.size() != image.size()) {
+            frame = frame.scaled(image.size());
+        }
+
+        QImage newFrame = setOpacity(frame, opacity);
+        onionLayersBefore.push_back(newFrame);
+        opacity += step;
+    }
+
+    double afterStep = 0.8 / afterFrames.size();
+    double afterOpacity = 0.1;
+    for (int i = afterFrames.size() - 1; i >= 0; --i) {
+        QImage frame = afterFrames[i];
 
         if (frame.size() != image.size()) {
             frame = frame.scaled(image.size());
         }
 
-        opacity += .8/beforeFrames.size();
-        newFrame = setOpacity(frame, .5);//changed
-        onionLayersBefore.push_back(newFrame);
-    }
-
-    opacity = 0.0;
-    for (QImage frame : afterFrames) {
-        QImage newFrame;
-        opacity += 0.5;
-        newFrame = setOpacity(frame, opacity);
+        QImage newFrame = setOpacity(frame, afterOpacity);
         onionLayersAfter.push_back(newFrame);
+        afterOpacity += afterStep;
     }
 }
 
