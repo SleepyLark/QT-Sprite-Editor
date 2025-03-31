@@ -126,22 +126,26 @@ public:
      */
     void setOnionLayers(QVector<QImage> beforeFrames, QVector<QImage> afterFrames);
 
-    /**
-     * @brief floodFill
-     * @param x
-     * @param y
-     * @param oldColor
-     * @param newColor
-     *
-     * Richard Will comment this later
-     */
+   /**
+    * @brief Fills a connected region of the canvas with a new color.
+    * @param x The x-coordinate of the starting point.
+    * @param y The y-coordinate of the starting point.
+    * @param oldColor The color that should be replaced.
+    * @param newColor The color to fill the region with.
+    *
+    * This method replaces all contiguous pixels of `oldColor` starting from
+    * the given `(x, y)` coordinate with `newColor`.
+    */
     void floodFill(int x, int y, QColor oldColor, QColor newColor);
 
-    /**
-     * @brief clearCanvas
-     * Richard will comment this
-     */
+   /**
+    * @brief Clears the entire canvas.
+    *
+    * This method resets the canvas to its default state, typically by
+    * filling it with a background color (e.g., white or transparent).
+    */
     void clearCanvas();
+
 
 public slots:
     /**
@@ -151,11 +155,14 @@ public slots:
     void setColor(const QColor &color);
 
 signals:
-    /**
-     * @brief colorPicked
-     * @param color
-     * For eye dropper
-     */
+   /**
+    * @brief Emitted when a color is picked using the eyedropper tool.
+    * @param color The color that was picked.
+    *
+    * This signal is triggered when the user selects a color from the canvas.
+    * It passes the selected color as a parameter, allowing other components
+    * to react accordingly (e.g., updating the current brush color).
+    */
     void colorPicked(const QColor &color);
 };
 
