@@ -6,6 +6,7 @@
 #include <QVBoxLayout>
 #include <QPixmap>
 #include <QGraphicsBlurEffect>
+#include <QButtonGroup>
 
 using std::string;
 
@@ -54,7 +55,6 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
             background-color: #EBEBEB;
             color: #000000;
             border: none;
-            border-radius: 2px;
             padding: 8px;
         }
         QPushButton:hover {
@@ -74,7 +74,6 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
             background-color: #2D344D;
             color: #EBEBEB;
             border: none;
-            border-radius: 2px;
             padding: 8px 16px;
             min-height: 30px;
             MIN-WIDTH: 90px;
@@ -150,8 +149,34 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
     connect(ui->eyeDropperButton, &QPushButton::clicked, this, [this]() { ui->canvas->setTool(Canvas::Tool::Eyedropper); });
     connect(ui->paintBucketButton, &QPushButton::clicked, this, [this]() { ui->canvas->setTool(Canvas::Tool::PaintBucket); });
 
+<<<<<<< HEAD
     connect(ui->colorHistoryButton1, &QPushButton::clicked, this, &MainWindow::swapToLastColorLeft);
     connect(ui->colorHistoryButton2, &QPushButton::clicked, this, &MainWindow::swapToLastColorRight);
+=======
+    // Ensure both buttons are checkable.
+    ui->colorHistoryButton1->setCheckable(true);
+    ui->colorHistoryButton2->setCheckable(true);
+
+    // Connect clicks to their respective slots.
+    connect(ui->colorHistoryButton1, &QPushButton::clicked, this, &MainWindow::swapToLastColor1);
+    connect(ui->colorHistoryButton2, &QPushButton::clicked, this, &MainWindow::swapToLastColor2);
+>>>>>>> 3e2d987b3d83a9e5abe13fccf6c88130b3f71397
+
+    // Create a QButtonGroup to enforce that only one is checked at a time.
+    QButtonGroup *colorGroup = new QButtonGroup(this);
+    colorGroup->setExclusive(true);
+    colorGroup->addButton(ui->colorHistoryButton1, 1);
+    colorGroup->addButton(ui->colorHistoryButton2, 2);
+
+    // Set initial background styles (preserving the QSS rule for the checked state).
+    ui->colorHistoryButton1->setStyleSheet(
+        QString("QPushButton { background-color: %1; border: none; } "
+                "QPushButton:checked { border: 2px solid yellow; }")
+            .arg(lastColor1.name()));
+    ui->colorHistoryButton2->setStyleSheet(
+        QString("QPushButton { background-color: %1; border: none; } "
+                "QPushButton:checked { border: 2px solid yellow; }")
+            .arg(lastColor2.name()));
 
     connect(ui->canvas, &Canvas::colorPicked, this, &MainWindow::onEyedropperColorPicked);
 
@@ -327,6 +352,7 @@ void MainWindow::onEyedropperColorPicked(const QColor &pickedColor) {
 void MainWindow::onColorChanged(const QColor &color, bool fromHistory, bool fromEyedropper) {
     if (!color.isValid()) return;
 
+<<<<<<< HEAD
     // Only shift history if the color is not from a history button
     if(fromEyedropper){
         lastColorLeft = color;
@@ -334,20 +360,45 @@ void MainWindow::onColorChanged(const QColor &color, bool fromHistory, bool from
     else if (!fromHistory && color != lastColorLeft) {
         lastColorRight = lastColorLeft;
         lastColorLeft = color;
+=======
+    // If the color is coming from a new selection (not a history click), update the history.
+    if (!fromHistory) {
+        // If coming from the eyedropper or a new color pick, shift the history.
+        lastColor2 = lastColor1;
+        lastColor1 = color;
+>>>>>>> 3e2d987b3d83a9e5abe13fccf6c88130b3f71397
     }
 
     qDebug() << "Selected Color: " << color.name();
     qDebug() << "Last Color 1: " << lastColorLeft.name();
     qDebug() << "Last Color 2: " << lastColorRight.name();
 
+<<<<<<< HEAD
     // Update buttons
     ui->colorHistoryButton1->setStyleSheet("background-color: " + lastColorLeft.name());
     ui->colorHistoryButton2->setStyleSheet("background-color: " + lastColorRight.name());
+=======
+    // Update the style sheet for both buttons to refresh their background colors.
+    ui->colorHistoryButton1->setStyleSheet(
+        QString("QPushButton { background-color: %1; border: none; } "
+                "QPushButton:checked { border: 2px solid yellow; }")
+            .arg(lastColor1.name()));
+    ui->colorHistoryButton2->setStyleSheet(
+        QString("QPushButton { background-color: %1; border: none; } "
+                "QPushButton:checked { border: 2px solid yellow; }")
+            .arg(lastColor2.name()));
+>>>>>>> 3e2d987b3d83a9e5abe13fccf6c88130b3f71397
 
-    emit colorChanged(color);
+    // Set the active color history button.
+    ui->colorHistoryButton1->setChecked(true);
+    ui->colorHistoryButton2->setChecked(false);
+
+    // Emit the colorChanged signal with the active color.
+    emit colorChanged(lastColor1);
 }
 
 
+<<<<<<< HEAD
 void MainWindow::swapToLastColorLeft() {
     if (lastColorLeft.isValid()) {
         onColorChanged(lastColorLeft, true, false);
@@ -358,6 +409,26 @@ void MainWindow::swapToLastColorRight() {
     if (lastColorRight.isValid()) {
         onColorChanged(lastColorRight, true, false);
     }
+=======
+
+
+void MainWindow::swapToLastColor1() {
+    // Set the first button as checked and the second as unchecked.
+    ui->colorHistoryButton1->setChecked(true);
+    ui->colorHistoryButton2->setChecked(false);
+
+    // Emit the colorChanged signal with the first color.
+    emit colorChanged(lastColor1);
+}
+
+void MainWindow::swapToLastColor2() {
+    // Set the second button as checked and the first as unchecked.
+    ui->colorHistoryButton2->setChecked(true);
+    ui->colorHistoryButton1->setChecked(false);
+
+    // Emit the colorChanged signal with the second color.
+    emit colorChanged(lastColor2);
+>>>>>>> 3e2d987b3d83a9e5abe13fccf6c88130b3f71397
 }
 
 void MainWindow::changedStatus(bool changed){
@@ -497,15 +568,36 @@ void MainWindow::selectFrame(int index)
     }
 }
 
-void MainWindow::frameRemoved(){
+void MainWindow::frameRemoved(int index) {
+    if (sprite->getTotalFrames() == 0) {
+        ui->canvas->clearCanvas();
+        return;
+    }
+
+    // Get new valid frame index
+    int newIndex = (index >= sprite->getTotalFrames()) ? sprite->getTotalFrames() - 1 : index;
+
+    // Update UI Elements
+    ui->canvas->clearCanvas();
+    ui->canvas->setFrame(sprite->getFrame(newIndex));
+
     QHBoxLayout *layout = qobject_cast<QHBoxLayout *>(ui->containerWidget->layout());
-    QLayoutItem * item = layout->itemAt(sprite->getCurrentIndex());
-    layout ->removeItem(item);
+    if (layout) {
+        QLayoutItem *item = layout->takeAt(sprite->getCurrentIndex());
+        if (item) {
+            delete item->widget();  // Properly delete the UI element
+            delete item;
+        }
+    }
 
     ui->containerWidget->update();
-    ui->indexSelector->setMaximum(sprite->getTotalFrames()-1);
 
-    // canvasUpdate();
+    if(sprite->getTotalFrames() - 1 > 0){
+        ui->indexSelector->setMaximum(sprite->getTotalFrames() - 1);
+    }
+    else{
+        ui->indexSelector->setMaximum(1);
+    }
 }
 
 void MainWindow::canvasUpdate(){

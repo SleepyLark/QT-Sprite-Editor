@@ -13,7 +13,6 @@ SOURCES += \
     canvas.cpp \
     dialog.cpp \
     frame.cpp \
-    framepanel.cpp \
     main.cpp \
     mainwindow.cpp \
     sprite.cpp
@@ -23,7 +22,6 @@ HEADERS += \
     canvas.h \
     dialog.h \
     frame.h \
-    framepanel.h \
     json.h \
     mainwindow.h \
     sprite.h

@@ -111,7 +111,7 @@ private slots:
     /**
      * @brief frameRemoved: Removes currently selected frame from frame container
      */
-    void frameRemoved();
+    void frameRemoved(int index);
 
     /**
      * @brief canvasUpdate: Receives a signal from sprite to let it know to update currently drawn canvas.
