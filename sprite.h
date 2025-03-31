@@ -79,6 +79,11 @@ public:
      */
     int getFPS();
 
+    /**
+     * @brief getTotalFrames Returns number of all frames
+     * @return size of the vector of frames
+     */
+    int getTotalFrames();
 
     /**
      * @brief getAllFrames Returns the vector containing all of the frames in the sprite

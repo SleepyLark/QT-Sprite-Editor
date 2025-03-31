@@ -100,6 +100,11 @@ void Sprite::setFPS(int fps)
     this->fps = fps;
 }
 
+int Sprite::getTotalFrames()
+{
+    return this->frames.size();
+}
+
 vector<Frame*>* Sprite::getAllFrames()
 {
     return &this->frames;

@@ -309,6 +309,7 @@ void MainWindow::loadAllFrames()
 
     ui->containerWidget->update();
     ui->scrollArea->update();
+    ui->indexSelector->setMaximum(sprite->getTotalFrames());
 }
 
 void MainWindow::frameAdded(){
@@ -345,11 +346,13 @@ void MainWindow::frameAdded(){
 
     ui->containerWidget->update();
     ui->scrollArea->update();
+    ui->indexSelector->setMaximum(sprite->getTotalFrames()+1);
 
     // canvasUpdate();
 }
 
-void MainWindow::selectFrame(int index){
+void MainWindow::selectFrame(int index)
+{
     emit updateFrameIndex(index - 1);
 }
 
@@ -359,6 +362,7 @@ void MainWindow::frameRemoved(){
     layout ->removeItem(item);
 
     ui->containerWidget->update();
+    ui->indexSelector->setMaximum(sprite->getTotalFrames()-1);
 
     // canvasUpdate();
 }
