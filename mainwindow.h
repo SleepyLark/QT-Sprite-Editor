@@ -99,7 +99,7 @@ private slots:
     /**
      * @brief frameAdded Lets GUI know a frame has been added and it needs to rerender frame container.
      */
-    void frameAdded();
+    void frameAdded(int index);
 
     /**
      * @brief selectFrame: Handles when the spin box tied to choosing current frame is changed and makes that the currently shown frame on the canvas
@@ -111,7 +111,7 @@ private slots:
     /**
      * @brief frameRemoved: Removes currently selected frame from frame container
      */
-    void frameRemoved();
+    void frameRemoved(int index);
 
     /**
      * @brief canvasUpdate: Receives a signal from sprite to let it know to update currently drawn canvas.

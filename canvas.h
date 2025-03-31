@@ -106,6 +106,11 @@ public:
      */
     void floodFill(int x, int y, QColor oldColor, QColor newColor);
 
+    /**
+     * @brief clearCanvas
+     */
+    void clearCanvas();
+
 
 private:
 

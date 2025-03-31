@@ -484,15 +484,36 @@ void MainWindow::selectFrame(int index)
     }
 }
 
-void MainWindow::frameRemoved(){
+void MainWindow::frameRemoved(int index) {
+    if (sprite->getTotalFrames() == 0) {
+        ui->canvas->clearCanvas();
+        return;
+    }
+
+    // Get new valid frame index
+    int newIndex = (index >= sprite->getTotalFrames()) ? sprite->getTotalFrames() - 1 : index;
+
+    // Update UI Elements
+    ui->canvas->clearCanvas();
+    ui->canvas->setFrame(sprite->getFrame(newIndex));
+
     QHBoxLayout *layout = qobject_cast<QHBoxLayout *>(ui->containerWidget->layout());
-    QLayoutItem * item = layout->itemAt(sprite->getCurrentIndex());
-    layout ->removeItem(item);
+    if (layout) {
+        QLayoutItem *item = layout->takeAt(sprite->getCurrentIndex());
+        if (item) {
+            delete item->widget();  // Properly delete the UI element
+            delete item;
+        }
+    }
 
     ui->containerWidget->update();
-    ui->indexSelector->setMaximum(sprite->getTotalFrames()-1);
 
-    // canvasUpdate();
+    if(sprite->getTotalFrames() - 1 > 0){
+        ui->indexSelector->setMaximum(sprite->getTotalFrames() - 1);
+    }
+    else{
+        ui->indexSelector->setMaximum(1);
+    }
 }
 
 void MainWindow::canvasUpdate(){

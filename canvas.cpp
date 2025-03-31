@@ -338,4 +338,9 @@ void Canvas::toggleShowOnionLayer(bool showOn){
     update();
 }
 
+void Canvas::clearCanvas() {
+    image.fill(Qt::transparent);
+    update();
+}
+
 
