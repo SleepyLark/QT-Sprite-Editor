@@ -329,6 +329,7 @@ void Canvas::setOnionLayers(QVector<QImage> beforeFrames, QVector<QImage> afterF
         onionLayersAfter.push_back(newFrame);
         afterOpacity += afterStep;
     }
+    update();
 }
 
 //could be used in like a button or something. maybe it should be a slot?

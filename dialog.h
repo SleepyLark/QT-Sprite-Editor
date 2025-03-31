@@ -18,16 +18,10 @@ public:
     ~Dialog();
 
     /**
-     * @brief getHeight: Gets the desired height for a new sprite.
-     * @return The desired height.
+     * @brief getDimensions: Gets the desired dimensions for a new sprite.
+     * @return The desired dimensions.
      */
-    int getHeight() const;
-
-    /**
-     * @brief getWidth: Gets the desired width for a new sprite.
-     * @return  The desired width.
-     */
-    int getWidth() const;
+    int getDimensions() const;
 
     /**
      * @brief getName: Gets name for new project

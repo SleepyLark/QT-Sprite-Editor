@@ -775,8 +775,11 @@ border: none;</string>
     <property name="verticalScrollBarPolicy">
      <enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOff</enum>
     </property>
+    <property name="horizontalScrollBarPolicy">
+     <enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOn</enum>
+    </property>
     <property name="widgetResizable">
-     <bool>true</bool>
+     <bool>false</bool>
     </property>
     <widget class="QWidget" name="scrollAreaWidgetContents">
      <property name="geometry">
@@ -784,16 +787,16 @@ border: none;</string>
        <x>0</x>
        <y>0</y>
        <width>399</width>
-       <height>129</height>
+       <height>115</height>
       </rect>
      </property>
      <widget class="QWidget" name="containerWidget" native="true">
       <property name="geometry">
        <rect>
-        <x>9</x>
-        <y>9</y>
-        <width>381</width>
-        <height>101</height>
+        <x>-210</x>
+        <y>10</y>
+        <width>811</width>
+        <height>111</height>
        </rect>
       </property>
       <property name="baseSize">
@@ -851,6 +854,9 @@ border: none;</string>
     </property>
     <property name="styleSheet">
      <string notr="true">background-color: #0E131F;</string>
+    </property>
+    <property name="maximum">
+     <number>10</number>
     </property>
    </widget>
    <widget class="QLabel" name="label">
