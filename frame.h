@@ -3,12 +3,12 @@
 
 #include "json.h"
 #include <QImage>
-#include <QMouseEvent>
 #include <QColor>
 
 // Alias for the JSON library.
 using json = nlohmann::json;
 
+// * Code reviewed by Skyler Fitzgerald
 /**
  * @class Frame
  * @brief Represents a single sprite frame with pixel data.
@@ -21,28 +21,24 @@ class Frame {
 private:
     bool frameHasChanged;         ///< Flag indicating if the frame has been modified.
     QImage* imageData;            ///< Pointer to a QImage storing RGBA pixel data.
-    int currentTool;              ///< Current drawing tool (e.g., 0 = brush, 1 = eraser).
-    int pixelSize;                ///< Factor for converting widget coordinates to image pixel coordinates.
-    bool isDrawing;               ///< True if a drawing operation is in progress.
-    QColor currentPixelColor;     ///< (Optional) Stores current pixel color; currently not used.
 
 public:
     /**
      * @brief Default constructor.
      *
-     * Creates a 32x32 frame with a white background and initializes default state.
+     * Creates a 32x32 frame and initializes default state.
      */
     Frame();
 
     /**
-     * @brief Constructs a Frame with the specified dimensions.
+     * @brief Constructs a Frame with the specified dimensions. Initializes a new Frame object with the specified dimensions and a white background.
      * @param width The width of the frame.
      * @param height The height of the frame.
      */
     Frame(int width, int height);
 
     /**
-     * @brief Copy constructor.
+     * @brief Copy constructor. Performs a deep copy of the frame data.
      * @param other The Frame object to copy.
      */
     Frame(const Frame &other);
@@ -65,15 +61,15 @@ public:
      */
     QImage getImage();
 
-    /** @brief Sets image data.
-    *
+    /**
+    * @brief Sets image data.
     */
     void setImage(const QImage &newImage);
 
     /**
      * @brief Draws a pixel at the specified widget position.
      *
-     * Converts widget coordinates to image pixel coordinates using pixelSize,
+     * Converts widget coordinates to image pixel coordinates,
      * checks boundaries to prevent errors, and sets the pixel to the specified color.
      *
      * @param position The position in widget coordinates where drawing should occur.
@@ -81,7 +77,7 @@ public:
      */
     void drawAt(QPoint position, QColor color);
 
-    //====[JSON Serialization/Deserialization]====
+    // ====[JSON Serialization/Deserialization]====
     /**
      * @brief Serializes the Frame object to JSON.
      * @param jsonData The JSON object to populate with frame data.
@@ -98,29 +94,6 @@ public:
      */
     friend void from_json(const json& jsonData, Frame& frame);
 
-    /**
-     * @brief Sets the active drawing tool.
-     * @param toolType An integer representing the selected tool.
-     */
-    void setTool(int toolType);
-
-    /**
-     * @brief Handles mouse press events.
-     * @param event The QMouseEvent containing event details.
-     */
-    void mousePressEvent(QMouseEvent *event);
-
-    /**
-     * @brief Handles mouse move events.
-     * @param event The QMouseEvent containing event details.
-     */
-    void mouseMoveEvent(QMouseEvent *event);
-
-    /**
-     * @brief Handles mouse release events.
-     * @param event The QMouseEvent containing event details.
-     */
-    void mouseReleaseEvent(QMouseEvent *event);
 };
 
 #endif // FRAME_H
