@@ -6,7 +6,6 @@
 #include <QPoint>
 #include <QPainter>
 #include <QMouseEvent>
-#include <QDebug>
 
 // Alias for convenience.
 using json = nlohmann::json;

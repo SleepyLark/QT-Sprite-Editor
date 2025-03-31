@@ -11,6 +11,7 @@
 #include "animationpreview.h"
 #include <QColor>
 #include <QColorDialog>
+#include "tool.h"
 
 using std::string;
 

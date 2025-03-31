@@ -4,21 +4,41 @@
 #include <QColor>
 #include <QMouseEvent>
 #include "frame.h"
+#include "tool.h"
 
 class Canvas: public QWidget
 {
     Q_OBJECT
 
-public:
+private:
 
-    enum Tool {
-        Pencil,
-        Eraser,
-        Rectangle,
-        Circle,
-        Eyedropper,
-        PaintBucket
-    };
+    Frame *currentFrame; // pointer to the current Frame (model) being edited and displayed.
+    QColor currentColor; // the currently selected drawing color used by the brush tool.
+    Tool currentTool;    // indicates the active drawing tool
+    bool drawing;        // tracks whether the user is currently performing a drawing action.
+    QImage image;        // local copy of the frame's image data used for rendering in the view.
+    int penSize = 1;  // New: controls how many pixels are filled per click
+    int pixelSize = 10;
+    // holds frames infront of current
+    QVector<QImage> onionLayersBefore;
+    // holds frames after current
+    QVector<QImage> onionLayersAfter;
+    // internal toggle
+    bool onionVisible = false;
+    QPoint startPoint;  // Start position of the shape
+    QPoint endPoint;    // Current end position while drawing
+
+    /**
+     * @brief draw: Draws on the canvas at the specified position.
+     * This method delegates drawing behavior based on the currently
+     * selected tool (e.g., brush, eraser. ect.) and color. The position is
+     * expected in widget coordinates and will be translated to image
+     * pixel space using the current pixel scale.
+     * @param position: The QPoint in coordinates where the drawing occurs.
+     */
+    void drawAt(QPoint position);
+
+public:
 
     /**
      * @brief Canvas: Constructs the Canvas widget for displaying and editing pixel art.
@@ -111,50 +131,12 @@ public:
      */
     void clearCanvas();
 
-
-private:
-
-    // pointer to the current Frame (model) being edited and displayed.
-    Frame *currentFrame;
-    // the currently selected drawing color used by the brush tool.
-    QColor currentColor;
-    // indicates the active drawing tool
-    Tool currentTool;
-    // tracks whether the user is currently performing a drawing action.
-    bool drawing;
-    // local copy of the frame's image data used for rendering in the view.
-    QImage image;
-    // number of screen pixels used to display one image pixel
-    int penSize = 1;  // New: controls how many pixels are filled per click
-    int pixelSize = 10;
-    // holds frames infront of current
-    QVector<QImage> onionLayersBefore;
-    // holds frames after current
-    QVector<QImage> onionLayersAfter;
-    // internal toggle
-    bool onionVisible = false;
-    QPoint startPoint;  // Start position of the shape
-    QPoint endPoint;    // Current end position while drawing
-
-
-    /**
-     * @brief draw: Draws on the canvas at the specified position.
-     * This method delegates drawing behavior based on the currently
-     * selected tool (e.g., brush, eraser. ect.) and color. The position is
-     * expected in widget coordinates and will be translated to image
-     * pixel space using the current pixel scale.
-     * @param position: The QPoint in coordinates where the drawing occurs.
-     */
-    void drawAt(QPoint position);
-
 public slots:
     /**
      * @brief setColor: Sets the drawing color used when the brush tool is active.
      * @param color The QColor to use for drawing.
      */
     void setColor(const QColor &color);
-
-
 
 signals:
     /**
