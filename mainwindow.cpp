@@ -352,7 +352,7 @@ void MainWindow::changedStatus(bool changed){
 
 void MainWindow::handleOnionLayerInput(int numberOfLayers){
     std::vector<Frame*>* allFrames = sprite->getAllFrames();
-    int currentIndex = 0;  // for now assuming always editing frame 0*** update this once frame switching is added!!!
+    int currentIndex = sprite->getCurrentIndex();  // for now assuming always editing frame 0*** update this once frame switching is added!!!
 
     QVector<QImage> beforeFrames;
     QVector<QImage> afterFrames;
@@ -463,6 +463,7 @@ void MainWindow::frameRemoved(){
 void MainWindow::canvasUpdate(){
     ui->canvas->setFrame(sprite->getCurrentFrame());
     ui->canvas->update();
+    handleOnionLayerInput(ui->onionLayerSpinBox->value());
 }
 
 

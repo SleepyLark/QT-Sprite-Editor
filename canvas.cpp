@@ -12,6 +12,7 @@ Canvas::Canvas(QWidget *parent)
     : QWidget(parent), currentFrame(nullptr), currentColor(Qt::black), currentTool(Pencil), pixelWidth(1), pixelHeight(1), drawing(false)
 {
     image = QImage(400, 400, QImage::Format_ARGB32);// this and pixSize linked. find balance or sum.. width then height
+    image.fill(Qt::transparent);
 
     this->setFixedSize(image.width() * pixelWidth, image.height() * pixelHeight);//makes it look like your drawing the pixels... kinda
     qDebug("here!");
@@ -33,10 +34,9 @@ void Canvas::setFrame(Frame *frame) {
 
     if (currentFrame) {
         image = currentFrame -> getImage();
-        // image.fill(Qt::transparent);
-        QImage frameImage = currentFrame ->getImage();
-        pixelHeight = 400 / frameImage.height();
-        pixelWidth = 400 / frameImage.width();
+        //image.fill(Qt::transparent);
+        pixelHeight = 400 / image.height();
+        pixelWidth = 400 / image.width();
     }
     qDebug("currentFrame!");
     update();
@@ -52,7 +52,7 @@ void Canvas::paintEvent(QPaintEvent *event) {
     painter.fillRect(rect(), Qt::white);
 
     if (onionVisible) {
-        qDebug("I made it to paintEvent!");
+        qDebug("I made it to onion painting!");
         /*painter.setOpacity(0.3);*/ // semi-transparent
 
         for (int i = 0; i < onionLayersBefore.size(); ++i) {
@@ -62,6 +62,7 @@ void Canvas::paintEvent(QPaintEvent *event) {
                 for (int x = 0; x < layer.width(); ++x) {
                     QColor color = layer.pixelColor(x, y);
                     if (color.alpha() > 0) {
+                        //qDebug() << "Layer" << i << "non-transparent pixel at" << x << y << "with color" << color;
                         painter.fillRect(x * pixelWidth, y * pixelHeight,
                                          pixelWidth, pixelHeight, color);
                     }
@@ -89,7 +90,7 @@ void Canvas::paintEvent(QPaintEvent *event) {
     for (int y = 0; y < image.height(); y++) {
         for (int x = 0; x < image.width(); x++) {
             QColor color = image.pixelColor(x, y);
-
+            //qDebug() << "afterrrrrrrrrrrrrrr";
             QRect pixelRect(x * pixelWidth, y * pixelHeight, pixelWidth, pixelHeight);
             painter.fillRect(pixelRect, color);
         }
@@ -163,8 +164,6 @@ void Canvas::mouseReleaseEvent(QMouseEvent *event) {
             imagePainter.drawEllipse(rect);
         }
 
-        currentFrame->setImage(image);
-        
         update(); // Refresh UI
     }
 
@@ -254,9 +253,15 @@ QImage Canvas::setOpacity(QImage& frame, double opacity)
     QImage newImg(frame.size(), QImage::Format_ARGB32);
     newImg.fill(Qt::transparent);
 
-    QPainter painter(&newImg);
-    painter.setOpacity(opacity);
-    painter.drawImage(QRect(0, 0, frame.width(), frame.height()), frame);
+    for (int y = 0; y < frame.height(); ++y) {
+        for (int x = 0; x < frame.width(); ++x) {
+            QColor color = frame.pixelColor(x, y);
+            if (color.alpha() > 0) {
+                color.setAlphaF(color.alphaF() * opacity);  // Preserve transparency scaling
+                newImg.setPixelColor(x, y, color);
+            }
+        }
+    }
 
     return newImg;
 }
@@ -271,11 +276,20 @@ QImage Canvas::setOpacity(QImage& frame, double opacity)
 void Canvas::setOnionLayers(QVector<QImage> beforeFrames, QVector<QImage> afterFrames){
     onionLayersBefore.clear();
     onionLayersAfter.clear();
+    //qDebug() << "number of before frames" << beforeFrames.size();
+
     double opacity = 0.1;
     for (QImage frame : beforeFrames) {
         QImage newFrame;
+
+        //qDebug() << "Layer size:" << frame.size() << "Expected:" << image.size();
+
+        if (frame.size() != image.size()) {
+            frame = frame.scaled(image.size());
+        }
+
         opacity += .8/beforeFrames.size();
-        newFrame = setOpacity(frame, opacity);
+        newFrame = setOpacity(frame, .5);//changed
         onionLayersBefore.push_back(newFrame);
     }
 
