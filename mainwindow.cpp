@@ -6,6 +6,7 @@
 #include <QVBoxLayout>
 #include <QPixmap>
 #include <QGraphicsBlurEffect>
+#include <QButtonGroup>
 
 using std::string;
 
@@ -54,7 +55,6 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
             background-color: #EBEBEB;
             color: #000000;
             border: none;
-            border-radius: 2px;
             padding: 8px;
         }
         QPushButton:hover {
@@ -74,7 +74,6 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
             background-color: #2D344D;
             color: #EBEBEB;
             border: none;
-            border-radius: 2px;
             padding: 8px 16px;
             min-height: 30px;
             MIN-WIDTH: 90px;
@@ -150,8 +149,29 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
     connect(ui->eyeDropperButton, &QPushButton::clicked, this, [this]() { ui->canvas->setTool(Canvas::Tool::Eyedropper); });
     connect(ui->paintBucketButton, &QPushButton::clicked, this, [this]() { ui->canvas->setTool(Canvas::Tool::PaintBucket); });
 
+    // Ensure both buttons are checkable.
+    ui->colorHistoryButton1->setCheckable(true);
+    ui->colorHistoryButton2->setCheckable(true);
+
+    // Connect clicks to their respective slots.
     connect(ui->colorHistoryButton1, &QPushButton::clicked, this, &MainWindow::swapToLastColor1);
     connect(ui->colorHistoryButton2, &QPushButton::clicked, this, &MainWindow::swapToLastColor2);
+
+    // Create a QButtonGroup to enforce that only one is checked at a time.
+    QButtonGroup *colorGroup = new QButtonGroup(this);
+    colorGroup->setExclusive(true);
+    colorGroup->addButton(ui->colorHistoryButton1, 1);
+    colorGroup->addButton(ui->colorHistoryButton2, 2);
+
+    // Set initial background styles (preserving the QSS rule for the checked state).
+    ui->colorHistoryButton1->setStyleSheet(
+        QString("QPushButton { background-color: %1; border: none; } "
+                "QPushButton:checked { border: 2px solid yellow; }")
+            .arg(lastColor1.name()));
+    ui->colorHistoryButton2->setStyleSheet(
+        QString("QPushButton { background-color: %1; border: none; } "
+                "QPushButton:checked { border: 2px solid yellow; }")
+            .arg(lastColor2.name()));
 
     connect(ui->canvas, &Canvas::colorPicked, this, &MainWindow::onEyedropperColorPicked);
 
@@ -317,11 +337,9 @@ void MainWindow::onEyedropperColorPicked(const QColor &pickedColor) {
 void MainWindow::onColorChanged(const QColor &color, bool fromHistory, bool fromEyedropper) {
     if (!color.isValid()) return;
 
-    // Only shift history if the color is not from a history button
-    if(fromEyedropper){
-        lastColor1 = color;
-    }
-    else if (!fromHistory && color != lastColor1) {
+    // If the color is coming from a new selection (not a history click), update the history.
+    if (!fromHistory) {
+        // If coming from the eyedropper or a new color pick, shift the history.
         lastColor2 = lastColor1;
         lastColor1 = color;
     }
@@ -330,24 +348,43 @@ void MainWindow::onColorChanged(const QColor &color, bool fromHistory, bool from
     qDebug() << "Last Color 1: " << lastColor1.name();
     qDebug() << "Last Color 2: " << lastColor2.name();
 
-    // Update buttons
-    ui->colorHistoryButton1->setStyleSheet("background-color: " + lastColor1.name());
-    ui->colorHistoryButton2->setStyleSheet("background-color: " + lastColor2.name());
+    // Update the style sheet for both buttons to refresh their background colors.
+    ui->colorHistoryButton1->setStyleSheet(
+        QString("QPushButton { background-color: %1; border: none; } "
+                "QPushButton:checked { border: 2px solid yellow; }")
+            .arg(lastColor1.name()));
+    ui->colorHistoryButton2->setStyleSheet(
+        QString("QPushButton { background-color: %1; border: none; } "
+                "QPushButton:checked { border: 2px solid yellow; }")
+            .arg(lastColor2.name()));
 
-    emit colorChanged(color);
+    // Set the active color history button.
+    ui->colorHistoryButton1->setChecked(true);
+    ui->colorHistoryButton2->setChecked(false);
+
+    // Emit the colorChanged signal with the active color.
+    emit colorChanged(lastColor1);
 }
+
+
 
 
 void MainWindow::swapToLastColor1() {
-    if (lastColor1.isValid()) {
-        onColorChanged(lastColor1, true, false);
-    }
+    // Set the first button as checked and the second as unchecked.
+    ui->colorHistoryButton1->setChecked(true);
+    ui->colorHistoryButton2->setChecked(false);
+
+    // Emit the colorChanged signal with the first color.
+    emit colorChanged(lastColor1);
 }
 
 void MainWindow::swapToLastColor2() {
-    if (lastColor2.isValid()) {
-        onColorChanged(lastColor2, true, false);
-    }
+    // Set the second button as checked and the first as unchecked.
+    ui->colorHistoryButton2->setChecked(true);
+    ui->colorHistoryButton1->setChecked(false);
+
+    // Emit the colorChanged signal with the second color.
+    emit colorChanged(lastColor2);
 }
 
 void MainWindow::changedStatus(bool changed){
