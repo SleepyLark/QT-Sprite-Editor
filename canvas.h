@@ -41,6 +41,10 @@ public:
      */
     void setFrame(Frame *frame);
 
+    void setPixelSize(int size);
+
+    void setPenSize(int size);
+
     /**
      * @brief paintEvent: Handles repainting of the canvas.
      * Called automatically by Qt when the widget needs to be updated.
@@ -116,8 +120,9 @@ private:
     // local copy of the frame's image data used for rendering in the view.
     QImage image;
     // number of screen pixels used to display one image pixel
-    int pixelWidth;
-    int pixelHeight;
+    int penSize = 1;  // New: controls how many pixels are filled per click
+    int pixelSize = 10;
+    // int pixelHeight;
     // button to toggle
     // QPushButton *showOnionLayer;
     // // how many layers before/after to show

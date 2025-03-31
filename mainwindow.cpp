@@ -167,6 +167,10 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
         }
     });
 
+    connect(ui->pixelSizeComboBox, &QComboBox::currentTextChanged, this, [=](QString text){
+        ui->canvas->setPenSize(text.toInt());
+    });
+
     connect(ui->onionLayerSpinBox, &QSpinBox::valueChanged, this, &MainWindow::handleOnionLayerInput);
 
     connect(ui->colorPickerButton, &QPushButton::clicked, [=]() {
@@ -465,5 +469,7 @@ void MainWindow::canvasUpdate(){
     ui->canvas->update();
     handleOnionLayerInput(ui->onionLayerSpinBox->value());
 }
+
+
 
 

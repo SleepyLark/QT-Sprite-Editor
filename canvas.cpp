@@ -9,17 +9,19 @@
 //
 
 Canvas::Canvas(QWidget *parent)
-    : QWidget(parent), currentFrame(nullptr), currentColor(Qt::black), currentTool(Pencil), pixelWidth(1), pixelHeight(1), drawing(false)
+    : QWidget(parent), currentFrame(nullptr), currentColor(Qt::black), currentTool(Pencil), pixelSize(1), drawing(false)//add back width and height
 {
     image = QImage(400, 400, QImage::Format_ARGB32);// this and pixSize linked. find balance or sum.. width then height
     image.fill(Qt::transparent);
 
-    this->setFixedSize(image.width() * pixelWidth, image.height() * pixelHeight);//makes it look like your drawing the pixels... kinda
+    // this->setFixedSize(image.width() * pixelWidth, image.height() * pixelHeight);//makes it look like your drawing the pixels... kinda
+    this->setFixedSize(image.width() * pixelSize, image.height() * pixelSize);
     qDebug("here!");
 }
 
 void Canvas::setTool(Tool toolType) {
     currentTool = toolType;
+    qDebug() << "Tool set to:" << toolType;
 }
 
 
@@ -28,15 +30,18 @@ void Canvas::setColor(const QColor &color) {
     update();
 }
 
+void Canvas::setPenSize(int size){
+    penSize = size;
+    qDebug() << size <<"pen now is";
+}
 //slot that listens for signal from sprite about frame.
 void Canvas::setFrame(Frame *frame) {
     currentFrame = frame;
 
     if (currentFrame) {
         image = currentFrame -> getImage();
-        //image.fill(Qt::transparent);
-        pixelHeight = 400 / image.height();
-        pixelWidth = 400 / image.width();
+        pixelSize = 400 / image.height();
+        // pixelWidth = 400 / image.width();
     }
     qDebug("currentFrame!");
     update();
@@ -63,8 +68,10 @@ void Canvas::paintEvent(QPaintEvent *event) {
                     QColor color = layer.pixelColor(x, y);
                     if (color.alpha() > 0) {
                         //qDebug() << "Layer" << i << "non-transparent pixel at" << x << y << "with color" << color;
-                        painter.fillRect(x * pixelWidth, y * pixelHeight,
-                                         pixelWidth, pixelHeight, color);
+                        // painter.fillRect(x * pixelWidth, y * pixelHeight,
+                        //                  pixelWidth, pixelHeight, color);
+                        painter.fillRect(x * pixelSize, y * pixelSize,
+                                         pixelSize, pixelSize, color);
                     }
                 }
             }
@@ -77,8 +84,10 @@ void Canvas::paintEvent(QPaintEvent *event) {
                 for (int x = 0; x < layer.width(); ++x) {
                     QColor color = layer.pixelColor(x, y);
                     if (color.alpha() > 0) {
-                        painter.fillRect(x * pixelWidth, y * pixelHeight,
-                                         pixelWidth, pixelHeight, color);
+                        // painter.fillRect(x * pixelWidth, y * pixelHeight,
+                        //                  pixelWidth, pixelHeight, color);
+                        painter.fillRect(x * pixelSize, y * pixelSize,
+                                         pixelSize, pixelSize, color);
                     }
                 }
             }
@@ -91,7 +100,8 @@ void Canvas::paintEvent(QPaintEvent *event) {
         for (int x = 0; x < image.width(); x++) {
             QColor color = image.pixelColor(x, y);
             //qDebug() << "afterrrrrrrrrrrrrrr";
-            QRect pixelRect(x * pixelWidth, y * pixelHeight, pixelWidth, pixelHeight);
+            // QRect pixelRect(x * pixelWidth, y * pixelHeight, pixelWidth, pixelHeight);
+            QRect pixelRect (x * pixelSize, y * pixelSize, pixelSize, pixelSize);
             painter.fillRect(pixelRect, color);
         }
     }
@@ -147,10 +157,14 @@ void Canvas::mouseReleaseEvent(QMouseEvent *event) {
         }
 
         // Convert widget coordinates to image coordinates
-        int startX = startPoint.x() / pixelWidth;
-        int startY = startPoint.y() / pixelHeight;
-        int endX = endPoint.x() / pixelWidth;
-        int endY = endPoint.y() / pixelHeight;
+        // int startX = startPoint.x() / pixelWidth;
+        // int startY = startPoint.y() / pixelHeight;
+        // int endX = endPoint.x() / pixelWidth;
+        // int endY = endPoint.y() / pixelHeight;
+        int startX = startPoint.x() / pixelSize;
+        int startY = startPoint.y() / pixelSize;
+        int endX = endPoint.x() / pixelSize;
+        int endY = endPoint.y() / pixelSize;
 
         QRect rect(QPoint(startX, startY), QPoint(endX, endY));
         rect = rect.normalized(); // Ensure width/height are positive
@@ -177,20 +191,44 @@ void Canvas::drawAt(QPoint position) {
         return;
     }
 
-    int px = position.x() / pixelWidth;
-    int py = position.y() / pixelHeight;
+    qDebug() << "Tool at drawAt is:" << currentTool << "Expected:" << Pencil;
+    qDebug() << penSize;
 
+    int px = position.x() / pixelSize;
+    int py = position.y() / pixelSize;
+    qDebug() << penSize;
     QPainter painter(&image);
     QPen Brush(currentColor, 1);
     painter.setPen(Brush);
 
+    qDebug() << (currentTool == Pencil);
     if (currentTool == Pencil) {  // Pencil Tool
-        painter.drawPoint(px, py);
-        currentFrame->drawAt(QPoint(px, py), currentColor);
+    qDebug() << penSize;
+        for (int dx = 0; dx < penSize; ++dx) {
+            for (int dy = 0; dy < penSize; ++dy) {
+                int drawX = px + dx;
+                int drawY = py + dy;
+
+                if (drawX >= 0 && drawX < image.width() && drawY >= 0 && drawY < image.height()) {
+                    image.setPixelColor(drawX, drawY, currentColor);
+                    currentFrame->drawAt(QPoint(drawX, drawY), currentColor);
+                }
+            }
+        }
     }
     else if (currentTool == Eraser) {  // Eraser Tool
-        image.setPixelColor(px, py, Qt::transparent);
-        currentFrame->drawAt(QPoint(px, py), Qt::transparent);
+
+        for (int dx = 0; dx < penSize; ++dx) {
+            for (int dy = 0; dy < penSize; ++dy) {
+                int drawX = px + dx;
+                int drawY = py + dy;
+
+                if (drawX >= 0 && drawX < image.width() && drawY >= 0 && drawY < image.height()) {
+                    image.setPixelColor(drawX, drawY, Qt::transparent);
+                    currentFrame->drawAt(QPoint(drawX, drawY), Qt::transparent);
+                }
+            }
+        }
     }
     else if (currentTool == Eyedropper) {  // Eyedropper
         QColor pickedColor = image.pixelColor(px, py);
