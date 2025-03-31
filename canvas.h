@@ -1,3 +1,6 @@
+//Reviewed by Arnaud Cavalletto
+
+
 #ifndef CANVAS_H
 #define CANVAS_H
 #include <QWidget>
@@ -6,6 +9,10 @@
 #include "frame.h"
 #include "tool.h"
 
+/**
+ * @brief Class that creates a drawing canvas and handles the methods for using various tools on it.
+ * Also sends the drawing information to the Frame(model) to update the model.
+ */
 class Canvas: public QWidget
 {
     Q_OBJECT
@@ -17,14 +24,11 @@ private:
     Tool currentTool;    // indicates the active drawing tool
     bool drawing;        // tracks whether the user is currently performing a drawing action.
     QImage image;        // local copy of the frame's image data used for rendering in the view.
-    int penSize = 1;  // New: controls how many pixels are filled per click
-    int pixelSize = 10;
-    // holds frames infront of current
-    QVector<QImage> onionLayersBefore;
-    // holds frames after current
-    QVector<QImage> onionLayersAfter;
-    // internal toggle
-    bool onionVisible = false;
+    int penSize = 1;     // controls how many pixels are filled per click
+    int pixelSize = 10;  // conversion factor for converting pixel data from Image to Canvas
+    QVector<QImage> onionLayersBefore;    // holds frames infront of current
+    QVector<QImage> onionLayersAfter;     // holds frames after current
+    bool onionVisible = false;            // internal toggle
     QPoint startPoint;  // Start position of the shape
     QPoint endPoint;    // Current end position while drawing
 
@@ -37,6 +41,15 @@ private:
      * @param position: The QPoint in coordinates where the drawing occurs.
      */
     void drawAt(QPoint position);
+
+    /**
+     * @brief setTransparency: Changes transparency of all colored pixels in the image for onion skinning.
+     * @param frame: The frame to change the alpha value of its pixels.
+     * @param opacity: The alpha value to change it to.
+     * @return the updated image with new alpha values.
+     */
+    QImage setTransparency(QImage& frame, double opacity);
+
 
 public:
 
@@ -53,16 +66,16 @@ public:
      */
     void setTool(Tool toolType);
 
-
-
     /**
      * @brief setFrame: Assigns a Frame to the Canvas for editing and display.
      * @param frame Pointer to the Frame object representing the image data.
      */
     void setFrame(Frame *frame);
 
-    void setPixelSize(int size);
-
+    /**
+     * @brief setPenSize: Sets the size of the brush for the canvas.
+     * @param size: The size to set the brush at.
+     */
     void setPenSize(int size);
 
     /**
@@ -99,8 +112,6 @@ public:
     QImage getCurrentImage() const;
 
 
-    QImage setOpacity(QImage& frame, double opacity);
-
     /**
      * @brief showOnionLayer: Enables or disables onion skin layer visibility.
      * Toggles whether onion skin frames are drawn behind the current frame.
@@ -128,6 +139,7 @@ public:
 
     /**
      * @brief clearCanvas
+     * Richard will comment this
      */
     void clearCanvas();
 
@@ -139,13 +151,6 @@ public slots:
     void setColor(const QColor &color);
 
 signals:
-    /**
-     * @brief frameChanged: Signal emitted when the canvas image is modified
-     * by user input. Typically used to notify other components
-     * that the current frame has changed.
-     */
-    // void frameChanged();
-
     /**
      * @brief colorPicked
      * @param color
