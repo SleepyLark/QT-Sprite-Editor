@@ -164,7 +164,7 @@ void Canvas::mouseReleaseEvent(QMouseEvent *event) {
         } else if (currentTool == Circle) {  // Circle Tool
             imagePainter.drawEllipse(rect);
         }
-
+        currentFrame->setImage(image);
         update(); // Refresh UI
     }
 
@@ -221,8 +221,10 @@ void Canvas::drawAt(QPoint position) {
     else if (currentTool == Eyedropper) {  // Eyedropper
         QColor pickedColor = image.pixelColor(px, py);
         if (pickedColor.isValid()) {
-            setColor(pickedColor);
-            emit colorPicked(pickedColor);
+            if(pickedColor.alpha() != 000){
+                setColor(pickedColor);
+                emit colorPicked(pickedColor);
+            }
         }
     }
     else if (currentTool == PaintBucket) {  // Paint Bucket (Flood Fill)

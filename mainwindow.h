@@ -4,7 +4,6 @@
 #include <QMainWindow>
 #include "animationpreview.h"
 #include "canvas.h"
-#include "framepanel.h"
 #include "sprite.h"
 #include "canvas.h"
 #include "dialog.h"
