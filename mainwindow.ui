@@ -762,13 +762,8 @@ border: none;</string>
      <rect>
       <x>10</x>
       <y>420</y>
-<<<<<<< HEAD
-      <width>81</width>
-      <height>31</height>
-=======
       <width>101</width>
       <height>41</height>
->>>>>>> b63fc48c04c9422d54608632fd6b1483c1326785
      </rect>
     </property>
     <property name="styleSheet">
@@ -844,6 +839,22 @@ border: none;</string>
     </property>
     <property name="text">
      <string>Delete Frame</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="removeFrameButton">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>465</y>
+      <width>101</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: #0E131F;</string>
+    </property>
+    <property name="text">
+     <string>Remove Frame</string>
     </property>
    </widget>
   </widget>

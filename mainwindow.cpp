@@ -224,8 +224,8 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
     connect(ui->addFrameButton, &QPushButton::clicked, model, &Sprite::addFrameRequested);
     connect(ui->addFrameButton, &QPushButton::clicked, this, &MainWindow::frameAdded);
 
-    connect(ui->removeButton, &QPushButton::clicked, this, &MainWindow::frameRemoved);
-    connect(ui->removeButton, &QPushButton::clicked, model, &Sprite::removeFrameRequested);
+    connect(ui->removeFrameButton, &QPushButton::clicked, this, &MainWindow::frameRemoved);
+    connect(ui->removeFrameButton, &QPushButton::clicked, model, &Sprite::removeFrameRequested);
 
     connect(model, &Sprite::indexChanged, this, &MainWindow::canvasUpdate);
 
