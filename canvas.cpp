@@ -163,6 +163,8 @@ void Canvas::mouseReleaseEvent(QMouseEvent *event) {
             imagePainter.drawEllipse(rect);
         }
 
+        currentFrame->setImage(image);
+        
         update(); // Refresh UI
     }
 
