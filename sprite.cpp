@@ -1,10 +1,16 @@
+/**
+ * Written By Skyler Fitzgerald
+ * Last Modified March 31st 2025
+ *
+ * Reviewed by John Pendergast
+ */
+
 #include "sprite.h"
 #include "frame.h"
 #include "json.h"
 #include <fstream>
 #include <vector>
 
-//TODO: ADD COPY CONSTRUCTOR
 using json = nlohmann::json;
 using std::vector;
 using std::ifstream;
@@ -56,9 +62,6 @@ void Sprite::load(string filename) // NOT FINISHED
         json jsonToLoad;
         inputFile >> jsonToLoad;
 
-        // TODO: probably need to do error handling as well
-        // (ex. improper values, missing data members in JSON, etc.)
-        // either could check it here or handle it in `from_json()` and throw an exception from there.
         from_json(jsonToLoad, *this);
 
         inputFile.close();
@@ -66,7 +69,6 @@ void Sprite::load(string filename) // NOT FINISHED
     else
     {
         // file doesn't exist or couldn't be opened
-        // emit loadError();
     }
 }
 
@@ -178,8 +180,6 @@ void from_json(const json& jsonData, Sprite& sprite)
     jsonData.at("width").get_to(sprite.width);
     jsonData.at("fps").get_to(sprite.fps);
 
-    // there may be a way to get it to load a json for a list of a specific object, but for now this way works too
-    // similar to how copy constructors work, we'll need to get the data from the json and use it to make a new Frame to be added to the list
     vector<Frame*> framesToLoad = vector<Frame*>();
     for (const auto& framesJson : jsonData.at("frames"))
     {

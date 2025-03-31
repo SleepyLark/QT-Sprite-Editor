@@ -1,3 +1,10 @@
+/**
+ * Written By John Pendergast
+ * Last Modified March 31st 2025
+ *
+ * Reviewed by
+ */
+
 #include "animationpreview.h"
 #include "sprite.h"
 #include "frame.h"

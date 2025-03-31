@@ -1,3 +1,11 @@
+/**
+ * Written By Skyler Fitzgerald
+ * Last Modified March 31st 2025
+ *
+ * Reviewed by John Pendergast
+ */
+
+
 #ifndef SPRITE_H
 #define SPRITE_H
 
@@ -5,6 +13,8 @@
 #include "json.h"
 #include <vector>
 #include <QObject>
+
+//this includes the json and uses the importaed library
 
 using json = nlohmann::json;
 
@@ -127,10 +137,6 @@ public:
      * @param index where to add it in the vector, default and out-of-range numbers will delete the Frame to the end.
      */
     void removeFrame(int index=-1);
-
-
-
-    //====[JSON]====
 
     /**
      * @brief to_json: method called by the JSON library to generate a dictionary of data members to be saved as a JSON object. Should be called when using '='.

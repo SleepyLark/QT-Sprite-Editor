@@ -1,6 +1,7 @@
 #ifndef ANIMATIONPREVIEW_H
 #define ANIMATIONPREVIEW_H
 
+
 #include <QWidget>
 #include <QGraphicsView>
 #include <QGraphicsScene>
@@ -8,7 +9,13 @@
 class QTimer;
 class Sprite;
 
-// * Reviewed By Richard Vo
+/**
+ * Written By John Pendergast
+ * Last Modified March 31st 2025
+ *
+ * Reviewed by Richard Vo
+ */
+
 
 /**
  * @brief The AnimationPreview class provides a widget to preview sprite animations.
