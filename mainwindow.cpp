@@ -5,7 +5,7 @@
 #include <QFileDialog>
 #include <QVBoxLayout>
 #include <QPixmap>
-
+#include <QGraphicsBlurEffect>
 
 using std::string;
 
@@ -17,7 +17,93 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
     lastColor1(Qt::white),
     lastColor2(Qt::white)
 {
+
+
     ui->setupUi(this);
+    // set up font
+    this->setFont(QFont("Segoe UI", 12));
+
+    // Create a background widget for the dark gradient and blur effect.
+    backgroundWidget = new QWidget(this);
+    backgroundWidget->setObjectName("backgroundWidget");
+    backgroundWidget->setGeometry(this->rect());
+
+    // Create a dark gradient for the background
+    QLinearGradient gradient(0, 0, width(), height());
+    gradient.setColorAt(0, QColor("#0E131F")); // dark blue
+    gradient.setColorAt(1, QColor("#000000"));  // black
+
+    QPalette bgPal;
+    bgPal.setBrush(QPalette::Window, QBrush(gradient));
+    backgroundWidget->setAutoFillBackground(true);
+    backgroundWidget->setPalette(bgPal);
+
+    // Apply a blur effect to the background widget.
+    QGraphicsBlurEffect *blurEffect = new QGraphicsBlurEffect(this);
+    blurEffect->setBlurRadius(15);
+    backgroundWidget->setGraphicsEffect(blurEffect);
+    backgroundWidget->lower();
+
+    // QFrame container
+    ui->containerWidget->setStyleSheet("QFrame { background-color: #38405F; }");
+
+    // Tool Buttons inside the frame
+    QString toolButtonStyle = R"(
+        QPushButton {
+            background-color: #EBEBEB;
+            color: #000000;
+            border: none;
+            border-radius: 2px;
+            padding: 8px;
+        }
+        QPushButton:hover {
+            background-color: #dcdcdc;
+        }
+    )";
+    ui->brushButton->setStyleSheet(toolButtonStyle);
+    ui->eraserButton->setStyleSheet(toolButtonStyle);
+    ui->paintBucketButton->setStyleSheet(toolButtonStyle);
+    ui->eyeDropperButton->setStyleSheet(toolButtonStyle);
+    ui->drawRectangleButton->setStyleSheet(toolButtonStyle);
+    ui->drawCircleButton->setStyleSheet(toolButtonStyle);
+
+    // Play/Pause button
+    QString ButtonStyle = R"(
+        QPushButton {
+            background-color: #2D344D;
+            color: #EBEBEB;
+            border: none;
+            border-radius: 2px;
+            padding: 8px 16px;
+            min-height: 30px;
+            MIN-WIDTH: 90px;
+        }
+        QPushButton:hover {
+            background-color: #8B96BB;
+        }
+    )";
+    ui->playPauseButton->setStyleSheet(ButtonStyle);
+    ui->addFrameButton->setStyleSheet(ButtonStyle);
+    ui->onionLayersButton->setStyleSheet(ButtonStyle);
+
+    // FPS Slider
+    QString sliderStyle = R"(
+        QSlider::groove:horizontal {
+            background: #2D344D;
+            height: 8px;
+            border-radius: 2px;
+        }
+        QSlider::handle:horizontal {
+            background: #EBEBEB;
+            border: 2px solid #38405F;
+            width: 18px;
+            height: 18px;
+            margin: -5px 0;
+            border-radius: 2px;
+        }
+    )";
+    ui->fpsSlider->setStyleSheet(sliderStyle);
+
 
     connect(ui->actionSave, &QAction::triggered, this, &MainWindow::saveTriggered);
     connect(this, &MainWindow::spriteSave, model, &Sprite::saveSprite);
@@ -106,8 +192,8 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
         "}"
         );
 
-    // Set the FPS slider to only accept values from 0 to 60.
-    ui->fpsSlider->setRange(0, 60);
+    // Set the FPS slider to only accept values from 1 to 60.
+    ui->fpsSlider->setRange(1, 60);
 
     //sets the Preview Window to be centered and turn off the scroll bar that was always persent.
     ui->previewDisplay->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -122,8 +208,14 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
     scene->addRect(ui->previewDisplay->rect(), QPen(Qt::blue));
 
     // Connect MainWindow UI controls to AnimationPreview slots.
-    connect(ui->playPauseButton, &QPushButton::clicked,
-            animationPreview, &AnimationPreview::togglePlayPause);
+    connect(ui->playPauseButton, &QPushButton::clicked, this, [this]() {
+        animationPreview->togglePlayPause();
+        if (animationPreview->getIsPlaying()) {
+            ui->playPauseButton->setText("Stop Preview");
+        } else {
+            ui->playPauseButton->setText("Play Preview");
+        }
+    });
 
     connect(ui->fpsSlider, &QSlider::valueChanged,
             animationPreview, &AnimationPreview::setFPS);

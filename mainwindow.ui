@@ -17,10 +17,10 @@
    <widget class="QFrame" name="frame">
     <property name="geometry">
      <rect>
-      <x>19</x>
+      <x>10</x>
       <y>10</y>
       <width>121</width>
-      <height>531</height>
+      <height>401</height>
      </rect>
     </property>
     <property name="palette">
@@ -38,9 +38,9 @@
        <colorrole role="Button">
         <brush brushstyle="SolidPattern">
          <color alpha="255">
-          <red>116</red>
-          <green>116</green>
-          <blue>116</blue>
+          <red>14</red>
+          <green>19</green>
+          <blue>31</blue>
          </color>
         </brush>
        </colorrole>
@@ -110,18 +110,18 @@
        <colorrole role="Base">
         <brush brushstyle="SolidPattern">
          <color alpha="255">
-          <red>116</red>
-          <green>116</green>
-          <blue>116</blue>
+          <red>14</red>
+          <green>19</green>
+          <blue>31</blue>
          </color>
         </brush>
        </colorrole>
        <colorrole role="Window">
         <brush brushstyle="SolidPattern">
          <color alpha="255">
-          <red>116</red>
-          <green>116</green>
-          <blue>116</blue>
+          <red>14</red>
+          <green>19</green>
+          <blue>31</blue>
          </color>
         </brush>
        </colorrole>
@@ -193,9 +193,9 @@
        <colorrole role="Button">
         <brush brushstyle="SolidPattern">
          <color alpha="255">
-          <red>116</red>
-          <green>116</green>
-          <blue>116</blue>
+          <red>14</red>
+          <green>19</green>
+          <blue>31</blue>
          </color>
         </brush>
        </colorrole>
@@ -265,18 +265,18 @@
        <colorrole role="Base">
         <brush brushstyle="SolidPattern">
          <color alpha="255">
-          <red>116</red>
-          <green>116</green>
-          <blue>116</blue>
+          <red>14</red>
+          <green>19</green>
+          <blue>31</blue>
          </color>
         </brush>
        </colorrole>
        <colorrole role="Window">
         <brush brushstyle="SolidPattern">
          <color alpha="255">
-          <red>116</red>
-          <green>116</green>
-          <blue>116</blue>
+          <red>14</red>
+          <green>19</green>
+          <blue>31</blue>
          </color>
         </brush>
        </colorrole>
@@ -348,9 +348,9 @@
        <colorrole role="Button">
         <brush brushstyle="SolidPattern">
          <color alpha="255">
-          <red>116</red>
-          <green>116</green>
-          <blue>116</blue>
+          <red>14</red>
+          <green>19</green>
+          <blue>31</blue>
          </color>
         </brush>
        </colorrole>
@@ -420,18 +420,18 @@
        <colorrole role="Base">
         <brush brushstyle="SolidPattern">
          <color alpha="255">
-          <red>116</red>
-          <green>116</green>
-          <blue>116</blue>
+          <red>14</red>
+          <green>19</green>
+          <blue>31</blue>
          </color>
         </brush>
        </colorrole>
        <colorrole role="Window">
         <brush brushstyle="SolidPattern">
          <color alpha="255">
-          <red>116</red>
-          <green>116</green>
-          <blue>116</blue>
+          <red>14</red>
+          <green>19</green>
+          <blue>31</blue>
          </color>
         </brush>
        </colorrole>
@@ -493,7 +493,7 @@
      </palette>
     </property>
     <property name="styleSheet">
-     <string notr="true">background-color: rgb(116, 116, 116);</string>
+     <string notr="true">background-color: #0E131F;</string>
     </property>
     <property name="frameShape">
      <enum>QFrame::Shape::StyledPanel</enum>
@@ -582,8 +582,8 @@
     <widget class="QPushButton" name="colorPickerButton">
      <property name="geometry">
       <rect>
-       <x>20</x>
-       <y>170</y>
+       <x>10</x>
+       <y>310</y>
        <width>80</width>
        <height>24</height>
       </rect>
@@ -595,8 +595,8 @@
     <widget class="QPushButton" name="colorHistoryButton1">
      <property name="geometry">
       <rect>
-       <x>70</x>
-       <y>300</y>
+       <x>60</x>
+       <y>340</y>
        <width>41</width>
        <height>41</height>
       </rect>
@@ -609,7 +609,7 @@
      <property name="geometry">
       <rect>
        <x>10</x>
-       <y>300</y>
+       <y>340</y>
        <width>41</width>
        <height>41</height>
       </rect>
@@ -644,7 +644,7 @@
      <bool>false</bool>
     </property>
     <property name="styleSheet">
-     <string notr="true">background-color: rgb(255, 255, 255);</string>
+     <string notr="true">background-color: #EBEBEB;</string>
     </property>
    </widget>
    <widget class="QPushButton" name="playPauseButton">
@@ -652,9 +652,12 @@
      <rect>
       <x>560</x>
       <y>190</y>
-      <width>92</width>
+      <width>101</width>
       <height>29</height>
      </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: #0E131F;</string>
     </property>
     <property name="text">
      <string>Play preview</string>
@@ -664,7 +667,7 @@
     <property name="geometry">
      <rect>
       <x>560</x>
-      <y>220</y>
+      <y>250</y>
       <width>141</width>
       <height>31</height>
      </rect>
@@ -682,14 +685,18 @@
       <height>171</height>
      </rect>
     </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: #EBEBEB;
+border: none;</string>
+    </property>
    </widget>
    <widget class="QLabel" name="fpsLabel">
     <property name="geometry">
      <rect>
       <x>560</x>
-      <y>250</y>
-      <width>71</width>
-      <height>21</height>
+      <y>290</y>
+      <width>141</width>
+      <height>31</height>
      </rect>
     </property>
     <property name="text">
@@ -701,8 +708,8 @@
      <rect>
       <x>150</x>
       <y>420</y>
-      <width>501</width>
-      <height>121</height>
+      <width>401</width>
+      <height>131</height>
      </rect>
     </property>
     <property name="sizePolicy">
@@ -710,6 +717,9 @@
       <horstretch>0</horstretch>
       <verstretch>0</verstretch>
      </sizepolicy>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: #0E131F;</string>
     </property>
     <property name="verticalScrollBarPolicy">
      <enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOff</enum>
@@ -722,8 +732,8 @@
       <rect>
        <x>0</x>
        <y>0</y>
-       <width>499</width>
-       <height>119</height>
+       <width>399</width>
+       <height>129</height>
       </rect>
      </property>
      <widget class="QWidget" name="containerWidget" native="true">
@@ -731,7 +741,7 @@
        <rect>
         <x>9</x>
         <y>9</y>
-        <width>481</width>
+        <width>381</width>
         <height>101</height>
        </rect>
       </property>
@@ -750,11 +760,19 @@
    <widget class="QPushButton" name="addFrameButton">
     <property name="geometry">
      <rect>
-      <x>660</x>
+      <x>10</x>
       <y>420</y>
+<<<<<<< HEAD
       <width>81</width>
       <height>31</height>
+=======
+      <width>101</width>
+      <height>41</height>
+>>>>>>> b63fc48c04c9422d54608632fd6b1483c1326785
      </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: #0E131F;</string>
     </property>
     <property name="text">
      <string>Add Frame</string>
@@ -763,11 +781,14 @@
    <widget class="QPushButton" name="onionLayersButton">
     <property name="geometry">
      <rect>
-      <x>570</x>
-      <y>300</y>
-      <width>111</width>
+      <x>560</x>
+      <y>500</y>
+      <width>141</width>
       <height>41</height>
      </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: #0E131F;</string>
     </property>
     <property name="text">
      <string>Layers Disabled</string>
@@ -776,20 +797,23 @@
    <widget class="QSpinBox" name="onionLayerSpinBox">
     <property name="geometry">
      <rect>
-      <x>690</x>
-      <y>300</y>
+      <x>560</x>
+      <y>440</y>
       <width>71</width>
       <height>41</height>
      </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: #0E131F;</string>
     </property>
    </widget>
    <widget class="QLabel" name="label">
     <property name="geometry">
      <rect>
-      <x>570</x>
-      <y>280</y>
-      <width>111</width>
-      <height>16</height>
+      <x>560</x>
+      <y>395</y>
+      <width>151</width>
+      <height>41</height>
      </rect>
     </property>
     <property name="text">
@@ -799,11 +823,14 @@
    <widget class="QSpinBox" name="indexSelector">
     <property name="geometry">
      <rect>
-      <x>660</x>
+      <x>10</x>
       <y>510</y>
-      <width>42</width>
-      <height>25</height>
+      <width>71</width>
+      <height>41</height>
      </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: #0E131F;</string>
     </property>
    </widget>
    <widget class="QPushButton" name="removeButton">
