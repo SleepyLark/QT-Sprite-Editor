@@ -228,7 +228,7 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
 
     // look into linking up the add button from UI to sprite.
     connect(ui->addFrameButton, &QPushButton::clicked, model, &Sprite::addFrameRequested);
-    connect(ui->addFrameButton, &QPushButton::clicked, this, &MainWindow::loadAllFrames);
+    connect(ui->addFrameButton, &QPushButton::clicked, this, &MainWindow::frameAdded);
 
     connect(ui->removeFrameButton, &QPushButton::clicked, this, &MainWindow::frameRemoved);
     connect(ui->removeFrameButton, &QPushButton::clicked, model, &Sprite::removeFrameRequested);
@@ -291,8 +291,8 @@ void MainWindow::newTriggered()
     Dialog dialog(this);
     int result = dialog.exec();
     if(result == QDialog::Accepted){
-        int height = dialog.getHeight();
-        int width = dialog.getWidth();
+        int height = dialog.getDimensions();
+        int width = dialog.getDimensions();
         qDebug() << "Height: " << height << " Width: " << width;
         QString newName = dialog.getName();
         if(!newName.isEmpty())
@@ -419,7 +419,7 @@ void MainWindow::frameAdded(){
         ui->containerWidget->setLayout(layout);
     }
 
-    int previousFrame = sprite->getCurrentIndex()-1;
+    int previousFrame = sprite->getCurrentIndex() - 1;
 
     Frame *frame = frames->at(previousFrame);
 
@@ -428,7 +428,7 @@ void MainWindow::frameAdded(){
         QWidget *widget = item->widget();
         QLabel *label = qobject_cast<QLabel *>(widget);
         QImage image = frame->getImage();
-        label->setPixmap( QPixmap::fromImage(image));
+        label->setPixmap(QPixmap::fromImage(image));
     }
     else{
         QImage image = frame->getImage();
@@ -441,16 +441,47 @@ void MainWindow::frameAdded(){
     }
 
 
+
     ui->containerWidget->update();
     ui->scrollArea->update();
-    ui->indexSelector->setMaximum(sprite->getTotalFrames()+1);
+    ui->indexSelector->setMaximum(sprite->getTotalFrames());
 
-    // canvasUpdate();
+
 }
 
 void MainWindow::selectFrame(int index)
 {
+    int previousIndex = sprite->getCurrentIndex();
+
     emit updateFrameIndex(index - 1);
+
+    std::vector<Frame*>* frames = sprite->getAllFrames();
+    QHBoxLayout *layout = qobject_cast<QHBoxLayout *>(ui->containerWidget->layout());
+
+    int previousFrame = sprite->getCurrentIndex() + 1;
+
+    if(sprite->getCurrentIndex() >= previousIndex){
+        previousFrame = sprite->getCurrentIndex() - 1;
+    }
+
+    Frame *frame = frames->at(previousFrame);
+
+    if(ui->containerWidget->children().size() > sprite->getCurrentIndex()){
+        QLayoutItem *item = layout->itemAt(previousFrame);
+        QWidget *widget = item->widget();
+        QLabel *label = qobject_cast<QLabel *>(widget);
+        QImage image = frame->getImage();
+        label->setPixmap(QPixmap::fromImage(image));
+    }
+    else{
+        QImage image = frame->getImage();
+        if(!image.isNull()){
+            QLabel *label = new QLabel(ui->containerWidget);
+            label->setPixmap( QPixmap::fromImage(image));
+            label->setScaledContents(true);
+            layout->addWidget(label);
+        }
+    }
 }
 
 void MainWindow::frameRemoved(){

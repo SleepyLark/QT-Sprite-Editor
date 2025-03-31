@@ -13,12 +13,8 @@ Dialog::~Dialog()
     delete ui;
 }
 
-int Dialog::getHeight() const{
-    return ui->heightSpinBox->value();
-}
-
-int Dialog::getWidth() const{
-    return ui->widthSpinBox->value();
+int Dialog::getDimensions() const{
+    return ui->dimensionSpinBox->value();
 }
 
 QString Dialog::getName() const{

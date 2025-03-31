@@ -221,7 +221,7 @@ void Sprite::changedStatusRequested()
  }
 
 void Sprite::addFrameRequested(){
-    if(currentFrameIndex == frames.size()-1)
+    if(currentFrameIndex == (int)frames.size()-1)
     {
         addFrame();
     }
