@@ -122,13 +122,6 @@ private:
     // number of screen pixels used to display one image pixel
     int penSize = 1;  // New: controls how many pixels are filled per click
     int pixelSize = 10;
-    // int pixelHeight;
-    // button to toggle
-    // QPushButton *showOnionLayer;
-    // // how many layers before/after to show
-    // int numberOfOnionLayers = 1;
-    // // user can set # of layers
-    // QSpinBox *onionLayerSpinbox;
     // holds frames infront of current
     QVector<QImage> onionLayersBefore;
     // holds frames after current
