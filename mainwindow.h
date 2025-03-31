@@ -92,6 +92,11 @@ private slots:
     void handleOnionLayerInput(int numberOfLayers);
 
     /**
+     * @brief loadAllFrames loop through and add all frames to the preview. Use only when loading
+     */
+    void loadAllFrames();
+
+    /**
      * @brief frameAdded Lets GUI know a frame has been added and it needs to rerender frame container.
      */
     void frameAdded();
