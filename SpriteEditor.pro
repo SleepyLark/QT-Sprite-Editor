@@ -24,7 +24,8 @@ HEADERS += \
     frame.h \
     json.h \
     mainwindow.h \
-    sprite.h
+    sprite.h \
+    tool.h
 
 FORMS += \
     dialog.ui \

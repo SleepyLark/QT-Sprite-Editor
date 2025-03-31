@@ -3,8 +3,8 @@
 #include <vector>
 #include <QColor>
 #include <QPoint>
-#include <QPainter>
 #include <qDebug>
+
 
 // Alias for convenience.
 using json = nlohmann::json;

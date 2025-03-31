@@ -1,7 +1,6 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include <QAction>
-#include <QDebug>
 #include <QFileDialog>
 #include <QVBoxLayout>
 #include <QPixmap>
@@ -14,7 +13,6 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
     : QMainWindow(parent),
     ui(new Ui::MainWindow),
     sprite(model),
-    canvas(new Canvas),
     lastColorLeft(Qt::black),
     lastColorRight(Qt::white),
     projectName("Untitled")
@@ -142,12 +140,12 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
     ui->onionLayersButton->setCheckable(true);
 
     // Connect UI buttons directly to tool selection
-    connect(ui->brushButton, &QPushButton::clicked, this, [this]() { ui->canvas->setTool(Canvas::Tool::Pencil); });
-    connect(ui->eraserButton, &QPushButton::clicked, this, [this]() { ui->canvas->setTool(Canvas::Tool::Eraser); });
-    connect(ui->drawCircleButton, &QPushButton::clicked, this, [this]() { ui->canvas->setTool(Canvas::Tool::Circle); });
-    connect(ui->drawRectangleButton, &QPushButton::clicked, this, [this]() { ui->canvas->setTool(Canvas::Tool::Rectangle); });
-    connect(ui->eyeDropperButton, &QPushButton::clicked, this, [this]() { ui->canvas->setTool(Canvas::Tool::Eyedropper); });
-    connect(ui->paintBucketButton, &QPushButton::clicked, this, [this]() { ui->canvas->setTool(Canvas::Tool::PaintBucket); });
+    connect(ui->brushButton, &QPushButton::clicked, this, [this]() { ui->canvas->setTool(Tool::Pencil); });
+    connect(ui->eraserButton, &QPushButton::clicked, this, [this]() { ui->canvas->setTool(Tool::Eraser); });
+    connect(ui->drawCircleButton, &QPushButton::clicked, this, [this]() { ui->canvas->setTool(Tool::Circle); });
+    connect(ui->drawRectangleButton, &QPushButton::clicked, this, [this]() { ui->canvas->setTool(Tool::Rectangle); });
+    connect(ui->eyeDropperButton, &QPushButton::clicked, this, [this]() { ui->canvas->setTool(Tool::Eyedropper); });
+    connect(ui->paintBucketButton, &QPushButton::clicked, this, [this]() { ui->canvas->setTool(Tool::PaintBucket); });
 
     // Ensure both buttons are checkable.
     ui->colorHistoryButton1->setCheckable(true);
@@ -195,7 +193,6 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
     connect(ui->colorPickerButton, &QPushButton::clicked, [=]() {
         QColor color = QColorDialog::getColor(Qt::white, this, "Select Color");
         if (color.isValid()) {
-            qDebug()<< "color: " << color;
             onColorChanged(color, false, false);  // Call your existing slot directly
         }
     });
@@ -355,10 +352,6 @@ void MainWindow::onColorChanged(const QColor &color, bool fromHistory, bool from
         lastColorLeft = color;
     }
 
-    qDebug() << "Selected Color: " << color.name();
-    qDebug() << "Last Color 1: " << lastColorLeft.name();
-    qDebug() << "Last Color 2: " << lastColorRight.name();
-
     // Update the style sheet for both buttons to refresh their background colors.
     ui->colorHistoryButton1->setStyleSheet(
         QString("QPushButton { background-color: %1; border: none; } "
@@ -465,7 +458,6 @@ void MainWindow::loadAllFrames()
 
 void MainWindow::frameAdded(){
     std::vector<Frame*>* frames = sprite->getAllFrames();
-    qDebug() << frames->size();
     QHBoxLayout *layout = qobject_cast<QHBoxLayout *>(ui->containerWidget->layout());
 
     if(!layout){
@@ -515,7 +507,7 @@ void MainWindow::selectFrame(int index)
     std::vector<Frame*>* frames = sprite->getAllFrames();
     QHBoxLayout *layout = qobject_cast<QHBoxLayout *>(ui->containerWidget->layout());
 
-    int previousFrame = sprite->getCurrentIndex() + 1;
+    int previousFrame = sprite->getCurrentIndex();
 
     if(sprite->getCurrentIndex() >= previousIndex){
         previousFrame = sprite->getCurrentIndex() - 1;
