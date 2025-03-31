@@ -40,10 +40,9 @@ void Canvas::setFrame(Frame *frame) {
 
     if (currentFrame) {
         image = currentFrame -> getImage();
-        pixelSize = 400 / image.height();
-        // pixelWidth = 400 / image.width();
+        pixelSize = (400 + image.height() - 1) / image.height();
     }
-    qDebug("currentFrame!");
+    // qDebug("currentFrame!");
     update();
 }
 
@@ -58,7 +57,6 @@ void Canvas::paintEvent(QPaintEvent *event) {
 
     if (onionVisible) {
         qDebug("I made it to onion painting!");
-        /*painter.setOpacity(0.3);*/ // semi-transparent
 
         for (int i = 0; i < onionLayersBefore.size(); ++i) {
             const QImage &layer = onionLayersBefore[i];
@@ -67,9 +65,6 @@ void Canvas::paintEvent(QPaintEvent *event) {
                 for (int x = 0; x < layer.width(); ++x) {
                     QColor color = layer.pixelColor(x, y);
                     if (color.alpha() > 0) {
-                        //qDebug() << "Layer" << i << "non-transparent pixel at" << x << y << "with color" << color;
-                        // painter.fillRect(x * pixelWidth, y * pixelHeight,
-                        //                  pixelWidth, pixelHeight, color);
                         painter.fillRect(x * pixelSize, y * pixelSize,
                                          pixelSize, pixelSize, color);
                     }
@@ -84,8 +79,6 @@ void Canvas::paintEvent(QPaintEvent *event) {
                 for (int x = 0; x < layer.width(); ++x) {
                     QColor color = layer.pixelColor(x, y);
                     if (color.alpha() > 0) {
-                        // painter.fillRect(x * pixelWidth, y * pixelHeight,
-                        //                  pixelWidth, pixelHeight, color);
                         painter.fillRect(x * pixelSize, y * pixelSize,
                                          pixelSize, pixelSize, color);
                     }
@@ -99,8 +92,6 @@ void Canvas::paintEvent(QPaintEvent *event) {
     for (int y = 0; y < image.height(); y++) {
         for (int x = 0; x < image.width(); x++) {
             QColor color = image.pixelColor(x, y);
-            //qDebug() << "afterrrrrrrrrrrrrrr";
-            // QRect pixelRect(x * pixelWidth, y * pixelHeight, pixelWidth, pixelHeight);
             QRect pixelRect (x * pixelSize, y * pixelSize, pixelSize, pixelSize);
             painter.fillRect(pixelRect, color);
         }
@@ -157,10 +148,6 @@ void Canvas::mouseReleaseEvent(QMouseEvent *event) {
         }
 
         // Convert widget coordinates to image coordinates
-        // int startX = startPoint.x() / pixelWidth;
-        // int startY = startPoint.y() / pixelHeight;
-        // int endX = endPoint.x() / pixelWidth;
-        // int endY = endPoint.y() / pixelHeight;
         int startX = startPoint.x() / pixelSize;
         int startY = startPoint.y() / pixelSize;
         int endX = endPoint.x() / pixelSize;
@@ -196,6 +183,7 @@ void Canvas::drawAt(QPoint position) {
 
     int px = position.x() / pixelSize;
     int py = position.y() / pixelSize;
+
     qDebug() << penSize;
     QPainter painter(&image);
     QPen Brush(currentColor, 1);
@@ -243,7 +231,6 @@ void Canvas::drawAt(QPoint position) {
             floodFill(px, py, targetColor, currentColor);
         }
     }
-    //emit frameChanged();//notifies drawAt in the frame
     update();
 }
 
