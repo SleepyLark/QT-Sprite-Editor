@@ -48,16 +48,6 @@ public:
 private slots:
 
     /**
-     * @brief quitWithoutSavingWarning: Warns the user when closing the window that they have unsaved changes
-     */
-    // void quitWithoutSavingWarning();
-
-    /**
-     * @brief loadWithoutSavingWarning: Warns the user when loading a new file that they have unsaved changes
-     */
-    // void loadWithoutSavingWarning();
-
-    /**
      * @brief saveTriggered: Called when the save option is clicked within the File menu. Opens the dialog box to get
      * filename then emits a signal to sprite model to save data to given filename.
      */
@@ -133,31 +123,6 @@ private:
     QString projectName;
     QWidget* backgroundWidget;
 
-    /**
-     * @brief canvas: The Canvas which the user draws upon
-     */
-    //QPainter canvas;
-
-
-    /**
-     * @brief animationPreview: Previews the current frames in a panel
-     */
-    //QWidget animationPreview;
-
-    /**
-     * @brief frames: The frames of the sprite editor
-     */
-    //QWidget frames;
-
-    /**
-     * @brief dialogWindow: For the save and close warnings
-     */
-    //QDialog dialogWindow;
-
-    /**
-     * @brief currentColor: The current color of the brush in the drawingToolBar
-     */
-    //QColor currentColor;
 signals:
     /**
      * @brief spriteSave: Emitted when a filename is given to the file save dialog box.
