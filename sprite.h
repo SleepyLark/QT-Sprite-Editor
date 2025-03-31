@@ -4,6 +4,7 @@
 #include "frame.h"
 #include "json.h"
 #include <vector>
+#include <QObject>
 
 using json = nlohmann::json;
 
