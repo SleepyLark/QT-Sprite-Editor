@@ -286,7 +286,7 @@ void MainWindow::frameAdded(){
         ui->containerWidget->setLayout(layout);
     }
 
-    Frame *frame = frames->at(sprite->getCurrentIndex());
+    Frame *frame = frames->at(sprite->getCurrentIndex() - 1);
 
     if(ui->containerWidget->children().size() > sprite->getCurrentIndex()){
         QLayoutItem *item = layout->itemAt(sprite->getCurrentIndex() - 1);
