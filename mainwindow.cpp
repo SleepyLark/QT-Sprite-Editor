@@ -14,8 +14,8 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
     ui(new Ui::MainWindow),
     sprite(model),
     canvas(new Canvas),
-    lastColor1(Qt::white),
-    lastColor2(Qt::white),
+    lastColorLeft(Qt::black),
+    lastColorRight(Qt::white),
     projectName("Untitled")
 {
 
@@ -150,8 +150,8 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
     connect(ui->eyeDropperButton, &QPushButton::clicked, this, [this]() { ui->canvas->setTool(Canvas::Tool::Eyedropper); });
     connect(ui->paintBucketButton, &QPushButton::clicked, this, [this]() { ui->canvas->setTool(Canvas::Tool::PaintBucket); });
 
-    connect(ui->colorHistoryButton1, &QPushButton::clicked, this, &MainWindow::swapToLastColor1);
-    connect(ui->colorHistoryButton2, &QPushButton::clicked, this, &MainWindow::swapToLastColor2);
+    connect(ui->colorHistoryButton1, &QPushButton::clicked, this, &MainWindow::swapToLastColorLeft);
+    connect(ui->colorHistoryButton2, &QPushButton::clicked, this, &MainWindow::swapToLastColorRight);
 
     connect(ui->canvas, &Canvas::colorPicked, this, &MainWindow::onEyedropperColorPicked);
 
@@ -176,6 +176,7 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
     connect(ui->colorPickerButton, &QPushButton::clicked, [=]() {
         QColor color = QColorDialog::getColor(Qt::white, this, "Select Color");
         if (color.isValid()) {
+            qDebug()<< "color: " << color;
             onColorChanged(color, false, false);  // Call your existing slot directly
         }
     });
@@ -287,18 +288,27 @@ void MainWindow::newTriggered()
         saveTriggered();
     }
     changed = !changed;
+    int height;
+    int width;
+    QString newName;
 
     Dialog dialog(this);
     int result = dialog.exec();
     if(result == QDialog::Accepted){
-        int height = dialog.getDimensions();
-        int width = dialog.getDimensions();
-        qDebug() << "Height: " << height << " Width: " << width;
-        QString newName = dialog.getName();
+        height = dialog.getDimensions();
+        width = dialog.getDimensions();
+        newName = dialog.getName();
         if(!newName.isEmpty())
         {
             projectName = newName;
+        }else{
+            projectName = "untitled";
         }
+        emit spriteNew(height, width);
+    }else{
+        height = dialog.getDimensions();
+        width = dialog.getDimensions();
+        newName = "untitled";
         emit spriteNew(height, width);
     }
 
@@ -309,7 +319,7 @@ void MainWindow::newTriggered()
 }
 
 void MainWindow::onEyedropperColorPicked(const QColor &pickedColor) {
-    lastColor1 = pickedColor;  // Update main color
+    lastColorLeft = pickedColor;  // Update main color
     onColorChanged(pickedColor, false, true);
 }
 
@@ -319,34 +329,34 @@ void MainWindow::onColorChanged(const QColor &color, bool fromHistory, bool from
 
     // Only shift history if the color is not from a history button
     if(fromEyedropper){
-        lastColor1 = color;
+        lastColorLeft = color;
     }
-    else if (!fromHistory && color != lastColor1) {
-        lastColor2 = lastColor1;
-        lastColor1 = color;
+    else if (!fromHistory && color != lastColorLeft) {
+        lastColorRight = lastColorLeft;
+        lastColorLeft = color;
     }
 
     qDebug() << "Selected Color: " << color.name();
-    qDebug() << "Last Color 1: " << lastColor1.name();
-    qDebug() << "Last Color 2: " << lastColor2.name();
+    qDebug() << "Last Color 1: " << lastColorLeft.name();
+    qDebug() << "Last Color 2: " << lastColorRight.name();
 
     // Update buttons
-    ui->colorHistoryButton1->setStyleSheet("background-color: " + lastColor1.name());
-    ui->colorHistoryButton2->setStyleSheet("background-color: " + lastColor2.name());
+    ui->colorHistoryButton1->setStyleSheet("background-color: " + lastColorLeft.name());
+    ui->colorHistoryButton2->setStyleSheet("background-color: " + lastColorRight.name());
 
     emit colorChanged(color);
 }
 
 
-void MainWindow::swapToLastColor1() {
-    if (lastColor1.isValid()) {
-        onColorChanged(lastColor1, true, false);
+void MainWindow::swapToLastColorLeft() {
+    if (lastColorLeft.isValid()) {
+        onColorChanged(lastColorLeft, true, false);
     }
 }
 
-void MainWindow::swapToLastColor2() {
-    if (lastColor2.isValid()) {
-        onColorChanged(lastColor2, true, false);
+void MainWindow::swapToLastColorRight() {
+    if (lastColorRight.isValid()) {
+        onColorChanged(lastColorRight, true, false);
     }
 }
 
@@ -419,6 +429,8 @@ void MainWindow::frameAdded(){
         ui->containerWidget->setLayout(layout);
     }
 
+    layout->setSpacing(10);
+
     int previousFrame = sprite->getCurrentIndex() - 1;
 
     Frame *frame = frames->at(previousFrame);
@@ -429,6 +441,7 @@ void MainWindow::frameAdded(){
         QLabel *label = qobject_cast<QLabel *>(widget);
         QImage image = frame->getImage();
         label->setPixmap(QPixmap::fromImage(image));
+        label->setFixedSize(100, 100);
     }
     else{
         QImage image = frame->getImage();
@@ -440,9 +453,9 @@ void MainWindow::frameAdded(){
         }
     }
 
-
-
     ui->containerWidget->update();
+    ui->containerWidget->setMinimumWidth(100 * layout->count());
+    ui->scrollArea->widget()->adjustSize();
     ui->scrollArea->update();
     ui->indexSelector->setMaximum(sprite->getTotalFrames());
 

@@ -41,9 +41,9 @@ public:
      */
     void loadProject();
 
-    void swapToLastColor1();
+    void swapToLastColorLeft();
 
-    void swapToLastColor2();
+    void swapToLastColorRight();
 
 private slots:
 
@@ -127,8 +127,8 @@ private:
     Canvas* canvas;
     Dialog* dialog;
     bool changed;
-    QColor lastColor1;
-    QColor lastColor2;
+    QColor lastColorLeft;
+    QColor lastColorRight;
     AnimationPreview* animationPreview;
     QString projectName;
     QWidget* backgroundWidget;
