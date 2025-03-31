@@ -193,8 +193,8 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
         "}"
         );
 
-    // Set the FPS slider to only accept values from 0 to 60.
-    ui->fpsSlider->setRange(0, 60);
+    // Set the FPS slider to only accept values from 1 to 60.
+    ui->fpsSlider->setRange(1, 60);
 
     //sets the Preview Window to be centered and turn off the scroll bar that was always persent.
     ui->previewDisplay->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -209,8 +209,14 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
     scene->addRect(ui->previewDisplay->rect(), QPen(Qt::blue));
 
     // Connect MainWindow UI controls to AnimationPreview slots.
-    connect(ui->playPauseButton, &QPushButton::clicked,
-            animationPreview, &AnimationPreview::togglePlayPause);
+    connect(ui->playPauseButton, &QPushButton::clicked, this, [this]() {
+        animationPreview->togglePlayPause();
+        if (animationPreview->getIsPlaying()) {
+            ui->playPauseButton->setText("Stop Preview");
+        } else {
+            ui->playPauseButton->setText("Play Preview");
+        }
+    });
 
     connect(ui->fpsSlider, &QSlider::valueChanged,
             animationPreview, &AnimationPreview::setFPS);

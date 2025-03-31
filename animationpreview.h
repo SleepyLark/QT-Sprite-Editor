@@ -16,6 +16,7 @@ class AnimationPreview : public QWidget
 public:
     explicit AnimationPreview(Sprite* sprite, QGraphicsView* view, QWidget* parent = nullptr);
     ~AnimationPreview();
+    bool getIsPlaying() const { return isPlaying; }
 
 public slots:
     void togglePlayPause();

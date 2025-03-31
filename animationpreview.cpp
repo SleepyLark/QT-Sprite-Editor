@@ -20,7 +20,7 @@ AnimationPreview::AnimationPreview(Sprite* sprite, QGraphicsView* view, QWidget*
     // Connect the timer's timeout to updateAnimationFrame.
     connect(animationTimer, &QTimer::timeout, this, &AnimationPreview::updateAnimationFrame);
 
-    // Optionally, you can set a default FPS here. For example:
+    // Default FPS
     setFPS(10);
 }
 
