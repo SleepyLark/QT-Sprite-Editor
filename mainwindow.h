@@ -7,28 +7,43 @@
 #include "sprite.h"
 #include "canvas.h"
 #include "dialog.h"
-#include "frame.h"
 #include "animationpreview.h"
 #include <QColor>
 #include <QColorDialog>
-#include "tool.h"
 
-using std::string;
-
-// ColorPicker implemenation here in the cpp
+/**
+ * Last Modified March 31st 2025
+ *
+ * Reviewed by Teagan Matthews
+ */
 
 QT_BEGIN_NAMESPACE
-namespace Ui {
+namespace Ui
+{
 class MainWindow;
 }
 QT_END_NAMESPACE
 
+/**
+ * @brief The MainWindow class This class is the main point for the Sprite Editor
+ * It connects all of the classes involved with the view with classes invovled with the model,
+ * and sends data between them. This class also handles data processing between the view and model
+ */
 class MainWindow : public QMainWindow
 {
     Q_OBJECT
 
 public:
+    /**
+     * @brief MainWindow Constructor for MainWindow
+     * @param model the Sprite being edited
+     * @param parent the parent object
+     */
     MainWindow(Sprite* model, QWidget *parent = nullptr);
+
+    /**
+     * @brief ~MainWindow destructor for MainWindow
+     */
     ~MainWindow();
 
     /**
@@ -41,12 +56,17 @@ public:
      */
     void loadProject();
 
+    /**
+     * @brief swapToLastColorLeft Swaps the color shown in the left color button to the last color selected
+     */
     void swapToLastColorLeft();
 
+    /**
+     * @brief swapToLastColorRight Swaps the color shown in the right color button to the last color selected
+     */
     void swapToLastColorRight();
 
 private slots:
-
     /**
      * @brief saveTriggered: Called when the save option is clicked within the File menu. Opens the dialog box to get
      * filename then emits a signal to sprite model to save data to given filename.
@@ -77,8 +97,17 @@ private slots:
      */
     void onColorChanged(const QColor &color, bool fromHistory, bool fromEyedropper);
 
+    /**
+     * @brief onEyedropperColorPicked Set the color in the left color button to the color selected by the ColorPicker tool
+     * @param pickedColor The color selected by the ColorPicker tool
+     */
     void onEyedropperColorPicked(const QColor &pickedColor);
 
+    /**
+     * @brief handleOnionLayerInput This method sets the sprite editor to show 'onion layers' on the canvas, layering
+     * other frames onto the Canvas with the pixels set to semi-transparent
+     * @param numberOfLayers The number of onion skin layers to show
+     */
     void handleOnionLayerInput(int numberOfLayers);
 
     /**
@@ -109,19 +138,16 @@ private slots:
     void canvasUpdate();
 
 private:
-    /**
-     * @brief ui: The Frame Sprite Editor itself
-     */
-    Ui::MainWindow* ui;
-    Sprite* sprite;
-    Canvas* canvas;
-    Dialog* dialog;
-    bool changed;
-    QColor lastColorLeft;
-    QColor lastColorRight;
-    AnimationPreview* animationPreview;
-    QString projectName;
-    QWidget* backgroundWidget;
+    Ui::MainWindow* ui; // The frame sprite editor itself
+    Sprite* sprite; // The sprite being edited
+    Canvas* canvas; // The canvas showing the current sprite
+    Dialog* dialog; // The dialog popup used to interact with the user
+    bool changed; // Tracks if there are any unsaved changes in the sprite
+    QColor lastColorLeft; // Color in the left color button
+    QColor lastColorRight; // Color in the right color button
+    AnimationPreview* animationPreview; // Runs the animation preview of the sprite
+    QString projectName; // The name of the file to save the sprite to
+    QWidget* backgroundWidget; // Manages the background
 
 signals:
     /**
@@ -147,10 +173,8 @@ signals:
     void requestChangedStatus();
 
     /**
-     * @brief colorChanged
-     * @param color
-     *
-     * Send a Signal to canvas to update the color of the brush
+     * @brief colorChanged Send a Signal to canvas to update the color of the brush
+     * @param color The color of the brush
      */
     void colorChanged(const QColor &color);
 
