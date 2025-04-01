@@ -1,3 +1,4 @@
+// Reviewed by Teagan Matthews
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
@@ -10,12 +11,8 @@
 #include "animationpreview.h"
 #include <QColor>
 #include <QColorDialog>
-
-/**
- * Last Modified March 31st 2025
- *
- * Reviewed by Teagan Matthews
- */
+#include "frame.h"
+#include <vector>
 
 QT_BEGIN_NAMESPACE
 namespace Ui
@@ -28,6 +25,9 @@ QT_END_NAMESPACE
  * @brief The MainWindow class This class is the main point for the Sprite Editor
  * It connects all of the classes involved with the view with classes invovled with the model,
  * and sends data between them. This class also handles data processing between the view and model
+ *
+ * Contributors:
+ * Last Modified March 31st 2025
  */
 class MainWindow : public QMainWindow
 {
@@ -129,13 +129,33 @@ private slots:
 
     /**
      * @brief frameRemoved: Removes currently selected frame from frame container
+     * @param index The index of the frame to remove
      */
     void frameRemoved(int index);
 
     /**
      * @brief canvasUpdate: Receives a signal from sprite to let it know to update currently drawn canvas.
+     * @param currentIndex The current frame index which the sprite editor is showing
      */
-    void canvasUpdate();
+    void canvasUpdate(int currentIndex);
+
+    /**
+     * @brief updateCurrentFrameIndex Updates the current frame index to match the current frame
+     * @param currentFrameIndex The new current frame index
+     */
+    void updateCurrentFrameIndex(int currentFrameIndex);
+
+    /**
+     * @brief updateTotalFrames Updates the total number of frames in the sprite
+     * @param totalFrames The new total number of frames
+     */
+    void updateTotalFrames(int totalFrames);
+
+    /**
+     * @brief updateFrames Updates the vector of frames in the sprite
+     * @param frames The new vector of frames
+     */
+    void updateFrames(std::vector<Frame*> frames);
 
 private:
     Ui::MainWindow* ui; // The frame sprite editor itself
@@ -148,6 +168,10 @@ private:
     AnimationPreview* animationPreview; // Runs the animation preview of the sprite
     QString projectName; // The name of the file to save the sprite to
     QWidget* backgroundWidget; // Manages the background
+    int currentFrameIndex; // Tracks the current frame shown/edited by the sprite editor
+    int totalFramesInSprite; // Tracks the total number of frames in the sprite
+    std::vector<Frame*> spriteFrames; // Tracks the frames in the current sprite
+
 
 signals:
     /**

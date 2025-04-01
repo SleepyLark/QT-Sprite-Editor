@@ -164,12 +164,29 @@ signals:
      */
     void loadError();
 
+    /**
+     * @brief hasChanged Sends if the sprite has changed since last saved
+     * @param status True if the sprite has been changed since last save, false otherwise
+     */
     void hasChanged(bool status);
 
     /**
-     * @brief indexChanged: Emitted any time the currentFrameIndex changes.
+     * @brief updateCurrentIndex Emmitted when the current frame index changes
+     * @param currentIndex The new current frame index
      */
-    void indexChanged();
+    void updateCurrentIndex(int currentIndex);
+
+    /**
+     * @brief updateTotalFrames Emitted when the total frames in the sprite changes
+     * @param totalFrames The new total frames in the sprite
+     */
+    void updateTotalFrames(int totalFrames);
+
+    /**
+     * @brief updateFrames Emmitted when the frames vector changes
+     * @param frames The vector of frames in the sprite class
+     */
+    void updateFrames(std::vector<Frame*> frames);
 
 public slots:
     void saveSprite(const QString& fileName);

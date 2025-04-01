@@ -47,11 +47,6 @@ void Sprite::save(string filename)
         outputFile << std::setw(4) << jsonData;
         outputFile.close();
     }
-    else
-    {
-        // couldn't write to file
-        // emit saveError();
-    }
 }
 
 void Sprite::load(string filename) // NOT FINISHED
@@ -65,10 +60,6 @@ void Sprite::load(string filename) // NOT FINISHED
         from_json(jsonToLoad, *this);
 
         inputFile.close();
-    }
-    else
-    {
-        // file doesn't exist or couldn't be opened
     }
 }
 
@@ -131,6 +122,8 @@ void Sprite::addFrame()
 {
     Frame* newFrame = new Frame(width,height);
     frames.emplace_back(newFrame);
+    emit updateTotalFrames(frames.size());
+    emit updateFrames(frames);
 }
 
 void Sprite::insertFrame(int index)
@@ -141,6 +134,8 @@ void Sprite::insertFrame(int index)
     }
     Frame* newFrame = new Frame(width,height);
     frames.emplace(frames.begin() + index, newFrame);
+    emit updateTotalFrames(frames.size());
+    emit updateFrames(frames);
 }
 
 void Sprite::removeFrame(int index)
@@ -153,6 +148,8 @@ void Sprite::removeFrame(int index)
     {
         frames.erase(frames.begin() + index);
     }
+    emit updateTotalFrames(frames.size());
+    emit updateFrames(frames);
 }
 
 void to_json(json& jsonData, const Sprite& sprite)
@@ -201,7 +198,9 @@ void Sprite::loadSprite(const QString& fileName)
     string file = fileName.toStdString();
     load(file);
     this->currentFrameIndex = 0;
-    emit indexChanged();
+    emit updateTotalFrames(frames.size());
+    emit updateFrames(frames);
+    emit updateCurrentIndex(currentFrameIndex);
 }
 
 void Sprite::changedStatusRequested()
@@ -217,7 +216,7 @@ void Sprite::changedStatusRequested()
      this->frames.clear();
 
      addFrame();
-     emit indexChanged();
+     emit updateCurrentIndex(currentFrameIndex);
  }
 
 void Sprite::addFrameRequested(){
@@ -228,14 +227,16 @@ void Sprite::addFrameRequested(){
     else
     {
         insertFrame(getCurrentIndex());
+        emit updateTotalFrames(frames.size());
+        emit updateFrames(frames);
     }
     currentFrameIndex++;
-    emit indexChanged();
+    emit updateCurrentIndex(currentFrameIndex);
 }
 
 void Sprite::updateIndex(int newIndex){
     currentFrameIndex = newIndex;
-    emit indexChanged();
+    emit updateCurrentIndex(newIndex);
 }
 
 void Sprite::removeFrameRequested(){
@@ -248,5 +249,5 @@ void Sprite::removeFrameRequested(){
         return;
     }
     currentFrameIndex--;
-    emit indexChanged();
+    emit updateCurrentIndex(currentFrameIndex);
 }

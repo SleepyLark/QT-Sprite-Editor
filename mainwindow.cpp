@@ -1,3 +1,10 @@
+/**
+ * *Insert File comment*
+ *
+ * Last Modified March 31st 2025
+ *
+ * Reviewed by Teagan Matthews
+ */
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include <QAction>
@@ -6,13 +13,10 @@
 #include <QPixmap>
 #include <QGraphicsBlurEffect>
 #include <QButtonGroup>
-/**
- * Last Modified March 31st 2025
- *
- * Reviewed by Teagan Matthews
- */
+#include <vector>
 
 using std::string;
+using std::vector;
 
 MainWindow::MainWindow(Sprite* model, QWidget *parent)
     : QMainWindow(parent),
@@ -20,7 +24,9 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
     sprite(model),
     lastColorLeft(Qt::black),
     lastColorRight(Qt::white),
-    projectName("Untitled")
+    projectName("Untitled"),
+    currentFrameIndex(0),
+    totalFramesInSprite(1)
 {
     ui->setupUi(this);
     // set up font
@@ -263,14 +269,16 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
     connect(ui->fpsSlider, &QSlider::valueChanged,
             animationPreview, &AnimationPreview::setFPS);
 
-    // look into linking up the add button from UI to sprite.
     connect(ui->addFrameButton, &QPushButton::clicked, model, &Sprite::addFrameRequested);
     connect(ui->addFrameButton, &QPushButton::clicked, this, &MainWindow::frameAdded);
 
     connect(ui->removeFrameButton, &QPushButton::clicked, this, &MainWindow::frameRemoved);
     connect(ui->removeFrameButton, &QPushButton::clicked, model, &Sprite::removeFrameRequested);
 
-    connect(model, &Sprite::indexChanged, this, &MainWindow::canvasUpdate);
+    connect(model, &Sprite::updateCurrentIndex, this, &MainWindow::canvasUpdate);
+    connect(model, &Sprite::updateCurrentIndex, this, &MainWindow::updateCurrentFrameIndex);
+    connect(model, &Sprite::updateTotalFrames, this, &MainWindow::updateTotalFrames);
+    connect(model, &Sprite::updateFrames, this, &MainWindow::updateFrames);
 
     newTriggered();
 
@@ -432,27 +440,24 @@ void MainWindow::changedStatus(bool changed)
 
 void MainWindow::handleOnionLayerInput(int numberOfLayers)
 {
-    std::vector<Frame*>* allFrames = sprite->getAllFrames();
-    int currentIndex = sprite->getCurrentIndex();  // for now assuming always editing frame 0*** update this once frame switching is added!!!
-
     QVector<QImage> beforeFrames;
     QVector<QImage> afterFrames;
 
     // get frames before
-    for (int i = currentIndex - numberOfLayers; i < currentIndex; i++)
+    for (int i = currentFrameIndex - numberOfLayers; i < currentFrameIndex; i++)
     {
-        if (i >= 0 && i < allFrames->size())
+        if (i >= 0 && i < spriteFrames.size())
         {
-            beforeFrames.push_back((*allFrames)[i]->getImage());
+            beforeFrames.push_back((spriteFrames)[i]->getImage());
         }
     }
 
     // get frames after
-    for (int i = currentIndex + 1; i <= currentIndex + numberOfLayers; i++)
+    for (int i = currentFrameIndex + 1; i <= currentFrameIndex + numberOfLayers; i++)
     {
-        if (i >= 0 && i < allFrames->size())
+        if (i >= 0 && i < spriteFrames.size())
         {
-            afterFrames.push_back((*allFrames)[i]->getImage());
+            afterFrames.push_back((spriteFrames)[i]->getImage());
         }
     }
 
@@ -471,11 +476,9 @@ void MainWindow::loadAllFrames()
         ui->containerWidget->setLayout(layout);
     }
 
-    std::vector<Frame*>* frames = sprite->getAllFrames();
-
-    for(int index = 0; index < frames->size(); index++)
+    for(int index = 0; index < spriteFrames.size(); index++)
     {
-        QImage image = frames->at(index)->getImage();
+        QImage image = spriteFrames.at(index)->getImage();
 
         if(!image.isNull())
         {
@@ -488,12 +491,11 @@ void MainWindow::loadAllFrames()
 
     ui->containerWidget->update();
     ui->scrollArea->update();
-    ui->indexSelector->setMaximum(sprite->getTotalFrames());
+    ui->indexSelector->setMaximum(totalFramesInSprite);
 }
 
 void MainWindow::frameAdded()
 {
-    std::vector<Frame*>* frames = sprite->getAllFrames();
     QHBoxLayout *layout = qobject_cast<QHBoxLayout *>(ui->containerWidget->layout());
 
     if(!layout)
@@ -504,11 +506,11 @@ void MainWindow::frameAdded()
 
     layout->setSpacing(10);
 
-    int previousFrame = sprite->getCurrentIndex() - 1;
+    int previousFrame = currentFrameIndex - 1;
 
-    Frame *frame = frames->at(previousFrame);
+    Frame *frame = spriteFrames.at(previousFrame);
 
-    if(ui->containerWidget->children().size() > sprite->getCurrentIndex())
+    if(ui->containerWidget->children().size() > currentFrameIndex)
     {
         QLayoutItem *item = layout->itemAt(previousFrame);
         QWidget *widget = item->widget();
@@ -533,28 +535,27 @@ void MainWindow::frameAdded()
     ui->containerWidget->setMinimumWidth(100 * layout->count());
     ui->scrollArea->widget()->adjustSize();
     ui->scrollArea->update();
-    ui->indexSelector->setMaximum(sprite->getTotalFrames());
+    ui->indexSelector->setMaximum(totalFramesInSprite);
 }
 
 void MainWindow::selectFrame(int index)
 {
-    int previousIndex = sprite->getCurrentIndex();
+    int previousIndex = currentFrameIndex;
 
     emit updateFrameIndex(index - 1);
 
-    std::vector<Frame*>* frames = sprite->getAllFrames();
     QHBoxLayout *layout = qobject_cast<QHBoxLayout *>(ui->containerWidget->layout());
 
-    int previousFrame = sprite->getCurrentIndex();
+    int previousFrame = currentFrameIndex;
 
-    if(sprite->getCurrentIndex() >= previousIndex)
+    if(currentFrameIndex >= previousIndex)
     {
-        previousFrame = sprite->getCurrentIndex() - 1;
+        previousFrame = currentFrameIndex - 1;
     }
 
-    Frame *frame = frames->at(previousFrame);
+    Frame *frame = spriteFrames.at(previousFrame);
 
-    if(ui->containerWidget->children().size() > sprite->getCurrentIndex())
+    if(ui->containerWidget->children().size() > currentFrameIndex)
     {
         QLayoutItem *item = layout->itemAt(previousFrame);
         QWidget *widget = item->widget();
@@ -577,23 +578,23 @@ void MainWindow::selectFrame(int index)
 
 void MainWindow::frameRemoved(int index)
 {
-    if (sprite->getTotalFrames() == 0)
+    if (totalFramesInSprite == 0)
     {
         ui->canvas->clearCanvas();
         return;
     }
 
     // Get new valid frame index
-    int newIndex = (index >= sprite->getTotalFrames()) ? sprite->getTotalFrames() - 1 : index;
+    int newIndex = (index >= totalFramesInSprite) ? totalFramesInSprite - 1 : index;
 
     // Update UI Elements
     ui->canvas->clearCanvas();
-    ui->canvas->setFrame(sprite->getFrame(newIndex));
+    ui->canvas->setFrame(spriteFrames.at(newIndex));
 
     QHBoxLayout *layout = qobject_cast<QHBoxLayout *>(ui->containerWidget->layout());
     if (layout)
     {
-        QLayoutItem *item = layout->takeAt(sprite->getCurrentIndex());
+        QLayoutItem *item = layout->takeAt(currentFrameIndex);
         if (item)
         {
             delete item->widget();  // Properly delete the UI element
@@ -603,9 +604,9 @@ void MainWindow::frameRemoved(int index)
 
     ui->containerWidget->update();
 
-    if(sprite->getTotalFrames() - 1 > 0)
+    if(totalFramesInSprite - 1 > 0)
     {
-        ui->indexSelector->setMaximum(sprite->getTotalFrames() - 1);
+        ui->indexSelector->setMaximum(totalFramesInSprite - 1);
     }
     else
     {
@@ -613,13 +614,25 @@ void MainWindow::frameRemoved(int index)
     }
 }
 
-void MainWindow::canvasUpdate()
+void MainWindow::canvasUpdate(int currentIndex)
 {
-    ui->canvas->setFrame(sprite->getCurrentFrame());
+    ui->canvas->setFrame(spriteFrames.at(currentIndex));
     ui->canvas->update();
     handleOnionLayerInput(ui->onionLayerSpinBox->value());
 }
 
+void MainWindow::updateCurrentFrameIndex(int newIndex)
+{
+    currentFrameIndex = newIndex;
+}
 
+void MainWindow::updateTotalFrames(int totalFrames)
+{
+    totalFramesInSprite = totalFrames;
+}
 
+void MainWindow::updateFrames(vector<Frame*> frames)
+{
+    spriteFrames = frames;
+}
 
