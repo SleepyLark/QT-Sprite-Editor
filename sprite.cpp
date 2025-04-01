@@ -210,13 +210,12 @@ void Sprite::changedStatusRequested()
 
  void Sprite::newSpriteRequested(int height, int width)
 {
-     this->height = height;
-     this->width = width;
-     this->currentFrameIndex=0;
-     this->frames.clear();
-
-     addFrame();
-     emit updateCurrentIndex(currentFrameIndex);
+    this->height = height;
+    this->width = width;
+    this->currentFrameIndex=0;
+    this->frames.clear();
+    addFrame();
+    emit updateCurrentIndex(currentFrameIndex);
  }
 
 void Sprite::addFrameRequested(){

@@ -153,17 +153,6 @@ public:
     friend void from_json(const json& jsonData, Sprite& sprite);
 
 signals:
-
-    /**
-     * @brief saveError This signal is called if there is an error while saving
-     */
-    void saveError();
-
-    /**
-     * @brief loadError This signal is called if there is an error while loading
-     */
-    void loadError();
-
     /**
      * @brief hasChanged Sends if the sprite has changed since last saved
      * @param status True if the sprite has been changed since last save, false otherwise
@@ -189,15 +178,63 @@ signals:
     void updateFrames(std::vector<Frame*> frames);
 
 public slots:
+
+    /**
+     * @brief saveSprite Saves the sprite to the file defined by fileName
+     * @param fileName the name of the file to save to
+     */
     void saveSprite(const QString& fileName);
+
+    /**
+     * @brief loadSprite Loads the sprite to the file defined by fileName
+     * @param fileName the name of the file to load from
+     */
     void loadSprite(const QString& fileName);
+
+    /**
+     * @brief changedStatusRequested Checks to see if the sprite has been changed since the last save
+     */
     void changedStatusRequested();
+
+    /**
+     * @brief newSpriteRequested Creates a 'new' sprite for the editor to work with
+     * @param height The height of the new sprite
+     * @param width The width of the new sprite
+     */
     void newSpriteRequested(int height, int width);
+
+    /**
+     * @brief setHeight Sets the height of the sprite
+     * @param height height (in pixels) of the sprite
+     */
     void setHeight(int height);
+
+    /**
+     * @brief setWidth Sets the width of the sprite
+     * @param width width (in pixels) of the sprite
+     */
     void setWidth(int width);
+
+    /**
+     * @brief setFPS Sets the fsp of the sprite
+     * @param fps
+     */
     void setFPS(int fps);
+
+    /**
+     * @brief addFrameRequested Directs the sprite to add a frame
+     */
     void addFrameRequested();
+
+    /**
+     * @brief updateIndex Updates the current frame index
+     * @param newIndex the new current frame index
+     */
     void updateIndex(int newIndex);
+
+    /**
+     * @brief removeFrameRequested Directs the sprite to remove a frame
+     */
     void removeFrameRequested();
 };
 

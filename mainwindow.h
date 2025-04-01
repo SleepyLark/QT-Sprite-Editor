@@ -207,6 +207,5 @@ signals:
      * @param newIndex: The new value for current index.
      */
     void updateFrameIndex(int newIndex);
-
 };
 #endif // MAINWINDOW_H
