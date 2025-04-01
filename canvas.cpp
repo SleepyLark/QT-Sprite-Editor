@@ -58,7 +58,7 @@ void Canvas::paintEvent(QPaintEvent *event)
     {
         for (int x = 0; x < width(); x += pixelSize)
         {
-            bool pixelPosition = (x / pixelSize) + (y / pixelSize);
+            int pixelPosition = (x / pixelSize) + (y / pixelSize);
             bool isEven = pixelPosition % 2 == 0;
             if(isEven)
             {
