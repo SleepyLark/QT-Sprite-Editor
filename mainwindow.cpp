@@ -6,6 +6,11 @@
 #include <QPixmap>
 #include <QGraphicsBlurEffect>
 #include <QButtonGroup>
+/**
+ * Last Modified March 31st 2025
+ *
+ * Reviewed by Teagan Matthews
+ */
 
 using std::string;
 
@@ -17,8 +22,6 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
     lastColorRight(Qt::white),
     projectName("Untitled")
 {
-
-
     ui->setupUi(this);
     // set up font
     this->setFont(QFont("Segoe UI", 12));
@@ -49,13 +52,15 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
 
     // Tool Buttons inside the frame
     QString toolButtonStyle = R"(
-        QPushButton {
+        QPushButton
+        {
             background-color: #EBEBEB;
             color: #000000;
             border: none;
             padding: 8px;
         }
-        QPushButton:hover {
+        QPushButton:hover
+        {
             background-color: #dcdcdc;
         }
     )";
@@ -68,7 +73,8 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
 
     // Play/Pause button
     QString ButtonStyle = R"(
-        QPushButton {
+        QPushButton
+        {
             background-color: #2D344D;
             color: #EBEBEB;
             border: none;
@@ -76,7 +82,8 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
             min-height: 30px;
             MIN-WIDTH: 90px;
         }
-        QPushButton:hover {
+        QPushButton:hover
+        {
             background-color: #8B96BB;
         }
     )";
@@ -87,12 +94,14 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
 
     // FPS Slider
     QString sliderStyle = R"(
-        QSlider::groove:horizontal {
+        QSlider::groove:horizontal
+        {
             background: #2D344D;
             height: 8px;
             border-radius: 2px;
         }
-        QSlider::handle:horizontal {
+        QSlider::handle:horizontal
+        {
             background: #EBEBEB;
             border: 2px solid #38405F;
             width: 18px;
@@ -174,31 +183,38 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
 
     connect(this, &MainWindow::colorChanged, ui->canvas, &Canvas::setColor);
 
-    connect(ui->onionLayersButton, &QPushButton::toggled, this, [=](bool checked) {
-        if (checked) {
+    connect(ui->onionLayersButton, &QPushButton::toggled, this, [=](bool checked)
+    {
+        if (checked)
+        {
             ui->onionLayersButton->setText("Layers Enabled");
             ui->canvas->toggleShowOnionLayer(true);
-        } else {
+        } else
+        {
             ui->onionLayersButton->setText("Layers Disabled");
             ui->canvas->toggleShowOnionLayer(false);
         }
     });
 
-    connect(ui->pixelSizeComboBox, &QComboBox::currentTextChanged, this, [=](QString text){
+    connect(ui->pixelSizeComboBox, &QComboBox::currentTextChanged, this, [=](QString text)
+    {
         ui->canvas->setPenSize(text.toInt());
     });
 
     connect(ui->onionLayerSpinBox, &QSpinBox::valueChanged, this, &MainWindow::handleOnionLayerInput);
 
-    connect(ui->colorPickerButton, &QPushButton::clicked, [=]() {
+    connect(ui->colorPickerButton, &QPushButton::clicked, [=]()
+    {
         QColor color = QColorDialog::getColor(Qt::white, this, "Select Color");
-        if (color.isValid()) {
+        if (color.isValid())
+        {
             onColorChanged(color, false, false);  // Call your existing slot directly
         }
     });
 
     // Connect the  FPS slider's valueChanged signal to update the label.
-    connect(ui->fpsSlider, &QSlider::valueChanged, this, [=](int value) {
+    connect(ui->fpsSlider, &QSlider::valueChanged, this, [=](int value)
+    {
         ui->fpsLabel->setText(QString::number(value) + " FPS");
     });
 
@@ -208,7 +224,8 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
 
     // Style the preview display (QGraphicsView)
     ui->previewDisplay->setStyleSheet(
-        "QGraphicsView {"
+        "QGraphicsView "
+        "{"
         "   border: 1px solid #cccccc;"
         "   border-radius: 4px;"
         "   background-color: #f9f9f9;"
@@ -231,11 +248,14 @@ MainWindow::MainWindow(Sprite* model, QWidget *parent)
     scene->addRect(ui->previewDisplay->rect(), QPen(Qt::blue));
 
     // Connect MainWindow UI controls to AnimationPreview slots.
-    connect(ui->playPauseButton, &QPushButton::clicked, this, [this]() {
+    connect(ui->playPauseButton, &QPushButton::clicked, this, [this]()
+    {
         animationPreview->togglePlayPause();
-        if (animationPreview->getIsPlaying()) {
+        if (animationPreview->getIsPlaying())
+        {
             ui->playPauseButton->setText("Stop Preview");
-        } else {
+        } else
+        {
             ui->playPauseButton->setText("Play Preview");
         }
     });
@@ -263,21 +283,25 @@ MainWindow::~MainWindow()
 }
 
 //Look into using the QFileDialog instead of a separate dialog box. AcceptMode of QFileDialog might allow you to save.
-void MainWindow::saveTriggered(){
+void MainWindow::saveTriggered()
+{
     QString fileName = QFileDialog::getSaveFileName(
         this,
         "Save File",
         projectName,
         "Sprite Files (*.spp)"); //File Filter
 
-    if(!fileName.isEmpty()){
+    if(!fileName.isEmpty())
+    {
         emit spriteSave(fileName);
     }
 }
 
-void MainWindow::loadTriggered(){
+void MainWindow::loadTriggered()
+{
     emit requestChangedStatus();
-    if(changed){
+    if(changed)
+    {
         saveTriggered();
     }
     changed = !changed;
@@ -286,11 +310,12 @@ void MainWindow::loadTriggered(){
     loadDialog.setFileMode(QFileDialog::ExistingFile);
     loadDialog.setNameFilter("Sprite Files (*.spp)");
 
-    if(loadDialog.exec() == QDialog::Accepted){
+    if(loadDialog.exec() == QDialog::Accepted)
+    {
         QStringList selectedFiles = loadDialog.selectedFiles();
-        if(!selectedFiles.isEmpty()){
+        if(!selectedFiles.isEmpty())
+        {
             emit spriteLoad(selectedFiles[0]);
-            // ui->canvas->setFrame(sprite->getFrame(0));
         }
     }
 
@@ -298,9 +323,10 @@ void MainWindow::loadTriggered(){
 }
 
 void MainWindow::newTriggered()
-    {
+{
     emit requestChangedStatus();
-    if(changed){
+    if(changed)
+    {
         saveTriggered();
     }
     changed = !changed;
@@ -310,44 +336,53 @@ void MainWindow::newTriggered()
 
     Dialog dialog(this);
     int result = dialog.exec();
-    if(result == QDialog::Accepted){
+    if(result == QDialog::Accepted)
+    {
         height = dialog.getDimensions();
         width = dialog.getDimensions();
         newName = dialog.getName();
         if(!newName.isEmpty())
         {
             projectName = newName;
-        }else{
+        }
+        else
+        {
             projectName = "untitled";
         }
         emit spriteNew(height, width);
-    }else{
+    }
+    else
+    {
         height = dialog.getDimensions();
         width = dialog.getDimensions();
         newName = "untitled";
         emit spriteNew(height, width);
     }
 
-    // ui->canvas->setFrame(sprite->getFrame(0));
     qDeleteAll(ui->containerWidget->findChildren<QLabel*>());
     ui->containerWidget->update();
-
 }
 
-void MainWindow::onEyedropperColorPicked(const QColor &pickedColor) {
-    lastColorLeft = pickedColor;  // Update main color
+void MainWindow::onEyedropperColorPicked(const QColor &pickedColor)
+{
+    lastColorLeft = pickedColor;
     onColorChanged(pickedColor, false, true);
 }
 
-
-void MainWindow::onColorChanged(const QColor &color, bool fromHistory, bool fromEyedropper) {
-    if (!color.isValid()) return;
+void MainWindow::onColorChanged(const QColor &color, bool fromHistory, bool fromEyedropper)
+{
+    if (!color.isValid())
+    {
+        return;
+    }
 
     // Only shift history if the color is not from a history button
-    if(fromEyedropper){
+    if(fromEyedropper)
+    {
         lastColorLeft = color;
     }
-    else if (!fromHistory && color != lastColorLeft) {
+    else if (!fromHistory && color != lastColorLeft)
+    {
         lastColorRight = lastColorLeft;
         lastColorLeft = color;
     }
@@ -362,7 +397,6 @@ void MainWindow::onColorChanged(const QColor &color, bool fromHistory, bool from
                 "QPushButton:checked { border: 2px solid yellow; }")
             .arg(lastColorRight.name()));
 
-
     // Set the active color history button.
     ui->colorHistoryButton1->setChecked(true);
     ui->colorHistoryButton2->setChecked(false);
@@ -371,11 +405,8 @@ void MainWindow::onColorChanged(const QColor &color, bool fromHistory, bool from
     emit colorChanged(lastColorLeft);
 }
 
-void MainWindow::swapToLastColorLeft() {
-    // if (lastColorLeft.isValid()) {
-    //     onColorChanged(lastColorLeft, true, false);
-    // }
-
+void MainWindow::swapToLastColorLeft()
+{
     // Set the first button as checked and the second as unchecked.
     ui->colorHistoryButton1->setChecked(true);
     ui->colorHistoryButton2->setChecked(false);
@@ -384,11 +415,8 @@ void MainWindow::swapToLastColorLeft() {
     emit colorChanged(lastColorLeft);
 }
 
-void MainWindow::swapToLastColorRight() {
-    // if (lastColorRight.isValid()) {
-    //     onColorChanged(lastColorRight, true, false);
-    // }
-
+void MainWindow::swapToLastColorRight()
+{
     // Set the second button as checked and the first as unchecked.
     ui->colorHistoryButton2->setChecked(true);
     ui->colorHistoryButton1->setChecked(false);
@@ -397,11 +425,13 @@ void MainWindow::swapToLastColorRight() {
     emit colorChanged(lastColorRight);
 }
 
-void MainWindow::changedStatus(bool changed){
+void MainWindow::changedStatus(bool changed)
+{
     this->changed = changed;
 }
 
-void MainWindow::handleOnionLayerInput(int numberOfLayers){
+void MainWindow::handleOnionLayerInput(int numberOfLayers)
+{
     std::vector<Frame*>* allFrames = sprite->getAllFrames();
     int currentIndex = sprite->getCurrentIndex();  // for now assuming always editing frame 0*** update this once frame switching is added!!!
 
@@ -409,15 +439,19 @@ void MainWindow::handleOnionLayerInput(int numberOfLayers){
     QVector<QImage> afterFrames;
 
     // get frames before
-    for (int i = currentIndex - numberOfLayers; i < currentIndex; i++) {
-        if (i >= 0 && i < allFrames->size()) {
+    for (int i = currentIndex - numberOfLayers; i < currentIndex; i++)
+    {
+        if (i >= 0 && i < allFrames->size())
+        {
             beforeFrames.push_back((*allFrames)[i]->getImage());
         }
     }
 
     // get frames after
-    for (int i = currentIndex + 1; i <= currentIndex + numberOfLayers; i++) {
-        if (i >= 0 && i < allFrames->size()) {
+    for (int i = currentIndex + 1; i <= currentIndex + numberOfLayers; i++)
+    {
+        if (i >= 0 && i < allFrames->size())
+        {
             afterFrames.push_back((*allFrames)[i]->getImage());
         }
     }
@@ -431,7 +465,8 @@ void MainWindow::loadAllFrames()
     qDeleteAll(ui->containerWidget->findChildren<QLabel*>());
     QHBoxLayout *layout = qobject_cast<QHBoxLayout *>(ui->containerWidget->layout());
 
-    if(!layout){
+    if(!layout)
+    {
         layout = new QHBoxLayout(ui->containerWidget);
         ui->containerWidget->setLayout(layout);
     }
@@ -442,7 +477,8 @@ void MainWindow::loadAllFrames()
     {
         QImage image = frames->at(index)->getImage();
 
-        if(!image.isNull()){
+        if(!image.isNull())
+        {
             QLabel *label = new QLabel(ui->containerWidget);
             label->setPixmap( QPixmap::fromImage(image));
             label->setScaledContents(true);
@@ -450,17 +486,18 @@ void MainWindow::loadAllFrames()
         }
     }
 
-
     ui->containerWidget->update();
     ui->scrollArea->update();
     ui->indexSelector->setMaximum(sprite->getTotalFrames());
 }
 
-void MainWindow::frameAdded(){
+void MainWindow::frameAdded()
+{
     std::vector<Frame*>* frames = sprite->getAllFrames();
     QHBoxLayout *layout = qobject_cast<QHBoxLayout *>(ui->containerWidget->layout());
 
-    if(!layout){
+    if(!layout)
+    {
         layout = new QHBoxLayout(ui->containerWidget);
         ui->containerWidget->setLayout(layout);
     }
@@ -471,7 +508,8 @@ void MainWindow::frameAdded(){
 
     Frame *frame = frames->at(previousFrame);
 
-    if(ui->containerWidget->children().size() > sprite->getCurrentIndex()){
+    if(ui->containerWidget->children().size() > sprite->getCurrentIndex())
+    {
         QLayoutItem *item = layout->itemAt(previousFrame);
         QWidget *widget = item->widget();
         QLabel *label = qobject_cast<QLabel *>(widget);
@@ -479,9 +517,11 @@ void MainWindow::frameAdded(){
         label->setPixmap(QPixmap::fromImage(image));
         label->setFixedSize(100, 100);
     }
-    else{
+    else
+    {
         QImage image = frame->getImage();
-        if(!image.isNull()){
+        if(!image.isNull())
+        {
             QLabel *label = new QLabel(ui->containerWidget);
             label->setPixmap( QPixmap::fromImage(image));
             label->setScaledContents(true);
@@ -494,8 +534,6 @@ void MainWindow::frameAdded(){
     ui->scrollArea->widget()->adjustSize();
     ui->scrollArea->update();
     ui->indexSelector->setMaximum(sprite->getTotalFrames());
-
-
 }
 
 void MainWindow::selectFrame(int index)
@@ -509,22 +547,26 @@ void MainWindow::selectFrame(int index)
 
     int previousFrame = sprite->getCurrentIndex();
 
-    if(sprite->getCurrentIndex() >= previousIndex){
+    if(sprite->getCurrentIndex() >= previousIndex)
+    {
         previousFrame = sprite->getCurrentIndex() - 1;
     }
 
     Frame *frame = frames->at(previousFrame);
 
-    if(ui->containerWidget->children().size() > sprite->getCurrentIndex()){
+    if(ui->containerWidget->children().size() > sprite->getCurrentIndex())
+    {
         QLayoutItem *item = layout->itemAt(previousFrame);
         QWidget *widget = item->widget();
         QLabel *label = qobject_cast<QLabel *>(widget);
         QImage image = frame->getImage();
         label->setPixmap(QPixmap::fromImage(image));
     }
-    else{
+    else
+    {
         QImage image = frame->getImage();
-        if(!image.isNull()){
+        if(!image.isNull())
+        {
             QLabel *label = new QLabel(ui->containerWidget);
             label->setPixmap( QPixmap::fromImage(image));
             label->setScaledContents(true);
@@ -533,8 +575,10 @@ void MainWindow::selectFrame(int index)
     }
 }
 
-void MainWindow::frameRemoved(int index) {
-    if (sprite->getTotalFrames() == 0) {
+void MainWindow::frameRemoved(int index)
+{
+    if (sprite->getTotalFrames() == 0)
+    {
         ui->canvas->clearCanvas();
         return;
     }
@@ -547,9 +591,11 @@ void MainWindow::frameRemoved(int index) {
     ui->canvas->setFrame(sprite->getFrame(newIndex));
 
     QHBoxLayout *layout = qobject_cast<QHBoxLayout *>(ui->containerWidget->layout());
-    if (layout) {
+    if (layout)
+    {
         QLayoutItem *item = layout->takeAt(sprite->getCurrentIndex());
-        if (item) {
+        if (item)
+        {
             delete item->widget();  // Properly delete the UI element
             delete item;
         }
@@ -557,15 +603,18 @@ void MainWindow::frameRemoved(int index) {
 
     ui->containerWidget->update();
 
-    if(sprite->getTotalFrames() - 1 > 0){
+    if(sprite->getTotalFrames() - 1 > 0)
+    {
         ui->indexSelector->setMaximum(sprite->getTotalFrames() - 1);
     }
-    else{
+    else
+    {
         ui->indexSelector->setMaximum(1);
     }
 }
 
-void MainWindow::canvasUpdate(){
+void MainWindow::canvasUpdate()
+{
     ui->canvas->setFrame(sprite->getCurrentFrame());
     ui->canvas->update();
     handleOnionLayerInput(ui->onionLayerSpinBox->value());
