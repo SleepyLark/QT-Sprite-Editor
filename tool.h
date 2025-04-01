@@ -7,6 +7,8 @@
  *
  * Last Modified March 31st 2025
  *
+ * Written by: Arnaud Cavalletto and Richard Vo
+ *
  */
 
 enum Tool

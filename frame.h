@@ -16,6 +16,8 @@ using json = nlohmann::json;
  * The Frame class encapsulates a dynamically allocated QImage for storing RGBA pixel data,
  * supports drawing operations, and handles JSON serialization/deserialization.
  * Extensive input validation and boundary checking ensure smooth animations.
+ *
+ * Written by: Arnaud Cavalletto, Skyler Fitzgerald, and Kyleigh Messinger
  */
 class Frame {
 private:

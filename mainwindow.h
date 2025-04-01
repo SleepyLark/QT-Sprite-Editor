@@ -28,6 +28,9 @@ QT_END_NAMESPACE
  *
  * Contributors:
  * Last Modified March 31st 2025
+ *
+ * Written by: Arnaud Cavalletto, Skyler Fitzgerald, Teagan Matthews,
+ * Jack Pendergast, Kyleigh Messinger, and Richard Vo
  */
 class MainWindow : public QMainWindow
 {

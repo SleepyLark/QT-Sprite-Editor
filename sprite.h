@@ -21,6 +21,8 @@ using json = nlohmann::json;
 /**
  * @class Sprite
  * @brief The Sprite class
+ *
+ * Written by: Arnaud Cavalletto, Teagan Matthews, and Skyler Fitzgerald
  */
 class Sprite : public QObject
 {

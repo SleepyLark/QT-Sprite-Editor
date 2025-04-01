@@ -40,12 +40,10 @@ void AnimationPreview::togglePlayPause()
     if (isPlaying) {
         animationTimer->stop();
         isPlaying = false;
-        qDebug() << "Animation paused.";
     } else {
         if (spriteModel && !spriteModel->getAllFrames()->empty()) {
             isPlaying = true;
             animationTimer->start();
-            qDebug() << "Animation started. Timer interval:" << animationTimer->interval() << "ms";
         } else {
             qWarning() << "Animation cannot start: No frames available in the sprite model.";
         }
@@ -103,9 +101,6 @@ void AnimationPreview::updateAnimationFrame()
     QPixmap scaledPixmap = pixmap.scaled(view->viewport()->size(), Qt::KeepAspectRatio, Qt::SmoothTransformation);
     scene->addPixmap(scaledPixmap);
     scene->setSceneRect(scaledPixmap.rect());
-
-    qDebug() << "Displayed frame:" << currentFrameIndex
-             << "Scaled pixmap size:" << scaledPixmap.size();
 
     currentFrameIndex = (currentFrameIndex + 1) % frames->size();
 }

@@ -12,6 +12,8 @@
 /**
  * @brief Class that creates a drawing canvas and handles the methods for using various tools on it.
  * Also sends the drawing information to the Frame(model) to update the model.
+ *
+ * Written by: Kyleigh Messinger and Richard Vo
  */
 class Canvas: public QWidget
 {
