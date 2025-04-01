@@ -1,5 +1,6 @@
 #include "frame.h"
 #include "json.h"
+#include "qpainter.h"
 #include <vector>
 #include <QColor>
 #include <QPoint>
