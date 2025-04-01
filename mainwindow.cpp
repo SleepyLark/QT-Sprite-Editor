@@ -1,5 +1,7 @@
 /**
- * *Insert File comment*
+ * This class is the main point for the Sprite Editor
+ * It connects all of the classes involved with the view with classes invovled with the model,
+ * and sends data between them. This class also handles data processing between the view and model
  *
  * Last Modified March 31st 2025
  *
